@@ -1,0 +1,17 @@
+# Protocol fixed before running the strategy comparison. No score-based tuning.
+version: strategy-walk-forward-v1
+warmup_sessions: 252
+minimum_test_sessions: 21
+minimum_training_span: 504
+rebalance_sessions: 21
+embargo_sessions: 20
+initial_capital_inr: 1000000
+cost_bps: 15
+max_turnover: 0.30
+optimizer_profile: Medium
+counterfactual_step: 0.01
+counterfactual_max_evaluations: 1500
+bootstrap_samples: 500
+bootstrap_block_sessions: 21
+rolling_sessions: 60
+seed: 42

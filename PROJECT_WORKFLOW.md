@@ -81,4 +81,4 @@ Pin dependencies, run CI and numerical/property tests, measure endpoint performa
 
 ## Implementation status
 
-The initial workspace contains the standalone liquidity and direct sector-shock engines with arithmetic tests. The documented scenarios are hypothetical presets. Real market data, point-in-time adapters, model selection, counterfactual search, API, dashboard and deployment are planned deliverables. Start implementation of the integrated application with Phase 0 and the Phase 1 audit.
+Phases 0–6 now have integrated research implementations, including reviewed cached data, risk metrics, liquidity and sector tools, purged model evaluation, explanations, allocation/counterfactual engines and chronological strategy backtests. The API and dashboard expose their current artifacts. See `docs/PROGRESS.md` for evidence and remaining gaps. Phase 6's current data supports only three short independent windows; it does not clear production model-selection, point-in-time universe or untouched final-holdout requirements. Full portfolio imports, liquidity-aware execution, further simulations/regimes and release/deployment validation remain future work.

@@ -54,3 +54,16 @@ dt { font-size: 12px; color: #4b645b; line-height: 1.5; } dd { margin: 6px 0 0; 
 @media(max-width: 380px) { .position-inputs, .control-grid { grid-template-columns: 1fr; } }
 @media(max-width: 760px) { .columns, .checks { grid-template-columns: 1fr; } .report-heading { display: block; } label { margin-top: 20px; } .holdings { grid-template-columns: 1fr 1fr; } }
 @media(max-width: 480px) { main { padding: 24px 16px; } header span { font-size: 11px; } .cards { grid-template-columns: 1fr; } .cards strong { margin-top: 10px; } .holdings { grid-template-columns: 1fr; } }
+.backtest-panel .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.backtest-panel label, .backtest-panel select { min-width: 0; width: 100%; }
+.backtest-panel { overflow-wrap: anywhere; }
+.backtest-chart svg { width: 100%; height: auto; }
+.backtest-plot { overflow-x: auto; }
+.backtest-plot svg { min-width: 600px; }
+.backtest-panel .table-scroll table { min-width: 960px; overflow-wrap: normal; }
+.backtest-panel .table-scroll th, .backtest-panel .table-scroll td { padding: 12px 8px; }
+.backtest-panel .table-scroll thead th, .backtest-panel .table-scroll td { white-space: nowrap; }
+.backtest-chart text { font-size: 12px; fill: #425b50; }
+.backtest-chart input[type=range] { width: 100%; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; list-style: none; padding: 0; font-size: .85rem; }
+@media(max-width: 600px) { .backtest-panel .control-grid { grid-template-columns: 1fr; } }

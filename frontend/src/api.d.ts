@@ -191,6 +191,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/backtest/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Backtest Report */
+        get: operations["backtest_report_backtest_report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -281,6 +298,199 @@ export interface components {
             available: boolean;
             /** Report */
             report?: string | null;
+        };
+        /** BacktestConfig */
+        BacktestConfig: {
+            /** Version */
+            version: string;
+            /** Warmup Sessions */
+            warmup_sessions: number;
+            /** Minimum Test Sessions */
+            minimum_test_sessions: number;
+            /** Minimum Training Span */
+            minimum_training_span: number;
+            /** Rebalance Sessions */
+            rebalance_sessions: number;
+            /** Embargo Sessions */
+            embargo_sessions: number;
+            /** Initial Capital Inr */
+            initial_capital_inr: number;
+            /** Cost Bps */
+            cost_bps: number;
+            /** Max Turnover */
+            max_turnover: number;
+            /** Optimizer Profile */
+            optimizer_profile: string;
+            /** Counterfactual Step */
+            counterfactual_step: number;
+            /** Counterfactual Max Evaluations */
+            counterfactual_max_evaluations: number;
+            /** Bootstrap Samples */
+            bootstrap_samples: number;
+            /** Bootstrap Block Sessions */
+            bootstrap_block_sessions: number;
+            /** Rolling Sessions */
+            rolling_sessions: number;
+            /** Seed */
+            seed: number;
+        };
+        /** BacktestCoverage */
+        BacktestCoverage: {
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Complete Sessions */
+            complete_sessions: number;
+            /** Evaluation Sessions */
+            evaluation_sessions: number;
+            /** Included */
+            included: boolean;
+            /** Reason */
+            reason: string;
+        };
+        /** BacktestEpisode */
+        BacktestEpisode: {
+            /** Id */
+            id: string;
+            /**
+             * Valuation Date
+             * Format: date
+             */
+            valuation_date: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Observations */
+            observations: number;
+            /** Effective Blocks */
+            effective_blocks: number;
+            /** Results */
+            results: components["schemas"]["BacktestResult"][];
+        };
+        /** BacktestEvent */
+        BacktestEvent: {
+            /**
+             * Signal Date
+             * Format: date
+             */
+            signal_date: string;
+            /**
+             * Execution Date
+             * Format: date
+             */
+            execution_date: string;
+            /** Status */
+            status: string;
+            /** Turnover */
+            turnover: number;
+            /** Cost Inr */
+            cost_inr: number;
+            /** Before Weights */
+            before_weights: number[];
+            /** After Weights */
+            after_weights: number[];
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+        };
+        /** BacktestPoint */
+        BacktestPoint: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Growth */
+            growth: number;
+            /** Drawdown */
+            drawdown: number;
+            /** Net Return */
+            net_return: number;
+            /** Turnover */
+            turnover: number;
+            /** Cost Inr */
+            cost_inr: number;
+            /** Weights */
+            weights: number[];
+            /** Rolling Beta */
+            rolling_beta: number | null;
+            /** Rolling Alpha */
+            rolling_alpha: number | null;
+        };
+        /** BacktestReport */
+        BacktestReport: {
+            /** Version */
+            version: string;
+            config: components["schemas"]["BacktestConfig"];
+            /** Assets */
+            assets: string[];
+            /** Initial Weights */
+            initial_weights: {
+                [key: string]: number;
+            };
+            /** Coverage */
+            coverage: components["schemas"]["BacktestCoverage"][];
+            /** Episodes */
+            episodes: components["schemas"]["BacktestEpisode"][];
+            /** Missing Return Sessions */
+            missing_return_sessions: number;
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Assumptions */
+            assumptions: string[];
+            /** Input Hashes */
+            input_hashes: {
+                [key: string]: string;
+            };
+            /** Library Versions */
+            library_versions: {
+                [key: string]: string;
+            };
+        };
+        /** BacktestResult */
+        BacktestResult: {
+            /** Strategy */
+            strategy: string;
+            /** Label */
+            label: string;
+            /** Path */
+            path: components["schemas"]["BacktestPoint"][];
+            /** Events */
+            events: components["schemas"]["BacktestEvent"][];
+            metrics: components["schemas"]["Metrics"];
+            benchmark_metrics: components["schemas"]["BenchmarkMetrics"];
+            /** Total Turnover */
+            total_turnover: number;
+            /** Annualized Turnover */
+            annualized_turnover: number;
+            /** Total Cost Inr */
+            total_cost_inr: number;
+            /** Executed Rebalances */
+            executed_rebalances: number;
+            /** Held Or Failed Decisions */
+            held_or_failed_decisions: number;
+            /** Intervals 95 */
+            intervals_95: {
+                [key: string]: number[];
+            };
         };
         /** BenchmarkMetrics */
         BenchmarkMetrics: {
@@ -1291,6 +1501,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    backtest_report_backtest_report_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BacktestReport"];
                 };
             };
         };

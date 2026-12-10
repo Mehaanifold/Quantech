@@ -4,6 +4,7 @@ import type { components } from './api';
 import './style.css';
 import PortfolioTools from './PortfolioTools';
 import VolatilityClassifier from './VolatilityClassifier';
+import BacktestDashboard from './BacktestDashboard';
 
 type Report = components['schemas']['RiskReport'];
 type Validation = components['schemas']['ValidationReport'];
@@ -105,6 +106,7 @@ function App() {
       risk.data ? <RiskDashboard report={risk.data}/> : <p role="status">Loading reviewed risk metrics…</p>}
     <PortfolioTools/>
     <VolatilityClassifier/>
+    <BacktestDashboard/>
     <section aria-labelledby="quality-title"><h2 id="quality-title">Data validation</h2>
       {validation.error ? <div role="alert"><p>{validation.error}</p><button onClick={validation.retry}>Retry validation</button></div> :
         validation.data ? <>

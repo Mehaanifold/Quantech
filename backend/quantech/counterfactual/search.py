@@ -20,6 +20,7 @@ def find_counterfactual(
     target: int, locked: tuple[int, ...] = (), max_turnover: float = 0.30,
     step: float = 0.01, minimum_probability: float = 0.55,
     beam_width: int = 5, top_k: int = 5, time_budget: float = 4.0,
+    max_evaluations: int | None = None,
 ) -> dict[str, Any]:
     """Return lowest-turnover qualifying portfolio examined, without optimality claims.
 
@@ -28,7 +29,8 @@ def find_counterfactual(
     violating portfolio. Only independently feasible states can qualify.
     """
     started = monotonic()
-    if not 0 <= max_turnover <= 1 or step <= 0 or target not in (0, 1, 2):
+    if (not 0 <= max_turnover <= 1 or step <= 0 or target not in (0, 1, 2)
+            or (max_evaluations is not None and max_evaluations < 1)):
         raise ValueError("Invalid target, turnover budget or transfer step.")
     initial_probability = predict(original[None, :])[0]
 
@@ -48,6 +50,7 @@ def find_counterfactual(
     seen = {tuple(np.round(original, 12))}
     evaluated = 1
     timed_out = False
+    evaluation_budget_reached = False
     depth_reached = 0
     unlocked = [i for i in range(len(original)) if i not in locked]
     depth_limit = int(ceil(max_turnover / step - 1e-10)) + 2 * len(original)
@@ -84,6 +87,14 @@ def find_counterfactual(
                     candidates.append(candidate)
         if not candidates:
             break
+        if max_evaluations is not None:
+            remaining = max_evaluations - evaluated
+            if remaining <= 0:
+                evaluation_budget_reached = True
+                break
+            if len(candidates) > remaining:
+                candidates = candidates[:remaining]
+                evaluation_budget_reached = True
         matrix = np.array(candidates)
         probabilities = predict(matrix)
         evaluated += len(matrix)
@@ -106,6 +117,8 @@ def find_counterfactual(
         beam = [(weights, probability) for _, weights, probability in ranking[:beam_width]]
         if found is not None:
             break
+        if evaluation_budget_reached:
+            break
     if found is not None:
         best = found
         # Undo net changes one pair at a time while preserving the full target.
@@ -118,6 +131,9 @@ def find_counterfactual(
             receivers = np.flatnonzero(best[0] > original + 1e-9).tolist()
             for donor in donors:
                 for receiver in receivers:
+                    if max_evaluations is not None and evaluated >= max_evaluations:
+                        evaluation_budget_reached = True
+                        break
                     candidate = best[0].copy()
                     amount = min(step, original[donor] - candidate[donor], candidate[receiver] - original[receiver])
                     candidate[donor] += amount
@@ -128,12 +144,13 @@ def find_counterfactual(
                         best = (candidate, probability)
                         changed = True
                         break
-                if changed:
+                if changed or evaluation_budget_reached:
                     break
-            if not changed:
+            if not changed or evaluation_budget_reached:
                 break
     level = round(turnover(best[0], original), 10)
     pareto[level] = max(pareto.get(level, 0), float(best[1][:target + 1].sum()))
     return {"found": found is not None, "weights": best[0], "probabilities": best[1],
             "pareto": [{"turnover": level, "probability": chance} for level, chance in sorted(pareto.items())],
-            "evaluated": evaluated, "timed_out": timed_out, "depth_reached": depth_reached}
+            "evaluated": evaluated, "timed_out": timed_out, "depth_reached": depth_reached,
+            "evaluation_budget_reached": evaluation_budget_reached}

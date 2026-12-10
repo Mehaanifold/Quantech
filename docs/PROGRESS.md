@@ -80,3 +80,13 @@ Implemented sparse-transfer beam search, budget-derived depth, batched shared fe
 Integrated the tools into the classifier's weight editor with constraint/profile controls, locks, costs and stale-result clearing. Added real-snapshot fixtures and small-grid, numerical and property tests. Serialized cold model/explainer initialization and cached allocation inputs to handle parallel dashboard traffic.
 
 The search remains a bounded heuristic and the classifier remains experimental. Out-of-sample strategy backtesting is the next substantial validation deliverable.
+
+## Out-of-sample strategy comparison
+
+Implemented next-close execution, drifted holdings, actual-turnover fee accounting, execution-cap rejection and separate complete-history windows. Added equal-weight buy-and-hold/periodic references, rolling constrained HRP/minimum variance, historical counterfactual strategies and the NIFTY 50 price-index reference.
+
+Historical counterfactuals refit expanding LightGBM and train-only thresholds at each signal after maturity purging and a 20-session embargo. The deployment model is excluded. Offline searches use a deterministic 1,500-evaluation budget and independently verify selected portfolios. Failed strategies hold existing positions and remain in returns.
+
+Published three independent windows totaling 227 test returns, with net growth/drawdowns, rolling CAPM, turnover, fees, decision audit, coverage and paired block-bootstrap intervals. The typed report endpoint checks provenance; the dashboard supports window/strategy/chart selection and artifact recovery. The frozen historical panel enables offline reproduction without raw-cache downloads.
+
+The evidence is retrospective temporal out-of-sample research, not an untouched final holdout or point-in-time universe reconstruction. Missing data, short windows, static current sectors and survivor selection remain material. The 2022 minimum-variance orders are all rejected at execution turnover limits; the latest default counterfactual strategy makes no trades. Liquidity-aware execution, production model selection/calibration and a stronger final evaluation remain pending.

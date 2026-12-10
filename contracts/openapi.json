@@ -303,6 +303,24 @@
         }
       }
     },
+    "/backtest/report": {
+      "get": {
+        "summary": "Backtest Report",
+        "operationId": "backtest_report_backtest_report_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BacktestReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -503,6 +521,473 @@
           "available"
         ],
         "title": "AuditStatus"
+      },
+      "BacktestConfig": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "warmup_sessions": {
+            "type": "integer",
+            "title": "Warmup Sessions"
+          },
+          "minimum_test_sessions": {
+            "type": "integer",
+            "title": "Minimum Test Sessions"
+          },
+          "minimum_training_span": {
+            "type": "integer",
+            "title": "Minimum Training Span"
+          },
+          "rebalance_sessions": {
+            "type": "integer",
+            "title": "Rebalance Sessions"
+          },
+          "embargo_sessions": {
+            "type": "integer",
+            "title": "Embargo Sessions"
+          },
+          "initial_capital_inr": {
+            "type": "number",
+            "title": "Initial Capital Inr"
+          },
+          "cost_bps": {
+            "type": "number",
+            "title": "Cost Bps"
+          },
+          "max_turnover": {
+            "type": "number",
+            "title": "Max Turnover"
+          },
+          "optimizer_profile": {
+            "type": "string",
+            "title": "Optimizer Profile"
+          },
+          "counterfactual_step": {
+            "type": "number",
+            "title": "Counterfactual Step"
+          },
+          "counterfactual_max_evaluations": {
+            "type": "integer",
+            "title": "Counterfactual Max Evaluations"
+          },
+          "bootstrap_samples": {
+            "type": "integer",
+            "title": "Bootstrap Samples"
+          },
+          "bootstrap_block_sessions": {
+            "type": "integer",
+            "title": "Bootstrap Block Sessions"
+          },
+          "rolling_sessions": {
+            "type": "integer",
+            "title": "Rolling Sessions"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "warmup_sessions",
+          "minimum_test_sessions",
+          "minimum_training_span",
+          "rebalance_sessions",
+          "embargo_sessions",
+          "initial_capital_inr",
+          "cost_bps",
+          "max_turnover",
+          "optimizer_profile",
+          "counterfactual_step",
+          "counterfactual_max_evaluations",
+          "bootstrap_samples",
+          "bootstrap_block_sessions",
+          "rolling_sessions",
+          "seed"
+        ],
+        "title": "BacktestConfig"
+      },
+      "BacktestCoverage": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "complete_sessions": {
+            "type": "integer",
+            "title": "Complete Sessions"
+          },
+          "evaluation_sessions": {
+            "type": "integer",
+            "title": "Evaluation Sessions"
+          },
+          "included": {
+            "type": "boolean",
+            "title": "Included"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "complete_sessions",
+          "evaluation_sessions",
+          "included",
+          "reason"
+        ],
+        "title": "BacktestCoverage"
+      },
+      "BacktestEpisode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "valuation_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Valuation Date"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "observations": {
+            "type": "integer",
+            "title": "Observations"
+          },
+          "effective_blocks": {
+            "type": "number",
+            "title": "Effective Blocks"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/BacktestResult"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "valuation_date",
+          "start",
+          "end",
+          "observations",
+          "effective_blocks",
+          "results"
+        ],
+        "title": "BacktestEpisode"
+      },
+      "BacktestEvent": {
+        "properties": {
+          "signal_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Signal Date"
+          },
+          "execution_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Execution Date"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "turnover": {
+            "type": "number",
+            "title": "Turnover"
+          },
+          "cost_inr": {
+            "type": "number",
+            "title": "Cost Inr"
+          },
+          "before_weights": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Before Weights"
+          },
+          "after_weights": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "After Weights"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "signal_date",
+          "execution_date",
+          "status",
+          "turnover",
+          "cost_inr",
+          "before_weights",
+          "after_weights",
+          "details"
+        ],
+        "title": "BacktestEvent"
+      },
+      "BacktestPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "growth": {
+            "type": "number",
+            "title": "Growth"
+          },
+          "drawdown": {
+            "type": "number",
+            "title": "Drawdown"
+          },
+          "net_return": {
+            "type": "number",
+            "title": "Net Return"
+          },
+          "turnover": {
+            "type": "number",
+            "title": "Turnover"
+          },
+          "cost_inr": {
+            "type": "number",
+            "title": "Cost Inr"
+          },
+          "weights": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Weights"
+          },
+          "rolling_beta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rolling Beta"
+          },
+          "rolling_alpha": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rolling Alpha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "growth",
+          "drawdown",
+          "net_return",
+          "turnover",
+          "cost_inr",
+          "weights",
+          "rolling_beta",
+          "rolling_alpha"
+        ],
+        "title": "BacktestPoint"
+      },
+      "BacktestReport": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "config": {
+            "$ref": "#/components/schemas/BacktestConfig"
+          },
+          "assets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assets"
+          },
+          "initial_weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Initial Weights"
+          },
+          "coverage": {
+            "items": {
+              "$ref": "#/components/schemas/BacktestCoverage"
+            },
+            "type": "array",
+            "title": "Coverage"
+          },
+          "episodes": {
+            "items": {
+              "$ref": "#/components/schemas/BacktestEpisode"
+            },
+            "type": "array",
+            "title": "Episodes"
+          },
+          "missing_return_sessions": {
+            "type": "integer",
+            "title": "Missing Return Sessions"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "input_hashes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Input Hashes"
+          },
+          "library_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Library Versions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "config",
+          "assets",
+          "initial_weights",
+          "coverage",
+          "episodes",
+          "missing_return_sessions",
+          "as_of",
+          "assumptions",
+          "input_hashes",
+          "library_versions"
+        ],
+        "title": "BacktestReport"
+      },
+      "BacktestResult": {
+        "properties": {
+          "strategy": {
+            "type": "string",
+            "title": "Strategy"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "path": {
+            "items": {
+              "$ref": "#/components/schemas/BacktestPoint"
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/BacktestEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "benchmark_metrics": {
+            "$ref": "#/components/schemas/BenchmarkMetrics"
+          },
+          "total_turnover": {
+            "type": "number",
+            "title": "Total Turnover"
+          },
+          "annualized_turnover": {
+            "type": "number",
+            "title": "Annualized Turnover"
+          },
+          "total_cost_inr": {
+            "type": "number",
+            "title": "Total Cost Inr"
+          },
+          "executed_rebalances": {
+            "type": "integer",
+            "title": "Executed Rebalances"
+          },
+          "held_or_failed_decisions": {
+            "type": "integer",
+            "title": "Held Or Failed Decisions"
+          },
+          "intervals_95": {
+            "additionalProperties": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Intervals 95"
+          }
+        },
+        "type": "object",
+        "required": [
+          "strategy",
+          "label",
+          "path",
+          "events",
+          "metrics",
+          "benchmark_metrics",
+          "total_turnover",
+          "annualized_turnover",
+          "total_cost_inr",
+          "executed_rebalances",
+          "held_or_failed_decisions",
+          "intervals_95"
+        ],
+        "title": "BacktestResult"
       },
       "BenchmarkMetrics": {
         "properties": {
