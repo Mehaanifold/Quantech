@@ -4,6 +4,91 @@
  */
 
 export interface paths {
+    "/risk/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Risk Report */
+        get: operations["risk_report_risk_report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/data/validation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Validation Report */
+        get: operations["validation_report_data_validation_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/tools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tool Options */
+        get: operations["tool_options_portfolio_tools_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/liquidity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Liquidity */
+        post: operations["liquidity_portfolio_liquidity_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stress/sectors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stress */
+        post: operations["stress_stress_sectors_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -49,6 +134,26 @@ export interface components {
             /** Report */
             report?: string | null;
         };
+        /** BenchmarkMetrics */
+        BenchmarkMetrics: {
+            /** Beta */
+            beta: number | null;
+            /** Jensen Alpha */
+            jensen_alpha: number | null;
+            /** Tracking Error */
+            tracking_error: number;
+            /** Information Ratio */
+            information_ratio: number | null;
+            /** Up Capture */
+            up_capture: number | null;
+            /** Down Capture */
+            down_capture: number | null;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
         /** Health */
         Health: {
             /**
@@ -62,6 +167,358 @@ export interface components {
              */
             version: string;
         };
+        /** InstrumentCheck */
+        InstrumentCheck: {
+            /** Schema Errors */
+            schema_errors: string[];
+            /** Duplicate Dates */
+            duplicate_dates: string[];
+            /** Ordered */
+            ordered: boolean;
+            /** Invalid Price Dates */
+            invalid_price_dates: string[];
+            /** Invalid Volume Dates */
+            invalid_volume_dates: string[];
+            /** Zero Volume Dates */
+            zero_volume_dates: string[];
+            /** Missing Expected Dates */
+            missing_expected_dates: string[];
+            /** Unexpected Dates */
+            unexpected_dates: string[];
+            /** Structurally Valid */
+            structurally_valid: boolean;
+            nse_2026: components["schemas"]["StructuralCheck"];
+        };
+        /** LiquidityHolding */
+        LiquidityHolding: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "estimated" | "zero_capacity" | "unknown";
+            /** Position Inr */
+            position_inr: number;
+            /** Days To Exit */
+            days_to_exit: number | null;
+            /** Daily Capacity Inr */
+            daily_capacity_inr?: number | null;
+            /** Sellable Inr */
+            sellable_inr?: number | null;
+            /** Reason */
+            reason?: string | null;
+        };
+        /** LiquidityRequest */
+        LiquidityRequest: {
+            /** Positions Inr */
+            positions_inr: {
+                [key: string]: number;
+            };
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Participation
+             * @default 0.1
+             */
+            participation: number;
+            /**
+             * Volume Multiplier
+             * @default 1
+             */
+            volume_multiplier: number;
+            /**
+             * Horizon Days
+             * @default 5
+             */
+            horizon_days: number;
+        };
+        /** LiquidityResponse */
+        LiquidityResponse: {
+            /** Holdings */
+            holdings: {
+                [key: string]: components["schemas"]["LiquidityHolding"];
+            };
+            /** Portfolio Value Inr */
+            portfolio_value_inr: number;
+            /** Estimated Sellable Inr */
+            estimated_sellable_inr: number;
+            /** Known Unsold Inr */
+            known_unsold_inr: number;
+            /** Unknown Inr */
+            unknown_inr: number;
+            /** Coverage Fraction */
+            coverage_fraction: number;
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Window Sessions */
+            window_sessions: number;
+            /** Window Start */
+            window_start: string | null;
+            /** Participation */
+            participation: number;
+            /** Volume Multiplier */
+            volume_multiplier: number;
+            /** Horizon Days */
+            horizon_days: number;
+            /** Snapshot Id */
+            snapshot_id: string;
+            /** Turnover Artifact Sha256 */
+            turnover_artifact_sha256: string;
+            /** Source */
+            source: string;
+            /** Assumptions */
+            assumptions: string[];
+        };
+        /** Metrics */
+        Metrics: {
+            /** Observations */
+            observations: number;
+            /** Annualized Return */
+            annualized_return: number;
+            /** Annualized Volatility */
+            annualized_volatility: number | null;
+            /** Sharpe */
+            sharpe: number | null;
+            /** Sortino */
+            sortino: number | null;
+            /** Max Drawdown */
+            max_drawdown: number;
+            /** Calmar */
+            calmar: number | null;
+            /** Historical Var */
+            historical_var: number;
+            /** Historical Cvar */
+            historical_cvar: number;
+            /** Normal Var */
+            normal_var: number | null;
+            /** Normal Cvar */
+            normal_cvar: number | null;
+        };
+        /** RiskConfig */
+        RiskConfig: {
+            /** Annualization */
+            annualization: number;
+            /** Risk Free Annual */
+            risk_free_annual: number;
+            /** Confidence */
+            confidence: number;
+        };
+        /** RiskReport */
+        RiskReport: {
+            /** Input Hashes */
+            input_hashes: {
+                [key: string]: string;
+            };
+            /** Purpose */
+            purpose: string;
+            /** Manifest Sha256 */
+            manifest_sha256: string;
+            /** Quality Policy Sha256 */
+            quality_policy_sha256: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Omitted Return Sessions */
+            omitted_return_sessions: number;
+            /** Weights */
+            weights: {
+                [key: string]: number;
+            };
+            config: components["schemas"]["RiskConfig"];
+            portfolio: components["schemas"]["Metrics"];
+            benchmark_comparison: components["schemas"]["BenchmarkMetrics"];
+            /** Per Asset */
+            per_asset: {
+                [key: string]: components["schemas"]["Metrics"];
+            };
+            /** Contiguous Window Reports */
+            contiguous_window_reports: components["schemas"]["RiskWindow"][];
+            /** Normal Tail Caveat */
+            normal_tail_caveat: string;
+        };
+        /** RiskWindow */
+        RiskWindow: {
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Observations */
+            observations: number;
+            portfolio: components["schemas"]["Metrics"];
+            benchmark_comparison: components["schemas"]["BenchmarkMetrics"];
+        };
+        /** Scenario */
+        Scenario: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Shocks */
+            shocks: {
+                [key: string]: number;
+            };
+        };
+        /** StressRequest */
+        StressRequest: {
+            /** Positions Inr */
+            positions_inr: {
+                [key: string]: number;
+            };
+            /** Shocks */
+            shocks: {
+                [key: string]: number;
+            };
+        };
+        /** StressResponse */
+        StressResponse: {
+            /** Holding Pnl Inr */
+            holding_pnl_inr: {
+                [key: string]: number | null;
+            };
+            /** Sector Pnl Inr */
+            sector_pnl_inr: {
+                [key: string]: number;
+            };
+            /** Mapped Pnl Inr */
+            mapped_pnl_inr: number;
+            /** Unknown Inr */
+            unknown_inr: number;
+            /** Portfolio Return */
+            portfolio_return: number | null;
+            /** Post Shock Value Inr */
+            post_shock_value_inr: number | null;
+            /** Portfolio Value Inr */
+            portfolio_value_inr: number;
+            /** Sector Exposure Inr */
+            sector_exposure_inr: {
+                [key: string]: number;
+            };
+            /** Shocks */
+            shocks: {
+                [key: string]: number;
+            };
+            /**
+             * Mapping As Of
+             * Format: date
+             */
+            mapping_as_of: string;
+            /** Mapping Sha256 */
+            mapping_sha256: string;
+            /** Assumptions */
+            assumptions: string[];
+        };
+        /** StructuralCheck */
+        StructuralCheck: {
+            /** Schema Errors */
+            schema_errors: string[];
+            /** Duplicate Dates */
+            duplicate_dates: string[];
+            /** Ordered */
+            ordered: boolean;
+            /** Invalid Price Dates */
+            invalid_price_dates: string[];
+            /** Invalid Volume Dates */
+            invalid_volume_dates: string[];
+            /** Zero Volume Dates */
+            zero_volume_dates: string[];
+            /** Missing Expected Dates */
+            missing_expected_dates: string[];
+            /** Unexpected Dates */
+            unexpected_dates: string[];
+            /** Structurally Valid */
+            structurally_valid: boolean;
+        };
+        /** ToolOptions */
+        ToolOptions: {
+            /** Instruments */
+            instruments: string[];
+            /** Sectors */
+            sectors: {
+                [key: string]: string;
+            };
+            /** Sector Weights */
+            sector_weights: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            /**
+             * Mapping As Of
+             * Format: date
+             */
+            mapping_as_of: string;
+            /** Available Sessions */
+            available_sessions: string[];
+            /** Example Positions Inr */
+            example_positions_inr: {
+                [key: string]: number;
+            };
+            /** Scenarios */
+            scenarios: components["schemas"]["Scenario"][];
+            /** Assumptions */
+            assumptions: string[];
+        };
+        /** ValidationCheck */
+        ValidationCheck: {
+            /** Name */
+            name: string;
+            /** Status */
+            status: string;
+            /** Detail */
+            detail: string;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
+        };
+        /** ValidationReport */
+        ValidationReport: {
+            /** Input Hashes */
+            input_hashes: {
+                [key: string]: string;
+            };
+            /** Manifest Sha256 */
+            manifest_sha256: string;
+            /** Policy Sha256 */
+            policy_sha256: string;
+            /** Return Universe Ready */
+            return_universe_ready: boolean;
+            /** Unresolved */
+            unresolved: string[];
+            /** Checks */
+            checks: components["schemas"]["ValidationCheck"][];
+            /** Instrument Checks */
+            instrument_checks: {
+                [key: string]: components["schemas"]["InstrumentCheck"];
+            };
+        };
     };
     responses: never;
     parameters: never;
@@ -71,6 +528,132 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    risk_report_risk_report_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskReport"];
+                };
+            };
+        };
+    };
+    validation_report_data_validation_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationReport"];
+                };
+            };
+        };
+    };
+    tool_options_portfolio_tools_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ToolOptions"];
+                };
+            };
+        };
+    };
+    liquidity_portfolio_liquidity_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LiquidityRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiquidityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stress_stress_sectors_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StressRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StressResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_health_get: {
         parameters: {
             query?: never;

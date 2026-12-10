@@ -1,0 +1,27 @@
+[
+  {
+    "model":"Persistence",
+    "macro_f1_mean":0.451187811027729,
+    "macro_f1_std":0.074176180880422
+  },
+  {
+    "model":"HAR-RV",
+    "macro_f1_mean":0.416149688236482,
+    "macro_f1_std":0.087161102521891
+  },
+  {
+    "model":"EWMA",
+    "macro_f1_mean":0.432682154734904,
+    "macro_f1_std":0.065350413710244
+  },
+  {
+    "model":"Logistic regression",
+    "macro_f1_mean":0.478069515552253,
+    "macro_f1_std":0.057292263940203
+  },
+  {
+    "model":"LightGBM",
+    "macro_f1_mean":0.457487964857959,
+    "macro_f1_std":0.06940652327951
+  }
+]

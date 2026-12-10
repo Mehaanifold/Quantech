@@ -1,0 +1,132 @@
+{
+  "instruments": [
+    "GOLDBEES.NS",
+    "LIQUIDBEES.NS",
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "MARUTI.NS"
+  ],
+  "sectors": {
+    "banking": "Banking",
+    "it": "IT",
+    "oil_and_gas": "Oil and gas equities",
+    "consumer_staples": "Consumer staples",
+    "industrials": "Industrials",
+    "healthcare": "Healthcare",
+    "auto": "Auto",
+    "gold": "Gold",
+    "liquid": "Liquid instruments"
+  },
+  "sector_weights": {
+    "HDFCBANK.NS": {
+      "banking": 1.0
+    },
+    "ICICIBANK.NS": {
+      "banking": 1.0
+    },
+    "SBIN.NS": {
+      "banking": 1.0
+    },
+    "TCS.NS": {
+      "it": 1.0
+    },
+    "INFY.NS": {
+      "it": 1.0
+    },
+    "RELIANCE.NS": {
+      "oil_and_gas": 1.0
+    },
+    "ITC.NS": {
+      "consumer_staples": 1.0
+    },
+    "LT.NS": {
+      "industrials": 1.0
+    },
+    "SUNPHARMA.NS": {
+      "healthcare": 1.0
+    },
+    "MARUTI.NS": {
+      "auto": 1.0
+    },
+    "GOLDBEES.NS": {
+      "gold": 1.0
+    },
+    "LIQUIDBEES.NS": {
+      "liquid": 1.0
+    }
+  },
+  "mapping_as_of": "2026-12-08",
+  "available_sessions": [
+    "2026-11-09",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08"
+  ],
+  "example_positions_inr": {
+    "HDFCBANK.NS": 300000.0,
+    "TCS.NS": 300000.0,
+    "RELIANCE.NS": 200000.0,
+    "GOLDBEES.NS": 200000.0
+  },
+  "scenarios": [
+    {
+      "id": "banking_crash",
+      "label": "Banking crash",
+      "shocks": {
+        "banking": -0.3
+      }
+    },
+    {
+      "id": "it_selloff",
+      "label": "IT selloff",
+      "shocks": {
+        "it": -0.25
+      }
+    },
+    {
+      "id": "oil_and_gas_equity_crash",
+      "label": "Oil and gas equity crash",
+      "shocks": {
+        "oil_and_gas": -0.35
+      }
+    },
+    {
+      "id": "combined_sector_crash",
+      "label": "Combined sector crash",
+      "shocks": {
+        "banking": -0.3,
+        "it": -0.25,
+        "oil_and_gas": -0.35
+      }
+    }
+  ],
+  "assumptions": [
+    "Sector shocks apply directly to each mapped holding's equity price. Unshocked groups stay flat.",
+    "Reliance is diversified. Its oil and gas assignment is a simplified whole-share scenario proxy.",
+    "The grouping is dated 8 December 2026 and supports current illustrative scenarios.",
+    "Crude-price pass-through, cross-sector spillovers and historical point-in-time sector changes require separate models."
+  ]
+}

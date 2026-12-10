@@ -5,6 +5,136 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/risk/report": {
+      "get": {
+        "summary": "Risk Report",
+        "operationId": "risk_report_risk_report_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/validation": {
+      "get": {
+        "summary": "Validation Report",
+        "operationId": "validation_report_data_validation_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/tools": {
+      "get": {
+        "summary": "Tool Options",
+        "operationId": "tool_options_portfolio_tools_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolOptions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/liquidity": {
+      "post": {
+        "summary": "Liquidity",
+        "operationId": "liquidity_portfolio_liquidity_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiquidityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiquidityResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stress/sectors": {
+      "post": {
+        "summary": "Stress",
+        "operationId": "stress_stress_sectors_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StressRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StressResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -68,6 +198,92 @@
         ],
         "title": "AuditStatus"
       },
+      "BenchmarkMetrics": {
+        "properties": {
+          "beta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta"
+          },
+          "jensen_alpha": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jensen Alpha"
+          },
+          "tracking_error": {
+            "type": "number",
+            "title": "Tracking Error"
+          },
+          "information_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Information Ratio"
+          },
+          "up_capture": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Up Capture"
+          },
+          "down_capture": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Down Capture"
+          }
+        },
+        "type": "object",
+        "required": [
+          "beta",
+          "jensen_alpha",
+          "tracking_error",
+          "information_ratio",
+          "up_capture",
+          "down_capture"
+        ],
+        "title": "BenchmarkMetrics"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
       "Health": {
         "properties": {
           "status": {
@@ -83,6 +299,981 @@
         },
         "type": "object",
         "title": "Health"
+      },
+      "InstrumentCheck": {
+        "properties": {
+          "schema_errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Schema Errors"
+          },
+          "duplicate_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Duplicate Dates"
+          },
+          "ordered": {
+            "type": "boolean",
+            "title": "Ordered"
+          },
+          "invalid_price_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invalid Price Dates"
+          },
+          "invalid_volume_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invalid Volume Dates"
+          },
+          "zero_volume_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Zero Volume Dates"
+          },
+          "missing_expected_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Expected Dates"
+          },
+          "unexpected_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unexpected Dates"
+          },
+          "structurally_valid": {
+            "type": "boolean",
+            "title": "Structurally Valid"
+          },
+          "nse_2026": {
+            "$ref": "#/components/schemas/StructuralCheck"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schema_errors",
+          "duplicate_dates",
+          "ordered",
+          "invalid_price_dates",
+          "invalid_volume_dates",
+          "zero_volume_dates",
+          "missing_expected_dates",
+          "unexpected_dates",
+          "structurally_valid",
+          "nse_2026"
+        ],
+        "title": "InstrumentCheck"
+      },
+      "LiquidityHolding": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "estimated",
+              "zero_capacity",
+              "unknown"
+            ],
+            "title": "Status"
+          },
+          "position_inr": {
+            "type": "number",
+            "title": "Position Inr"
+          },
+          "days_to_exit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days To Exit"
+          },
+          "daily_capacity_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily Capacity Inr"
+          },
+          "sellable_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sellable Inr"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "position_inr",
+          "days_to_exit"
+        ],
+        "title": "LiquidityHolding"
+      },
+      "LiquidityRequest": {
+        "properties": {
+          "positions_inr": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "type": "object",
+            "maxProperties": 25,
+            "minProperties": 1,
+            "title": "Positions Inr"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "participation": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Participation",
+            "default": 0.1
+          },
+          "volume_multiplier": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Volume Multiplier",
+            "default": 1
+          },
+          "horizon_days": {
+            "type": "integer",
+            "maximum": 252.0,
+            "minimum": 1.0,
+            "title": "Horizon Days",
+            "default": 5
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "positions_inr",
+          "as_of"
+        ],
+        "title": "LiquidityRequest"
+      },
+      "LiquidityResponse": {
+        "properties": {
+          "holdings": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/LiquidityHolding"
+            },
+            "type": "object",
+            "title": "Holdings"
+          },
+          "portfolio_value_inr": {
+            "type": "number",
+            "title": "Portfolio Value Inr"
+          },
+          "estimated_sellable_inr": {
+            "type": "number",
+            "title": "Estimated Sellable Inr"
+          },
+          "known_unsold_inr": {
+            "type": "number",
+            "title": "Known Unsold Inr"
+          },
+          "unknown_inr": {
+            "type": "number",
+            "title": "Unknown Inr"
+          },
+          "coverage_fraction": {
+            "type": "number",
+            "title": "Coverage Fraction"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "window_sessions": {
+            "type": "integer",
+            "title": "Window Sessions"
+          },
+          "window_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window Start"
+          },
+          "participation": {
+            "type": "number",
+            "title": "Participation"
+          },
+          "volume_multiplier": {
+            "type": "number",
+            "title": "Volume Multiplier"
+          },
+          "horizon_days": {
+            "type": "integer",
+            "title": "Horizon Days"
+          },
+          "snapshot_id": {
+            "type": "string",
+            "title": "Snapshot Id"
+          },
+          "turnover_artifact_sha256": {
+            "type": "string",
+            "title": "Turnover Artifact Sha256"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "holdings",
+          "portfolio_value_inr",
+          "estimated_sellable_inr",
+          "known_unsold_inr",
+          "unknown_inr",
+          "coverage_fraction",
+          "as_of",
+          "window_sessions",
+          "window_start",
+          "participation",
+          "volume_multiplier",
+          "horizon_days",
+          "snapshot_id",
+          "turnover_artifact_sha256",
+          "source",
+          "assumptions"
+        ],
+        "title": "LiquidityResponse"
+      },
+      "Metrics": {
+        "properties": {
+          "observations": {
+            "type": "integer",
+            "title": "Observations"
+          },
+          "annualized_return": {
+            "type": "number",
+            "title": "Annualized Return"
+          },
+          "annualized_volatility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annualized Volatility"
+          },
+          "sharpe": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe"
+          },
+          "sortino": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sortino"
+          },
+          "max_drawdown": {
+            "type": "number",
+            "title": "Max Drawdown"
+          },
+          "calmar": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calmar"
+          },
+          "historical_var": {
+            "type": "number",
+            "title": "Historical Var"
+          },
+          "historical_cvar": {
+            "type": "number",
+            "title": "Historical Cvar"
+          },
+          "normal_var": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Normal Var"
+          },
+          "normal_cvar": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Normal Cvar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "observations",
+          "annualized_return",
+          "annualized_volatility",
+          "sharpe",
+          "sortino",
+          "max_drawdown",
+          "calmar",
+          "historical_var",
+          "historical_cvar",
+          "normal_var",
+          "normal_cvar"
+        ],
+        "title": "Metrics"
+      },
+      "RiskConfig": {
+        "properties": {
+          "annualization": {
+            "type": "integer",
+            "title": "Annualization"
+          },
+          "risk_free_annual": {
+            "type": "number",
+            "title": "Risk Free Annual"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "annualization",
+          "risk_free_annual",
+          "confidence"
+        ],
+        "title": "RiskConfig"
+      },
+      "RiskReport": {
+        "properties": {
+          "input_hashes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Input Hashes"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "title": "Manifest Sha256"
+          },
+          "quality_policy_sha256": {
+            "type": "string",
+            "title": "Quality Policy Sha256"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "omitted_return_sessions": {
+            "type": "integer",
+            "title": "Omitted Return Sessions"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "config": {
+            "$ref": "#/components/schemas/RiskConfig"
+          },
+          "portfolio": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "benchmark_comparison": {
+            "$ref": "#/components/schemas/BenchmarkMetrics"
+          },
+          "per_asset": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Metrics"
+            },
+            "type": "object",
+            "title": "Per Asset"
+          },
+          "contiguous_window_reports": {
+            "items": {
+              "$ref": "#/components/schemas/RiskWindow"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Contiguous Window Reports"
+          },
+          "normal_tail_caveat": {
+            "type": "string",
+            "title": "Normal Tail Caveat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "input_hashes",
+          "purpose",
+          "manifest_sha256",
+          "quality_policy_sha256",
+          "start",
+          "end",
+          "omitted_return_sessions",
+          "weights",
+          "config",
+          "portfolio",
+          "benchmark_comparison",
+          "per_asset",
+          "contiguous_window_reports",
+          "normal_tail_caveat"
+        ],
+        "title": "RiskReport"
+      },
+      "RiskWindow": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "observations": {
+            "type": "integer",
+            "title": "Observations"
+          },
+          "portfolio": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "benchmark_comparison": {
+            "$ref": "#/components/schemas/BenchmarkMetrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "observations",
+          "portfolio",
+          "benchmark_comparison"
+        ],
+        "title": "RiskWindow"
+      },
+      "Scenario": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "shocks": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Shocks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "shocks"
+        ],
+        "title": "Scenario"
+      },
+      "StressRequest": {
+        "properties": {
+          "positions_inr": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "type": "object",
+            "maxProperties": 25,
+            "minProperties": 1,
+            "title": "Positions Inr"
+          },
+          "shocks": {
+            "additionalProperties": {
+              "type": "number",
+              "maximum": 0.0,
+              "minimum": -1.0
+            },
+            "type": "object",
+            "minProperties": 1,
+            "title": "Shocks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "positions_inr",
+          "shocks"
+        ],
+        "title": "StressRequest"
+      },
+      "StressResponse": {
+        "properties": {
+          "holding_pnl_inr": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Holding Pnl Inr"
+          },
+          "sector_pnl_inr": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Sector Pnl Inr"
+          },
+          "mapped_pnl_inr": {
+            "type": "number",
+            "title": "Mapped Pnl Inr"
+          },
+          "unknown_inr": {
+            "type": "number",
+            "title": "Unknown Inr"
+          },
+          "portfolio_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio Return"
+          },
+          "post_shock_value_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Shock Value Inr"
+          },
+          "portfolio_value_inr": {
+            "type": "number",
+            "title": "Portfolio Value Inr"
+          },
+          "sector_exposure_inr": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Sector Exposure Inr"
+          },
+          "shocks": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Shocks"
+          },
+          "mapping_as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "Mapping As Of"
+          },
+          "mapping_sha256": {
+            "type": "string",
+            "title": "Mapping Sha256"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "holding_pnl_inr",
+          "sector_pnl_inr",
+          "mapped_pnl_inr",
+          "unknown_inr",
+          "portfolio_return",
+          "post_shock_value_inr",
+          "portfolio_value_inr",
+          "sector_exposure_inr",
+          "shocks",
+          "mapping_as_of",
+          "mapping_sha256",
+          "assumptions"
+        ],
+        "title": "StressResponse"
+      },
+      "StructuralCheck": {
+        "properties": {
+          "schema_errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Schema Errors"
+          },
+          "duplicate_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Duplicate Dates"
+          },
+          "ordered": {
+            "type": "boolean",
+            "title": "Ordered"
+          },
+          "invalid_price_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invalid Price Dates"
+          },
+          "invalid_volume_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invalid Volume Dates"
+          },
+          "zero_volume_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Zero Volume Dates"
+          },
+          "missing_expected_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Expected Dates"
+          },
+          "unexpected_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unexpected Dates"
+          },
+          "structurally_valid": {
+            "type": "boolean",
+            "title": "Structurally Valid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schema_errors",
+          "duplicate_dates",
+          "ordered",
+          "invalid_price_dates",
+          "invalid_volume_dates",
+          "zero_volume_dates",
+          "missing_expected_dates",
+          "unexpected_dates",
+          "structurally_valid"
+        ],
+        "title": "StructuralCheck"
+      },
+      "ToolOptions": {
+        "properties": {
+          "instruments": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Instruments"
+          },
+          "sectors": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Sectors"
+          },
+          "sector_weights": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Sector Weights"
+          },
+          "mapping_as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "Mapping As Of"
+          },
+          "available_sessions": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "title": "Available Sessions"
+          },
+          "example_positions_inr": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Example Positions Inr"
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/Scenario"
+            },
+            "type": "array",
+            "title": "Scenarios"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instruments",
+          "sectors",
+          "sector_weights",
+          "mapping_as_of",
+          "available_sessions",
+          "example_positions_inr",
+          "scenarios",
+          "assumptions"
+        ],
+        "title": "ToolOptions"
+      },
+      "ValidationCheck": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "status",
+          "detail"
+        ],
+        "title": "ValidationCheck"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValidationReport": {
+        "properties": {
+          "input_hashes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Input Hashes"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "title": "Manifest Sha256"
+          },
+          "policy_sha256": {
+            "type": "string",
+            "title": "Policy Sha256"
+          },
+          "return_universe_ready": {
+            "type": "boolean",
+            "title": "Return Universe Ready"
+          },
+          "unresolved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unresolved"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationCheck"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "instrument_checks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/InstrumentCheck"
+            },
+            "type": "object",
+            "title": "Instrument Checks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "input_hashes",
+          "manifest_sha256",
+          "policy_sha256",
+          "return_universe_ready",
+          "unresolved",
+          "checks",
+          "instrument_checks"
+        ],
+        "title": "ValidationReport"
       }
     }
   }

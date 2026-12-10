@@ -1,0 +1,13 @@
+{
+  "positions_inr": {
+    "HDFCBANK.NS": 300000.0,
+    "TCS.NS": 300000.0,
+    "RELIANCE.NS": 200000.0,
+    "GOLDBEES.NS": 200000.0
+  },
+  "shocks": {
+    "banking": -0.3,
+    "it": -0.25,
+    "oil_and_gas": -0.35
+  }
+}

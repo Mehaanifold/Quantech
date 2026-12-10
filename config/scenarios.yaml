@@ -1,0 +1,36 @@
+# Scenario grouping as of 8 December 2026. Whole-share price shocks.
+# Reliance is diversified. Its oil/gas assignment is a simplifying scenario proxy.
+as_of: "2026-12-08"
+sectors:
+  banking: Banking
+  it: IT
+  oil_and_gas: Oil and gas equities
+  consumer_staples: Consumer staples
+  industrials: Industrials
+  healthcare: Healthcare
+  auto: Auto
+  gold: Gold
+  liquid: Liquid instruments
+holdings:
+  HDFCBANK.NS: {banking: 1.0}
+  ICICIBANK.NS: {banking: 1.0}
+  SBIN.NS: {banking: 1.0}
+  TCS.NS: {it: 1.0}
+  INFY.NS: {it: 1.0}
+  RELIANCE.NS: {oil_and_gas: 1.0}
+  ITC.NS: {consumer_staples: 1.0}
+  LT.NS: {industrials: 1.0}
+  SUNPHARMA.NS: {healthcare: 1.0}
+  MARUTI.NS: {auto: 1.0}
+  GOLDBEES.NS: {gold: 1.0}
+  LIQUIDBEES.NS: {liquid: 1.0}
+example_positions_inr:
+  HDFCBANK.NS: 300000
+  TCS.NS: 300000
+  RELIANCE.NS: 200000
+  GOLDBEES.NS: 200000
+assumptions:
+  - "Sector shocks apply directly to each mapped holding's equity price. Unshocked groups stay flat."
+  - "Reliance is diversified. Its oil and gas assignment is a simplified whole-share scenario proxy."
+  - "The grouping is dated 8 December 2026 and supports current illustrative scenarios."
+  - "Crude-price pass-through, cross-sector spillovers and historical point-in-time sector changes require separate models."

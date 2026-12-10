@@ -1,5 +1,5 @@
 PYTHON ?= python
-.PHONY: setup data test lint api web all contracts train
+.PHONY: setup data reference review risk tools test lint api web all contracts train
 setup:
 	$(PYTHON) -m pip install -r requirements.lock
 	cd frontend && npm ci
@@ -8,6 +8,14 @@ contracts:
 	cd frontend && npm run types
 data:
 	$(PYTHON) scripts/data_audit.py
+review:
+	$(PYTHON) scripts/review_data.py
+reference:
+	$(PYTHON) scripts/fetch_reference.py
+risk:
+	$(PYTHON) scripts/build_risk_report.py
+tools:
+	$(PYTHON) scripts/build_tool_artifacts.py
 test:
 	cd backend && $(PYTHON) -m pytest
 lint:
@@ -20,4 +28,5 @@ web:
 all:
 	$(PYTHON) scripts/dev.py
 train:
-	@echo Training becomes available in Phase 4.
+	$(PYTHON) scripts/train.py
+	$(PYTHON) scripts/check_ml_features.py

@@ -23,5 +23,9 @@ jobs:
       - run: npm run types && npm run lint && npm run build
         working-directory: frontend
       - run: git diff --exit-code contracts frontend/src/api.d.ts
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npx playwright test
+        working-directory: frontend
     env:
       PYTHONPATH: backend

@@ -1,0 +1,55 @@
+{
+  "holdings": {
+    "HDFCBANK.NS": {
+      "status": "estimated",
+      "position_inr": 300000.0,
+      "days_to_exit": 1,
+      "daily_capacity_inr": 2844543300.0,
+      "sellable_inr": 300000.0,
+      "reason": null
+    },
+    "TCS.NS": {
+      "status": "estimated",
+      "position_inr": 300000.0,
+      "days_to_exit": 1,
+      "daily_capacity_inr": 827086450.0,
+      "sellable_inr": 300000.0,
+      "reason": null
+    },
+    "RELIANCE.NS": {
+      "status": "estimated",
+      "position_inr": 200000.0,
+      "days_to_exit": 1,
+      "daily_capacity_inr": 2198271150.0,
+      "sellable_inr": 200000.0,
+      "reason": null
+    },
+    "GOLDBEES.NS": {
+      "status": "estimated",
+      "position_inr": 200000.0,
+      "days_to_exit": 1,
+      "daily_capacity_inr": 535495000.0,
+      "sellable_inr": 200000.0,
+      "reason": null
+    }
+  },
+  "portfolio_value_inr": 1000000.0,
+  "estimated_sellable_inr": 1000000.0,
+  "known_unsold_inr": 0.0,
+  "unknown_inr": 0.0,
+  "coverage_fraction": 1.0,
+  "as_of": "2026-12-08",
+  "window_sessions": 20,
+  "window_start": "2026-11-09",
+  "participation": 0.1,
+  "volume_multiplier": 1.0,
+  "horizon_days": 5,
+  "snapshot_id": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
+  "turnover_artifact_sha256": "321bd23c9ca0e5b6039228ad86984dbf38b93f0a90066ef60a532b99860c0c35",
+  "source": "NSE EQ bhavcopy official INR traded value",
+  "assumptions": [
+    "Holdings exit concurrently at the selected fraction of median daily INR turnover.",
+    "Estimated trading capacity assumes constant conditions during liquidation.",
+    "Bid-ask spreads, nonlinear market impact, circuit limits and settlement constraints require additional inputs."
+  ]
+}

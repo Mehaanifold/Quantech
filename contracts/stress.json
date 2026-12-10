@@ -1,0 +1,38 @@
+{
+  "holding_pnl_inr": {
+    "HDFCBANK.NS": -90000.0,
+    "TCS.NS": -75000.0,
+    "RELIANCE.NS": -70000.0,
+    "GOLDBEES.NS": 0.0
+  },
+  "sector_pnl_inr": {
+    "banking": -90000.0,
+    "it": -75000.0,
+    "oil_and_gas": -70000.0,
+    "gold": 0.0
+  },
+  "mapped_pnl_inr": -235000.0,
+  "unknown_inr": 0.0,
+  "portfolio_return": -0.235,
+  "post_shock_value_inr": 765000.0,
+  "portfolio_value_inr": 1000000.0,
+  "sector_exposure_inr": {
+    "banking": 300000.0,
+    "it": 300000.0,
+    "oil_and_gas": 200000.0,
+    "gold": 200000.0
+  },
+  "shocks": {
+    "banking": -0.3,
+    "it": -0.25,
+    "oil_and_gas": -0.35
+  },
+  "mapping_as_of": "2026-12-08",
+  "mapping_sha256": "6e5a4176cb942f0749f3b7df4d73f9ab0b558c77a5b1e6ba3632cde1009f3cfd",
+  "assumptions": [
+    "Sector shocks apply directly to each mapped holding's equity price. Unshocked groups stay flat.",
+    "Reliance is diversified. Its oil and gas assignment is a simplified whole-share scenario proxy.",
+    "The grouping is dated 8 December 2026 and supports current illustrative scenarios.",
+    "Crude-price pass-through, cross-sector spillovers and historical point-in-time sector changes require separate models."
+  ]
+}

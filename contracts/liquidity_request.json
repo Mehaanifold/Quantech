@@ -1,0 +1,12 @@
+{
+  "positions_inr": {
+    "HDFCBANK.NS": 300000.0,
+    "TCS.NS": 300000.0,
+    "RELIANCE.NS": 200000.0,
+    "GOLDBEES.NS": 200000.0
+  },
+  "as_of": "2026-12-08",
+  "participation": 0.1,
+  "volume_multiplier": 1.0,
+  "horizon_days": 5
+}

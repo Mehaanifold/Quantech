@@ -2,11 +2,15 @@
 
 import json
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from quantech.config import ROOT
+from quantech.api.risk import export_risk_contracts, router
+from quantech.api.tools import export_tool_contracts, router as tools_router
 
 
 class Health(BaseModel):
@@ -20,12 +24,23 @@ class AuditStatus(BaseModel):
 
 
 app = FastAPI(title="QUANTECH", version="0.1.0")
+app.include_router(router)
+app.include_router(tools_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(_request: Request, exc: RequestValidationError) -> JSONResponse:
+    # Nonfinite rejected inputs cannot be echoed into a standards-compliant JSON response.
+    return JSONResponse(status_code=422, content={
+        "detail": [{"loc": list(error["loc"]), "msg": error["msg"], "type": error["type"]}
+                   for error in exc.errors()],
+    })
 
 
 @app.get("/health", response_model=Health)
@@ -46,6 +61,8 @@ def export_contracts() -> None:
     (folder / "openapi.json").write_text(json.dumps(app.openapi(), indent=2))
     (folder / "health.json").write_text(Health().model_dump_json(indent=2))
     (folder / "audit.json").write_text(AuditStatus(available=False).model_dump_json(indent=2))
+    export_risk_contracts(folder)
+    export_tool_contracts(folder)
 
 
 if __name__ == "__main__":

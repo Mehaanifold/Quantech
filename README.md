@@ -23,6 +23,20 @@ Open http://localhost:5173 and http://localhost:8000/docs. The initial page repo
 
 Read [the data audit](docs/DATA_AUDIT.md), `data/manifest.json` and `artifacts/data_audit.json`. Refresh is explicit. `load_prices(ticker)` reads only local snapshots. Preserve the local parquet files to reproduce an audited snapshot.
 
+Run `python scripts/review_data.py` and `python scripts/build_risk_report.py` with the project environment to generate reviewed quality evidence and descriptive risk tables. Read the [quality decisions](docs/DATA_QUALITY_REVIEW.md) and [metric conventions](docs/RISK_METRICS.md) before interpreting them.
+
+Run `python scripts/fetch_reference.py` before rebuilding reports to refresh the official NSE reference files explicitly. Raw reference responses remain local. The reference manifest, typed report artifacts and fixtures are committed for the offline dashboard. Refreshing inputs invalidates existing report hashes until the review and risk-report scripts are rerun.
+
+The dashboard at http://localhost:5173 displays the saved risk report and validation evidence. API routes are GET /risk/report and GET /data/validation. Run `npx playwright test` from frontend for the browser checks. On Windows the tests use installed Chrome. On Linux install Chromium through Playwright first.
+
+The dashboard also accepts INR holdings for interactive liquidity and sector-crash tools. It exposes verified-date coverage, capacity estimates, hypothetical shocks and holding/sector attribution. Read [the tool assumptions and API guide](docs/PORTFOLIO_TOOLS.md). Build the deployable turnover snapshot with `python scripts/build_tool_artifacts.py` after refreshing its official source files.
+
+## Experimental classifier
+
+Run `make train` in the project environment, or run `python scripts/train.py` followed by `python scripts/check_ml_features.py`. The pipeline uses the reviewed local cache and saves six-fold purged evaluation, a final date holdout, five-model comparisons, ablations and feature checks. Dataset and model binaries remain local. Read the [validation design](docs/VALIDATION.md) and [initial model card](docs/MODEL_CARD.md).
+
+The current experiment has 118,200 rows across 394 distinct dates. Logistic regression leads the purged cross-validation means, and persistence leads the later held-out block. The classifier remains experimental while source review and probability calibration are pending.
+
 For provider failures, place an exported `Date,Close,Adj Close,Volume` CSV at `data/imports/<ticker>.csv` with a sibling JSON recording `source` and `price_convention`. Index imports can omit Adj Close. Keep the original export and record its provenance.
 
 ## Verify

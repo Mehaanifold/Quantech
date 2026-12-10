@@ -1,0 +1,4184 @@
+{
+  "status": "experimental; full return universe awaits data-source approval",
+  "production_approved": false,
+  "input_hashes": {
+    "data/manifest.json": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
+    "data/reference_manifest.json": "a999dce2ec7fa5b4e22b3830454bbf046c169d370a67ad268015eb79d6723a91",
+    "config/universe.yaml": "16e1c91d3ffdfafd94ff73a36a7ec192b7a7a0c158b1544705d92b237f9c2636",
+    "config/data_quality.yaml": "e83a54bd11b762c76f08cbb8ca5b84f088a03771aa113fd11bae6116115032b2",
+    "config/calendar_2026.yaml": "ab91f2ac2a0904bc1edaa1478e34d841d6b81e8ef54e2496324e639049d59fa1",
+    "config/ml.yaml": "ae2f9e8adc807d0eed9c5b385937d8b9088e0fbd97e581eb6f355ffcde49fbe4"
+  },
+  "config": {
+    "portfolios": 300,
+    "seed": 42,
+    "horizon": 20,
+    "stride": 5,
+    "n_splits": 6,
+    "min_train_days": 504,
+    "embargo": 20,
+    "holdout_fraction": 0.2,
+    "model_features": [
+      "beta_60",
+      "correlation_60",
+      "hhi",
+      "top3",
+      "vol_20",
+      "vol_60",
+      "drawdown_252",
+      "skew_60",
+      "kurtosis_60",
+      "vix",
+      "vix_change_20"
+    ]
+  },
+  "assets": [
+    "GOLDBEES.NS",
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "MARUTI.NS"
+  ],
+  "rows": 118200,
+  "portfolios": 300,
+  "distinct_dates": 394,
+  "first_date": "2011-01-10",
+  "last_date": "2025-09-17",
+  "approximate_nonoverlapping_label_episodes": 98.5,
+  "holdout_start": "2023-01-13",
+  "holdout_rows": 23700,
+  "development_rows": 92100,
+  "folds": [
+    {
+      "model": "Persistence",
+      "fold": 0,
+      "train_rows": 11100,
+      "test_rows": 13500,
+      "train_dates": 37,
+      "test_dates": 45,
+      "train_end": "2012-12-31",
+      "test_start": "2013-04-03",
+      "test_end": "2015-12-18",
+      "macro_f1": 0.4865851230606075,
+      "confusion_matrix": [
+        [
+          3447,
+          1571,
+          782
+        ],
+        [
+          1362,
+          1674,
+          1183
+        ],
+        [
+          641,
+          1209,
+          1631
+        ]
+      ],
+      "two_tier_error_share": 0.10540740740740741,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.15539505174284715,
+        0.19463578014253466
+      ]
+    },
+    {
+      "model": "HAR-RV",
+      "fold": 0,
+      "train_rows": 11100,
+      "test_rows": 13500,
+      "train_dates": 37,
+      "test_dates": 45,
+      "train_end": "2012-12-31",
+      "test_start": "2013-04-03",
+      "test_end": "2015-12-18",
+      "macro_f1": 0.4834742352035865,
+      "confusion_matrix": [
+        [
+          3030,
+          2407,
+          363
+        ],
+        [
+          827,
+          2570,
+          822
+        ],
+        [
+          399,
+          1962,
+          1120
+        ]
+      ],
+      "two_tier_error_share": 0.05644444444444444,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.15539505174284715,
+        0.19463578014253466
+      ]
+    },
+    {
+      "model": "EWMA",
+      "fold": 0,
+      "train_rows": 11100,
+      "test_rows": 13500,
+      "train_dates": 37,
+      "test_dates": 45,
+      "train_end": "2012-12-31",
+      "test_start": "2013-04-03",
+      "test_end": "2015-12-18",
+      "macro_f1": 0.4463234153445514,
+      "confusion_matrix": [
+        [
+          2711,
+          2261,
+          828
+        ],
+        [
+          1194,
+          1621,
+          1404
+        ],
+        [
+          482,
+          1286,
+          1713
+        ]
+      ],
+      "two_tier_error_share": 0.09703703703703703,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.15539505174284715,
+        0.19463578014253466
+      ]
+    },
+    {
+      "model": "Logistic regression",
+      "fold": 0,
+      "train_rows": 11100,
+      "test_rows": 13500,
+      "train_dates": 37,
+      "test_dates": 45,
+      "train_end": "2012-12-31",
+      "test_start": "2013-04-03",
+      "test_end": "2015-12-18",
+      "macro_f1": 0.4968585734098469,
+      "confusion_matrix": [
+        [
+          4131,
+          1595,
+          74
+        ],
+        [
+          2346,
+          1704,
+          169
+        ],
+        [
+          1320,
+          979,
+          1182
+        ]
+      ],
+      "two_tier_error_share": 0.10325925925925926,
+      "multiclass_brier": 0.6362962095046844,
+      "per_class_pr_auc": [
+        0.5439542685658597,
+        0.39516995174827707,
+        0.631063339032082
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 10990,
+          "mean_probability": 0.04107856797090796,
+          "observed_frequency": 0.17315741583257507
+        },
+        {
+          "bin": 1,
+          "count": 1013,
+          "mean_probability": 0.28338910952995544,
+          "observed_frequency": 0.3425468904244817
+        },
+        {
+          "bin": 2,
+          "count": 341,
+          "mean_probability": 0.4879553996012044,
+          "observed_frequency": 0.5689149560117303
+        },
+        {
+          "bin": 3,
+          "count": 331,
+          "mean_probability": 0.7163469874528646,
+          "observed_frequency": 0.7854984894259819
+        },
+        {
+          "bin": 4,
+          "count": 825,
+          "mean_probability": 0.925506444319361,
+          "observed_frequency": 0.9418181818181818
+        }
+      ],
+      "thresholds": [
+        0.15539505174284715,
+        0.19463578014253466
+      ]
+    },
+    {
+      "model": "LightGBM",
+      "fold": 0,
+      "train_rows": 11100,
+      "test_rows": 13500,
+      "train_dates": 37,
+      "test_dates": 45,
+      "train_end": "2012-12-31",
+      "test_start": "2013-04-03",
+      "test_end": "2015-12-18",
+      "macro_f1": 0.4819476387183303,
+      "confusion_matrix": [
+        [
+          3073,
+          2270,
+          457
+        ],
+        [
+          1593,
+          1896,
+          730
+        ],
+        [
+          931,
+          986,
+          1564
+        ]
+      ],
+      "two_tier_error_share": 0.10281481481481482,
+      "multiclass_brier": 0.7018576403586392,
+      "per_class_pr_auc": [
+        0.5225836865697229,
+        0.3487328069105236,
+        0.5971510655148011
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 9307,
+          "mean_probability": 0.04751983177851233,
+          "observed_frequency": 0.16890512517459977
+        },
+        {
+          "bin": 1,
+          "count": 1306,
+          "mean_probability": 0.284540752658768,
+          "observed_frequency": 0.23813169984686064
+        },
+        {
+          "bin": 2,
+          "count": 754,
+          "mean_probability": 0.49545362502900947,
+          "observed_frequency": 0.29973474801061006
+        },
+        {
+          "bin": 3,
+          "count": 581,
+          "mean_probability": 0.6982096563066524,
+          "observed_frequency": 0.3253012048192771
+        },
+        {
+          "bin": 4,
+          "count": 1552,
+          "mean_probability": 0.9469186609208284,
+          "observed_frequency": 0.7622422680412371
+        }
+      ],
+      "thresholds": [
+        0.15539505174284715,
+        0.19463578014253466
+      ]
+    },
+    {
+      "model": "Persistence",
+      "fold": 1,
+      "train_rows": 22200,
+      "test_rows": 13500,
+      "train_dates": 74,
+      "test_dates": 45,
+      "train_end": "2013-12-26",
+      "test_start": "2015-12-28",
+      "test_end": "2017-05-16",
+      "macro_f1": 0.449919661647159,
+      "confusion_matrix": [
+        [
+          9454,
+          1719,
+          298
+        ],
+        [
+          741,
+          543,
+          307
+        ],
+        [
+          157,
+          157,
+          124
+        ]
+      ],
+      "two_tier_error_share": 0.0337037037037037,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.15544048701449203,
+        0.19317244111042084
+      ]
+    },
+    {
+      "model": "HAR-RV",
+      "fold": 1,
+      "train_rows": 22200,
+      "test_rows": 13500,
+      "train_dates": 74,
+      "test_dates": 45,
+      "train_end": "2013-12-26",
+      "test_start": "2015-12-28",
+      "test_end": "2017-05-16",
+      "macro_f1": 0.43593467511161466,
+      "confusion_matrix": [
+        [
+          7121,
+          4272,
+          78
+        ],
+        [
+          378,
+          1097,
+          116
+        ],
+        [
+          70,
+          275,
+          93
+        ]
+      ],
+      "two_tier_error_share": 0.010962962962962963,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.15544048701449203,
+        0.19317244111042084
+      ]
+    },
+    {
+      "model": "EWMA",
+      "fold": 1,
+      "train_rows": 22200,
+      "test_rows": 13500,
+      "train_dates": 74,
+      "test_dates": 45,
+      "train_end": "2013-12-26",
+      "test_start": "2015-12-28",
+      "test_end": "2017-05-16",
+      "macro_f1": 0.48563619272793673,
+      "confusion_matrix": [
+        [
+          8888,
+          2212,
+          371
+        ],
+        [
+          391,
+          667,
+          533
+        ],
+        [
+          43,
+          146,
+          249
+        ]
+      ],
+      "two_tier_error_share": 0.030666666666666665,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.15544048701449203,
+        0.19317244111042084
+      ]
+    },
+    {
+      "model": "Logistic regression",
+      "fold": 1,
+      "train_rows": 22200,
+      "test_rows": 13500,
+      "train_dates": 74,
+      "test_dates": 45,
+      "train_end": "2013-12-26",
+      "test_start": "2015-12-28",
+      "test_end": "2017-05-16",
+      "macro_f1": 0.46571444720090094,
+      "confusion_matrix": [
+        [
+          10535,
+          428,
+          508
+        ],
+        [
+          1052,
+          135,
+          404
+        ],
+        [
+          128,
+          10,
+          300
+        ]
+      ],
+      "two_tier_error_share": 0.04711111111111111,
+      "multiclass_brier": 0.2888948267111898,
+      "per_class_pr_auc": [
+        0.9413886718284706,
+        0.1884700866427308,
+        0.3820287123761612
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 10979,
+          "mean_probability": 0.047918061630242946,
+          "observed_frequency": 0.006375808361417251
+        },
+        {
+          "bin": 1,
+          "count": 1459,
+          "mean_probability": 0.28443503350255134,
+          "observed_frequency": 0.058259081562714185
+        },
+        {
+          "bin": 2,
+          "count": 655,
+          "mean_probability": 0.488056051445012,
+          "observed_frequency": 0.16793893129770993
+        },
+        {
+          "bin": 3,
+          "count": 329,
+          "mean_probability": 0.6954981381060158,
+          "observed_frequency": 0.3677811550151976
+        },
+        {
+          "bin": 4,
+          "count": 78,
+          "mean_probability": 0.8577043195031663,
+          "observed_frequency": 0.6666666666666666
+        }
+      ],
+      "thresholds": [
+        0.15544048701449203,
+        0.19317244111042084
+      ]
+    },
+    {
+      "model": "LightGBM",
+      "fold": 1,
+      "train_rows": 22200,
+      "test_rows": 13500,
+      "train_dates": 74,
+      "test_dates": 45,
+      "train_end": "2013-12-26",
+      "test_start": "2015-12-28",
+      "test_end": "2017-05-16",
+      "macro_f1": 0.37450546764179493,
+      "confusion_matrix": [
+        [
+          8566,
+          1687,
+          1218
+        ],
+        [
+          825,
+          328,
+          438
+        ],
+        [
+          168,
+          121,
+          149
+        ]
+      ],
+      "two_tier_error_share": 0.10266666666666667,
+      "multiclass_brier": 0.43032665354476857,
+      "per_class_pr_auc": [
+        0.9371283313746258,
+        0.13855808431059047,
+        0.0791358757646179
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 9137,
+          "mean_probability": 0.0653412688355884,
+          "observed_frequency": 0.010178395534639378
+        },
+        {
+          "bin": 1,
+          "count": 2489,
+          "mean_probability": 0.2900685750002784,
+          "observed_frequency": 0.07593411008437123
+        },
+        {
+          "bin": 2,
+          "count": 1237,
+          "mean_probability": 0.4839557304702607,
+          "observed_frequency": 0.08649959579628133
+        },
+        {
+          "bin": 3,
+          "count": 495,
+          "mean_probability": 0.6834854796238097,
+          "observed_frequency": 0.07474747474747474
+        },
+        {
+          "bin": 4,
+          "count": 142,
+          "mean_probability": 0.8461224154994333,
+          "observed_frequency": 0.08450704225352113
+        }
+      ],
+      "thresholds": [
+        0.15544048701449203,
+        0.19317244111042084
+      ]
+    },
+    {
+      "model": "Persistence",
+      "fold": 2,
+      "train_rows": 35700,
+      "test_rows": 13500,
+      "train_dates": 119,
+      "test_dates": 45,
+      "train_end": "2017-03-16",
+      "test_start": "2017-05-23",
+      "test_end": "2018-07-05",
+      "macro_f1": 0.35493718260518153,
+      "confusion_matrix": [
+        [
+          9061,
+          1580,
+          531
+        ],
+        [
+          1080,
+          370,
+          202
+        ],
+        [
+          537,
+          113,
+          26
+        ]
+      ],
+      "two_tier_error_share": 0.0791111111111111,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.1331224589560932,
+        0.17401829732903928
+      ]
+    },
+    {
+      "model": "HAR-RV",
+      "fold": 2,
+      "train_rows": 35700,
+      "test_rows": 13500,
+      "train_dates": 119,
+      "test_dates": 45,
+      "train_end": "2017-03-16",
+      "test_start": "2017-05-23",
+      "test_end": "2018-07-05",
+      "macro_f1": 0.3402360560966294,
+      "confusion_matrix": [
+        [
+          7560,
+          3385,
+          227
+        ],
+        [
+          817,
+          721,
+          114
+        ],
+        [
+          398,
+          266,
+          12
+        ]
+      ],
+      "two_tier_error_share": 0.046296296296296294,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.1331224589560932,
+        0.17401829732903928
+      ]
+    },
+    {
+      "model": "EWMA",
+      "fold": 2,
+      "train_rows": 35700,
+      "test_rows": 13500,
+      "train_dates": 119,
+      "test_dates": 45,
+      "train_end": "2017-03-16",
+      "test_start": "2017-05-23",
+      "test_end": "2018-07-05",
+      "macro_f1": 0.3771220669565833,
+      "confusion_matrix": [
+        [
+          9182,
+          1700,
+          290
+        ],
+        [
+          974,
+          532,
+          146
+        ],
+        [
+          515,
+          146,
+          15
+        ]
+      ],
+      "two_tier_error_share": 0.05962962962962963,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.1331224589560932,
+        0.17401829732903928
+      ]
+    },
+    {
+      "model": "Logistic regression",
+      "fold": 2,
+      "train_rows": 35700,
+      "test_rows": 13500,
+      "train_dates": 119,
+      "test_dates": 45,
+      "train_end": "2017-03-16",
+      "test_start": "2017-05-23",
+      "test_end": "2018-07-05",
+      "macro_f1": 0.39025693145896717,
+      "confusion_matrix": [
+        [
+          10473,
+          650,
+          49
+        ],
+        [
+          1264,
+          359,
+          29
+        ],
+        [
+          572,
+          97,
+          7
+        ]
+      ],
+      "two_tier_error_share": 0.046,
+      "multiclass_brier": 0.3074104165916515,
+      "per_class_pr_auc": [
+        0.9085410809587706,
+        0.24244306350509126,
+        0.09185350809180019
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 12786,
+          "mean_probability": 0.029808549237314092,
+          "observed_frequency": 0.04661348349757547
+        },
+        {
+          "bin": 1,
+          "count": 587,
+          "mean_probability": 0.2738951250485826,
+          "observed_frequency": 0.11754684838160136
+        },
+        {
+          "bin": 2,
+          "count": 110,
+          "mean_probability": 0.4751745130971917,
+          "observed_frequency": 0.09090909090909091
+        },
+        {
+          "bin": 3,
+          "count": 16,
+          "mean_probability": 0.6619972824914728,
+          "observed_frequency": 0.0625
+        },
+        {
+          "bin": 4,
+          "count": 1,
+          "mean_probability": 0.806439722573476,
+          "observed_frequency": 0.0
+        }
+      ],
+      "thresholds": [
+        0.1331224589560932,
+        0.17401829732903928
+      ]
+    },
+    {
+      "model": "LightGBM",
+      "fold": 2,
+      "train_rows": 35700,
+      "test_rows": 13500,
+      "train_dates": 119,
+      "test_dates": 45,
+      "train_end": "2017-03-16",
+      "test_start": "2017-05-23",
+      "test_end": "2018-07-05",
+      "macro_f1": 0.36379578641305427,
+      "confusion_matrix": [
+        [
+          7997,
+          2647,
+          528
+        ],
+        [
+          795,
+          714,
+          143
+        ],
+        [
+          380,
+          272,
+          24
+        ]
+      ],
+      "two_tier_error_share": 0.06725925925925925,
+      "multiclass_brier": 0.4749507992996444,
+      "per_class_pr_auc": [
+        0.8909384750803827,
+        0.18155293591119404,
+        0.05419629719350412
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 11726,
+          "mean_probability": 0.03367327575029713,
+          "observed_frequency": 0.051168343851270684
+        },
+        {
+          "bin": 1,
+          "count": 994,
+          "mean_probability": 0.2876798675416611,
+          "observed_frequency": 0.0482897384305835
+        },
+        {
+          "bin": 2,
+          "count": 491,
+          "mean_probability": 0.4954756135582459,
+          "observed_frequency": 0.03054989816700611
+        },
+        {
+          "bin": 3,
+          "count": 232,
+          "mean_probability": 0.6851952012179375,
+          "observed_frequency": 0.04741379310344827
+        },
+        {
+          "bin": 4,
+          "count": 57,
+          "mean_probability": 0.86305858546338,
+          "observed_frequency": 0.03508771929824561
+        }
+      ],
+      "thresholds": [
+        0.1331224589560932,
+        0.17401829732903928
+      ]
+    },
+    {
+      "model": "Persistence",
+      "fold": 3,
+      "train_rows": 49200,
+      "test_rows": 13500,
+      "train_dates": 164,
+      "test_dates": 45,
+      "train_end": "2018-05-10",
+      "test_start": "2018-07-12",
+      "test_end": "2020-09-15",
+      "macro_f1": 0.512310170466684,
+      "confusion_matrix": [
+        [
+          1223,
+          851,
+          361
+        ],
+        [
+          924,
+          1779,
+          1932
+        ],
+        [
+          474,
+          1697,
+          4259
+        ]
+      ],
+      "two_tier_error_share": 0.06185185185185185,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.11629983692490266,
+        0.1608125644105323
+      ]
+    },
+    {
+      "model": "HAR-RV",
+      "fold": 3,
+      "train_rows": 49200,
+      "test_rows": 13500,
+      "train_dates": 164,
+      "test_dates": 45,
+      "train_end": "2018-05-10",
+      "test_start": "2018-07-12",
+      "test_end": "2020-09-15",
+      "macro_f1": 0.5248885477655895,
+      "confusion_matrix": [
+        [
+          714,
+          1422,
+          299
+        ],
+        [
+          279,
+          2937,
+          1419
+        ],
+        [
+          69,
+          2422,
+          3939
+        ]
+      ],
+      "two_tier_error_share": 0.02725925925925926,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.11629983692490266,
+        0.1608125644105323
+      ]
+    },
+    {
+      "model": "EWMA",
+      "fold": 3,
+      "train_rows": 49200,
+      "test_rows": 13500,
+      "train_dates": 164,
+      "test_dates": 45,
+      "train_end": "2018-05-10",
+      "test_start": "2018-07-12",
+      "test_end": "2020-09-15",
+      "macro_f1": 0.4958068522629328,
+      "confusion_matrix": [
+        [
+          1093,
+          786,
+          556
+        ],
+        [
+          555,
+          1248,
+          2832
+        ],
+        [
+          383,
+          1050,
+          4997
+        ]
+      ],
+      "two_tier_error_share": 0.06955555555555555,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.11629983692490266,
+        0.1608125644105323
+      ]
+    },
+    {
+      "model": "Logistic regression",
+      "fold": 3,
+      "train_rows": 49200,
+      "test_rows": 13500,
+      "train_dates": 164,
+      "test_dates": 45,
+      "train_end": "2018-05-10",
+      "test_start": "2018-07-12",
+      "test_end": "2020-09-15",
+      "macro_f1": 0.5680976119094383,
+      "confusion_matrix": [
+        [
+          1401,
+          751,
+          283
+        ],
+        [
+          852,
+          1733,
+          2050
+        ],
+        [
+          396,
+          1024,
+          5010
+        ]
+      ],
+      "two_tier_error_share": 0.0502962962962963,
+      "multiclass_brier": 0.509044064420947,
+      "per_class_pr_auc": [
+        0.6053676123111061,
+        0.5151260975958023,
+        0.8267270408312747
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 3440,
+          "mean_probability": 0.08388444741099042,
+          "observed_frequency": 0.12732558139534883
+        },
+        {
+          "bin": 1,
+          "count": 2252,
+          "mean_probability": 0.29891950717138427,
+          "observed_frequency": 0.3641207815275311
+        },
+        {
+          "bin": 2,
+          "count": 1924,
+          "mean_probability": 0.4966660786204364,
+          "observed_frequency": 0.49272349272349275
+        },
+        {
+          "bin": 3,
+          "count": 1725,
+          "mean_probability": 0.6985511140615323,
+          "observed_frequency": 0.5217391304347826
+        },
+        {
+          "bin": 4,
+          "count": 4159,
+          "mean_probability": 0.9605365457149301,
+          "observed_frequency": 0.7992305842750661
+        }
+      ],
+      "thresholds": [
+        0.11629983692490266,
+        0.1608125644105323
+      ]
+    },
+    {
+      "model": "LightGBM",
+      "fold": 3,
+      "train_rows": 49200,
+      "test_rows": 13500,
+      "train_dates": 164,
+      "test_dates": 45,
+      "train_end": "2018-05-10",
+      "test_start": "2018-07-12",
+      "test_end": "2020-09-15",
+      "macro_f1": 0.5122748914708374,
+      "confusion_matrix": [
+        [
+          1453,
+          566,
+          416
+        ],
+        [
+          974,
+          1376,
+          2285
+        ],
+        [
+          389,
+          1654,
+          4387
+        ]
+      ],
+      "two_tier_error_share": 0.05962962962962963,
+      "multiclass_brier": 0.6301646108833013,
+      "per_class_pr_auc": [
+        0.5953977844701298,
+        0.40555622158048477,
+        0.733594105162451
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 4451,
+          "mean_probability": 0.06814232647136165,
+          "observed_frequency": 0.23657605032576948
+        },
+        {
+          "bin": 1,
+          "count": 1611,
+          "mean_probability": 0.29401617208367137,
+          "observed_frequency": 0.48479205462445685
+        },
+        {
+          "bin": 2,
+          "count": 1230,
+          "mean_probability": 0.4962509114509479,
+          "observed_frequency": 0.4666666666666667
+        },
+        {
+          "bin": 3,
+          "count": 1247,
+          "mean_probability": 0.701012898243618,
+          "observed_frequency": 0.3736968724939856
+        },
+        {
+          "bin": 4,
+          "count": 4961,
+          "mean_probability": 0.9680447137682453,
+          "observed_frequency": 0.7167909695625881
+        }
+      ],
+      "thresholds": [
+        0.11629983692490266,
+        0.1608125644105323
+      ]
+    },
+    {
+      "model": "Persistence",
+      "fold": 4,
+      "train_rows": 62700,
+      "test_rows": 13500,
+      "train_dates": 209,
+      "test_dates": 45,
+      "train_end": "2020-07-21",
+      "test_start": "2020-09-22",
+      "test_end": "2021-12-15",
+      "macro_f1": 0.5330978234297953,
+      "confusion_matrix": [
+        [
+          3342,
+          944,
+          410
+        ],
+        [
+          1234,
+          1465,
+          2227
+        ],
+        [
+          181,
+          1226,
+          2471
+        ]
+      ],
+      "two_tier_error_share": 0.04377777777777778,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.1175362736379158,
+        0.16273172513977568
+      ]
+    },
+    {
+      "model": "HAR-RV",
+      "fold": 4,
+      "train_rows": 62700,
+      "test_rows": 13500,
+      "train_dates": 209,
+      "test_dates": 45,
+      "train_end": "2020-07-21",
+      "test_start": "2020-09-22",
+      "test_end": "2021-12-15",
+      "macro_f1": 0.42053312751450056,
+      "confusion_matrix": [
+        [
+          954,
+          3665,
+          77
+        ],
+        [
+          203,
+          3635,
+          1088
+        ],
+        [
+          13,
+          2440,
+          1425
+        ]
+      ],
+      "two_tier_error_share": 0.006666666666666667,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.1175362736379158,
+        0.16273172513977568
+      ]
+    },
+    {
+      "model": "EWMA",
+      "fold": 4,
+      "train_rows": 62700,
+      "test_rows": 13500,
+      "train_dates": 209,
+      "test_dates": 45,
+      "train_end": "2020-07-21",
+      "test_start": "2020-09-22",
+      "test_end": "2021-12-15",
+      "macro_f1": 0.4609538337990293,
+      "confusion_matrix": [
+        [
+          1996,
+          1933,
+          767
+        ],
+        [
+          1106,
+          1593,
+          2227
+        ],
+        [
+          247,
+          1022,
+          2609
+        ]
+      ],
+      "two_tier_error_share": 0.07511111111111111,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.1175362736379158,
+        0.16273172513977568
+      ]
+    },
+    {
+      "model": "Logistic regression",
+      "fold": 4,
+      "train_rows": 62700,
+      "test_rows": 13500,
+      "train_dates": 209,
+      "test_dates": 45,
+      "train_end": "2020-07-21",
+      "test_start": "2020-09-22",
+      "test_end": "2021-12-15",
+      "macro_f1": 0.468605400477337,
+      "confusion_matrix": [
+        [
+          3238,
+          875,
+          583
+        ],
+        [
+          1487,
+          1408,
+          2031
+        ],
+        [
+          447,
+          1645,
+          1786
+        ]
+      ],
+      "two_tier_error_share": 0.07629629629629629,
+      "multiclass_brier": 0.6162330732314922,
+      "per_class_pr_auc": [
+        0.7551134389315767,
+        0.3545340854035489,
+        0.44658669307319165
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 6343,
+          "mean_probability": 0.07847967667632953,
+          "observed_frequency": 0.15387040832413684
+        },
+        {
+          "bin": 1,
+          "count": 2179,
+          "mean_probability": 0.2938273186757912,
+          "observed_frequency": 0.38320330426801286
+        },
+        {
+          "bin": 2,
+          "count": 2282,
+          "mean_probability": 0.5009235389794353,
+          "observed_frequency": 0.4053461875547765
+        },
+        {
+          "bin": 3,
+          "count": 1999,
+          "mean_probability": 0.6960054861329589,
+          "observed_frequency": 0.3661830915457729
+        },
+        {
+          "bin": 4,
+          "count": 697,
+          "mean_probability": 0.8611497935595033,
+          "observed_frequency": 0.5882352941176471
+        }
+      ],
+      "thresholds": [
+        0.1175362736379158,
+        0.16273172513977568
+      ]
+    },
+    {
+      "model": "LightGBM",
+      "fold": 4,
+      "train_rows": 62700,
+      "test_rows": 13500,
+      "train_dates": 209,
+      "test_dates": 45,
+      "train_end": "2020-07-21",
+      "test_start": "2020-09-22",
+      "test_end": "2021-12-15",
+      "macro_f1": 0.5123668354715458,
+      "confusion_matrix": [
+        [
+          2909,
+          1368,
+          419
+        ],
+        [
+          929,
+          2013,
+          1984
+        ],
+        [
+          386,
+          1532,
+          1960
+        ]
+      ],
+      "two_tier_error_share": 0.05962962962962963,
+      "multiclass_brier": 0.6140006004671771,
+      "per_class_pr_auc": [
+        0.7507839535460347,
+        0.41806712991160544,
+        0.4963821389680388
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 6328,
+          "mean_probability": 0.0625123424553496,
+          "observed_frequency": 0.15802781289506954
+        },
+        {
+          "bin": 1,
+          "count": 2164,
+          "mean_probability": 0.29554870313218434,
+          "observed_frequency": 0.29944547134935307
+        },
+        {
+          "bin": 2,
+          "count": 1849,
+          "mean_probability": 0.49644191464136106,
+          "observed_frequency": 0.3677663601946998
+        },
+        {
+          "bin": 3,
+          "count": 1912,
+          "mean_probability": 0.7000664380362671,
+          "observed_frequency": 0.41841004184100417
+        },
+        {
+          "bin": 4,
+          "count": 1247,
+          "mean_probability": 0.8736907191975278,
+          "observed_frequency": 0.6014434643143545
+        }
+      ],
+      "thresholds": [
+        0.1175362736379158,
+        0.16273172513977568
+      ]
+    },
+    {
+      "model": "Persistence",
+      "fold": 5,
+      "train_rows": 76200,
+      "test_rows": 13500,
+      "train_dates": 254,
+      "test_dates": 45,
+      "train_end": "2021-10-18",
+      "test_start": "2021-12-22",
+      "test_end": "2022-11-11",
+      "macro_f1": 0.37027690495694965,
+      "confusion_matrix": [
+        [
+          673,
+          1129,
+          1053
+        ],
+        [
+          829,
+          1491,
+          2248
+        ],
+        [
+          405,
+          2401,
+          3271
+        ]
+      ],
+      "two_tier_error_share": 0.108,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.11712879493746386,
+        0.1616734462153407
+      ]
+    },
+    {
+      "model": "HAR-RV",
+      "fold": 5,
+      "train_rows": 76200,
+      "test_rows": 13500,
+      "train_dates": 254,
+      "test_dates": 45,
+      "train_end": "2021-10-18",
+      "test_start": "2021-12-22",
+      "test_end": "2022-11-11",
+      "macro_f1": 0.29183148772697093,
+      "confusion_matrix": [
+        [
+          18,
+          2509,
+          328
+        ],
+        [
+          122,
+          3311,
+          1135
+        ],
+        [
+          3,
+          4143,
+          1931
+        ]
+      ],
+      "two_tier_error_share": 0.02451851851851852,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.11712879493746386,
+        0.1616734462153407
+      ]
+    },
+    {
+      "model": "EWMA",
+      "fold": 5,
+      "train_rows": 76200,
+      "test_rows": 13500,
+      "train_dates": 254,
+      "test_dates": 45,
+      "train_end": "2021-10-18",
+      "test_start": "2021-12-22",
+      "test_end": "2022-11-11",
+      "macro_f1": 0.33025056731838764,
+      "confusion_matrix": [
+        [
+          19,
+          2007,
+          829
+        ],
+        [
+          102,
+          2162,
+          2304
+        ],
+        [
+          16,
+          2256,
+          3805
+        ]
+      ],
+      "two_tier_error_share": 0.06259259259259259,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.11712879493746386,
+        0.1616734462153407
+      ]
+    },
+    {
+      "model": "Logistic regression",
+      "fold": 5,
+      "train_rows": 76200,
+      "test_rows": 13500,
+      "train_dates": 254,
+      "test_dates": 45,
+      "train_end": "2021-10-18",
+      "test_start": "2021-12-22",
+      "test_end": "2022-11-11",
+      "macro_f1": 0.4788841288570264,
+      "confusion_matrix": [
+        [
+          1403,
+          886,
+          566
+        ],
+        [
+          949,
+          1714,
+          1905
+        ],
+        [
+          477,
+          2150,
+          3450
+        ]
+      ],
+      "two_tier_error_share": 0.07725925925925926,
+      "multiclass_brier": 0.5939153481124402,
+      "per_class_pr_auc": [
+        0.5590137173567107,
+        0.3712583357064182,
+        0.6274454527969447
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 3434,
+          "mean_probability": 0.114110963875227,
+          "observed_frequency": 0.20529994175888178
+        },
+        {
+          "bin": 1,
+          "count": 3614,
+          "mean_probability": 0.2951474546404985,
+          "observed_frequency": 0.4501936912008854
+        },
+        {
+          "bin": 2,
+          "count": 2957,
+          "mean_probability": 0.49293804903313115,
+          "observed_frequency": 0.47751099086912413
+        },
+        {
+          "bin": 3,
+          "count": 1971,
+          "mean_probability": 0.6959378894690675,
+          "observed_frequency": 0.6438356164383562
+        },
+        {
+          "bin": 4,
+          "count": 1524,
+          "mean_probability": 0.8880794651241828,
+          "observed_frequency": 0.6981627296587927
+        }
+      ],
+      "thresholds": [
+        0.11712879493746386,
+        0.1616734462153407
+      ]
+    },
+    {
+      "model": "LightGBM",
+      "fold": 5,
+      "train_rows": 76200,
+      "test_rows": 13500,
+      "train_dates": 254,
+      "test_dates": 45,
+      "train_end": "2021-10-18",
+      "test_start": "2021-12-22",
+      "test_end": "2022-11-11",
+      "macro_f1": 0.5000371694321922,
+      "confusion_matrix": [
+        [
+          993,
+          1433,
+          429
+        ],
+        [
+          484,
+          2435,
+          1649
+        ],
+        [
+          307,
+          2168,
+          3602
+        ]
+      ],
+      "two_tier_error_share": 0.05451851851851852,
+      "multiclass_brier": 0.6166791232793049,
+      "per_class_pr_auc": [
+        0.5397648539062431,
+        0.41701405581021667,
+        0.6367406714403844
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 4436,
+          "mean_probability": 0.09455121318674592,
+          "observed_frequency": 0.21212804328223625
+        },
+        {
+          "bin": 1,
+          "count": 2737,
+          "mean_probability": 0.294748406333318,
+          "observed_frequency": 0.4395323346729996
+        },
+        {
+          "bin": 2,
+          "count": 2226,
+          "mean_probability": 0.49611089367124717,
+          "observed_frequency": 0.5664869721473496
+        },
+        {
+          "bin": 3,
+          "count": 2045,
+          "mean_probability": 0.6935387851955679,
+          "observed_frequency": 0.652322738386308
+        },
+        {
+          "bin": 4,
+          "count": 2056,
+          "mean_probability": 0.9258081944843075,
+          "observed_frequency": 0.6507782101167315
+        }
+      ],
+      "thresholds": [
+        0.11712879493746386,
+        0.1616734462153407
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "model": "Persistence",
+      "macro_f1_mean": 0.4511878110277294,
+      "macro_f1_std": 0.07417618088042233
+    },
+    {
+      "model": "HAR-RV",
+      "macro_f1_mean": 0.4161496882364819,
+      "macro_f1_std": 0.08716110252189097
+    },
+    {
+      "model": "EWMA",
+      "macro_f1_mean": 0.43268215473490357,
+      "macro_f1_std": 0.06535041371024368
+    },
+    {
+      "model": "Logistic regression",
+      "macro_f1_mean": 0.4780695155522528,
+      "macro_f1_std": 0.05729226394020259
+    },
+    {
+      "model": "LightGBM",
+      "macro_f1_mean": 0.4574879648579591,
+      "macro_f1_std": 0.06940652327951019
+    }
+  ],
+  "naive_lightgbm": [
+    {
+      "fold": 0,
+      "macro_f1": 0.790225882625078,
+      "confusion_matrix": [
+        [
+          4393,
+          707,
+          47
+        ],
+        [
+          917,
+          3465,
+          668
+        ],
+        [
+          89,
+          776,
+          4288
+        ]
+      ],
+      "two_tier_error_share": 0.008859934853420195,
+      "multiclass_brier": 0.305690133206555,
+      "per_class_pr_auc": [
+        0.9084224745418833,
+        0.7579102361320382,
+        0.9271278769494863
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 7619,
+          "mean_probability": 0.05986482831653844,
+          "observed_frequency": 0.0213938837117732
+        },
+        {
+          "bin": 1,
+          "count": 2251,
+          "mean_probability": 0.2918537560329915,
+          "observed_frequency": 0.2123500666370502
+        },
+        {
+          "bin": 2,
+          "count": 1640,
+          "mean_probability": 0.49606514769232235,
+          "observed_frequency": 0.5871951219512195
+        },
+        {
+          "bin": 3,
+          "count": 1514,
+          "mean_probability": 0.698437534532822,
+          "observed_frequency": 0.845442536327609
+        },
+        {
+          "bin": 4,
+          "count": 2326,
+          "mean_probability": 0.9209552985975931,
+          "observed_frequency": 0.975494411006019
+        }
+      ],
+      "thresholds": [
+        0.12009682000147354,
+        0.1647470779732043
+      ]
+    },
+    {
+      "fold": 1,
+      "macro_f1": 0.7880499012038608,
+      "confusion_matrix": [
+        [
+          4471,
+          662,
+          46
+        ],
+        [
+          909,
+          3490,
+          753
+        ],
+        [
+          100,
+          771,
+          4148
+        ]
+      ],
+      "two_tier_error_share": 0.009511400651465798,
+      "multiclass_brier": 0.31162012667779865,
+      "per_class_pr_auc": [
+        0.911420547907448,
+        0.7462321588390012,
+        0.915512273133011
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 7617,
+          "mean_probability": 0.0577182189357797,
+          "observed_frequency": 0.025075489037678877
+        },
+        {
+          "bin": 1,
+          "count": 2236,
+          "mean_probability": 0.2964270996417533,
+          "observed_frequency": 0.21556350626118068
+        },
+        {
+          "bin": 2,
+          "count": 1742,
+          "mean_probability": 0.4955157999860865,
+          "observed_frequency": 0.518369690011481
+        },
+        {
+          "bin": 3,
+          "count": 1498,
+          "mean_probability": 0.702566977070798,
+          "observed_frequency": 0.8324432576769025
+        },
+        {
+          "bin": 4,
+          "count": 2257,
+          "mean_probability": 0.9199267892347953,
+          "observed_frequency": 0.972972972972973
+        }
+      ],
+      "thresholds": [
+        0.12014312829734869,
+        0.16495394677148545
+      ]
+    },
+    {
+      "fold": 2,
+      "macro_f1": 0.799059472307302,
+      "confusion_matrix": [
+        [
+          4417,
+          700,
+          53
+        ],
+        [
+          844,
+          3627,
+          643
+        ],
+        [
+          84,
+          759,
+          4223
+        ]
+      ],
+      "two_tier_error_share": 0.008925081433224756,
+      "multiclass_brier": 0.3051903708163681,
+      "per_class_pr_auc": [
+        0.911091145888291,
+        0.758087729143863,
+        0.9244116918415679
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 7675,
+          "mean_probability": 0.060109515766184146,
+          "observed_frequency": 0.02514657980456026
+        },
+        {
+          "bin": 1,
+          "count": 2270,
+          "mean_probability": 0.2940540040697107,
+          "observed_frequency": 0.20176211453744494
+        },
+        {
+          "bin": 2,
+          "count": 1623,
+          "mean_probability": 0.49755766346909436,
+          "observed_frequency": 0.5637707948243993
+        },
+        {
+          "bin": 3,
+          "count": 1496,
+          "mean_probability": 0.7013492981778456,
+          "observed_frequency": 0.8435828877005348
+        },
+        {
+          "bin": 4,
+          "count": 2286,
+          "mean_probability": 0.9176170148275286,
+          "observed_frequency": 0.979002624671916
+        }
+      ],
+      "thresholds": [
+        0.12012985723065624,
+        0.164879571611091
+      ]
+    },
+    {
+      "fold": 3,
+      "macro_f1": 0.7876469432003997,
+      "confusion_matrix": [
+        [
+          4345,
+          679,
+          52
+        ],
+        [
+          931,
+          3541,
+          715
+        ],
+        [
+          98,
+          782,
+          4207
+        ]
+      ],
+      "two_tier_error_share": 0.009771986970684038,
+      "multiclass_brier": 0.31075540426066783,
+      "per_class_pr_auc": [
+        0.9081444640262271,
+        0.7554679699314157,
+        0.9210841105252728
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 7668,
+          "mean_probability": 0.059839639649599534,
+          "observed_frequency": 0.025039123630672927
+        },
+        {
+          "bin": 1,
+          "count": 2208,
+          "mean_probability": 0.292632656685513,
+          "observed_frequency": 0.21603260869565216
+        },
+        {
+          "bin": 2,
+          "count": 1681,
+          "mean_probability": 0.4968400314195901,
+          "observed_frequency": 0.5496728138013087
+        },
+        {
+          "bin": 3,
+          "count": 1505,
+          "mean_probability": 0.6968217546746643,
+          "observed_frequency": 0.840531561461794
+        },
+        {
+          "bin": 4,
+          "count": 2288,
+          "mean_probability": 0.9224978519334676,
+          "observed_frequency": 0.9742132867132867
+        }
+      ],
+      "thresholds": [
+        0.11999606914349073,
+        0.16485356243727647
+      ]
+    },
+    {
+      "fold": 4,
+      "macro_f1": 0.7805542483394677,
+      "confusion_matrix": [
+        [
+          4295,
+          743,
+          47
+        ],
+        [
+          914,
+          3432,
+          753
+        ],
+        [
+          99,
+          801,
+          4266
+        ]
+      ],
+      "two_tier_error_share": 0.009511400651465798,
+      "multiclass_brier": 0.3155096267405883,
+      "per_class_pr_auc": [
+        0.9053029359850965,
+        0.734183180086977,
+        0.9174043041497774
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 7529,
+          "mean_probability": 0.05895682385569874,
+          "observed_frequency": 0.026696772479744987
+        },
+        {
+          "bin": 1,
+          "count": 2257,
+          "mean_probability": 0.29519505504236937,
+          "observed_frequency": 0.22286220646876384
+        },
+        {
+          "bin": 2,
+          "count": 1712,
+          "mean_probability": 0.49749276243122514,
+          "observed_frequency": 0.5478971962616822
+        },
+        {
+          "bin": 3,
+          "count": 1511,
+          "mean_probability": 0.6975330964256932,
+          "observed_frequency": 0.8206485771012575
+        },
+        {
+          "bin": 4,
+          "count": 2341,
+          "mean_probability": 0.9233369617392131,
+          "observed_frequency": 0.9756514310123878
+        }
+      ],
+      "thresholds": [
+        0.12000878867507624,
+        0.16472006734939384
+      ]
+    },
+    {
+      "fold": 5,
+      "macro_f1": 0.785055920347855,
+      "confusion_matrix": [
+        [
+          4320,
+          682,
+          49
+        ],
+        [
+          914,
+          3473,
+          699
+        ],
+        [
+          113,
+          831,
+          4269
+        ]
+      ],
+      "two_tier_error_share": 0.010553745928338762,
+      "multiclass_brier": 0.311726212823623,
+      "per_class_pr_auc": [
+        0.9037470218451686,
+        0.7482630676576512,
+        0.92022148397552
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 7619,
+          "mean_probability": 0.05991484868653248,
+          "observed_frequency": 0.02953143457146607
+        },
+        {
+          "bin": 1,
+          "count": 2227,
+          "mean_probability": 0.29196211906324876,
+          "observed_frequency": 0.22586439155814997
+        },
+        {
+          "bin": 2,
+          "count": 1704,
+          "mean_probability": 0.4988906466045016,
+          "observed_frequency": 0.5686619718309859
+        },
+        {
+          "bin": 3,
+          "count": 1384,
+          "mean_probability": 0.6984730119899968,
+          "observed_frequency": 0.828757225433526
+        },
+        {
+          "bin": 4,
+          "count": 2416,
+          "mean_probability": 0.921913338469593,
+          "observed_frequency": 0.980546357615894
+        }
+      ],
+      "thresholds": [
+        0.1199618700941265,
+        0.16464718034837877
+      ]
+    }
+  ],
+  "holdout": {
+    "Persistence": {
+      "macro_f1": 0.4572527306200039,
+      "confusion_matrix": [
+        [
+          15546,
+          2615,
+          551
+        ],
+        [
+          1744,
+          1108,
+          622
+        ],
+        [
+          694,
+          462,
+          358
+        ]
+      ],
+      "two_tier_error_share": 0.052531645569620256,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.12006208352320837,
+        0.164810646120058
+      ]
+    },
+    "HAR-RV": {
+      "macro_f1": 0.352884792897937,
+      "confusion_matrix": [
+        [
+          7977,
+          10476,
+          259
+        ],
+        [
+          564,
+          2689,
+          221
+        ],
+        [
+          223,
+          1100,
+          191
+        ]
+      ],
+      "two_tier_error_share": 0.020337552742616033,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.12006208352320837,
+        0.164810646120058
+      ]
+    },
+    "EWMA": {
+      "macro_f1": 0.4481833406040376,
+      "confusion_matrix": [
+        [
+          14580,
+          3715,
+          417
+        ],
+        [
+          1578,
+          1687,
+          209
+        ],
+        [
+          448,
+          864,
+          202
+        ]
+      ],
+      "two_tier_error_share": 0.03649789029535865,
+      "multiclass_brier": null,
+      "per_class_pr_auc": null,
+      "high_reliability": null,
+      "thresholds": [
+        0.12006208352320837,
+        0.164810646120058
+      ]
+    },
+    "Logistic regression": {
+      "macro_f1": 0.42175547707732325,
+      "confusion_matrix": [
+        [
+          17788,
+          670,
+          254
+        ],
+        [
+          2622,
+          223,
+          629
+        ],
+        [
+          1073,
+          52,
+          389
+        ]
+      ],
+      "two_tier_error_share": 0.0559915611814346,
+      "multiclass_brier": 0.32063424934194457,
+      "per_class_pr_auc": [
+        0.9256758042517356,
+        0.25075140866611595,
+        0.25166205476442705
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 20874,
+          "mean_probability": 0.04731951406485816,
+          "observed_frequency": 0.04824183194404522
+        },
+        {
+          "bin": 1,
+          "count": 1678,
+          "mean_probability": 0.2814972123775357,
+          "observed_frequency": 0.08343265792610251
+        },
+        {
+          "bin": 2,
+          "count": 748,
+          "mean_probability": 0.4881493357232105,
+          "observed_frequency": 0.20855614973262032
+        },
+        {
+          "bin": 3,
+          "count": 353,
+          "mean_probability": 0.6817791815069055,
+          "observed_frequency": 0.49575070821529743
+        },
+        {
+          "bin": 4,
+          "count": 47,
+          "mean_probability": 0.8371863767586766,
+          "observed_frequency": 0.7659574468085106
+        }
+      ],
+      "thresholds": [
+        0.12006208352320837,
+        0.164810646120058
+      ]
+    },
+    "LightGBM": {
+      "macro_f1": 0.42659543054032834,
+      "confusion_matrix": [
+        [
+          15839,
+          2276,
+          597
+        ],
+        [
+          2053,
+          953,
+          468
+        ],
+        [
+          832,
+          447,
+          235
+        ]
+      ],
+      "two_tier_error_share": 0.06029535864978903,
+      "multiclass_brier": 0.38840836349327157,
+      "per_class_pr_auc": [
+        0.9126389625284602,
+        0.24286888856982883,
+        0.177974053499367
+      ],
+      "high_reliability": [
+        {
+          "bin": 0,
+          "count": 19920,
+          "mean_probability": 0.04697603514409152,
+          "observed_frequency": 0.054819277108433734
+        },
+        {
+          "bin": 1,
+          "count": 2392,
+          "mean_probability": 0.2819169253607092,
+          "observed_frequency": 0.0673076923076923
+        },
+        {
+          "bin": 2,
+          "count": 864,
+          "mean_probability": 0.48434752576701345,
+          "observed_frequency": 0.0787037037037037
+        },
+        {
+          "bin": 3,
+          "count": 401,
+          "mean_probability": 0.6950554487728708,
+          "observed_frequency": 0.26184538653366585
+        },
+        {
+          "bin": 4,
+          "count": 123,
+          "mean_probability": 0.8810354811843514,
+          "observed_frequency": 0.7154471544715447
+        }
+      ],
+      "thresholds": [
+        0.12006208352320837,
+        0.164810646120058
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "fold": 0,
+      "unseen_portfolios": {
+        "macro_f1": 0.4422631884652704,
+        "confusion_matrix": [
+          [
+            526,
+            564,
+            94
+          ],
+          [
+            331,
+            369,
+            143
+          ],
+          [
+            189,
+            196,
+            288
+          ]
+        ],
+        "two_tier_error_share": 0.10481481481481482,
+        "multiclass_brier": 0.7356506296839682,
+        "per_class_pr_auc": [
+          0.49792229761673806,
+          0.33066959315831385,
+          0.5807164764683302
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 1895,
+            "mean_probability": 0.052158925776348716,
+            "observed_frequency": 0.17203166226912928
+          },
+          {
+            "bin": 1,
+            "count": 263,
+            "mean_probability": 0.27751778008842354,
+            "observed_frequency": 0.20532319391634982
+          },
+          {
+            "bin": 2,
+            "count": 132,
+            "mean_probability": 0.4986657169710808,
+            "observed_frequency": 0.30303030303030304
+          },
+          {
+            "bin": 3,
+            "count": 94,
+            "mean_probability": 0.6997099674273782,
+            "observed_frequency": 0.24468085106382978
+          },
+          {
+            "bin": 4,
+            "count": 316,
+            "mean_probability": 0.9393105226328645,
+            "observed_frequency": 0.7278481012658228
+          }
+        ],
+        "thresholds": [
+          0.15517051514076993,
+          0.19493852706864037
+        ]
+      },
+      "absolute_thresholds": {
+        "macro_f1": 0.4491760400541553,
+        "confusion_matrix": [
+          [
+            77,
+            307,
+            37
+          ],
+          [
+            655,
+            6265,
+            1399
+          ],
+          [
+            94,
+            2566,
+            2100
+          ]
+        ],
+        "two_tier_error_share": 0.009703703703703704,
+        "multiclass_brier": 0.554216410881151,
+        "per_class_pr_auc": [
+          0.056079788582987046,
+          0.6965099408360569,
+          0.6385637471608053
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 7486,
+            "mean_probability": 0.06642228433462297,
+            "observed_frequency": 0.2391130109537804
+          },
+          {
+            "bin": 1,
+            "count": 1969,
+            "mean_probability": 0.28901206683795777,
+            "observed_frequency": 0.3417978669375317
+          },
+          {
+            "bin": 2,
+            "count": 1162,
+            "mean_probability": 0.4953470708157983,
+            "observed_frequency": 0.38209982788296043
+          },
+          {
+            "bin": 3,
+            "count": 811,
+            "mean_probability": 0.6953073167666471,
+            "observed_frequency": 0.4204685573366215
+          },
+          {
+            "bin": 4,
+            "count": 2072,
+            "mean_probability": 0.9529728101421109,
+            "observed_frequency": 0.7297297297297297
+          }
+        ],
+        "thresholds": [
+          0.1,
+          0.18
+        ]
+      },
+      "ablations": {
+        "without_vix": {
+          "macro_f1": 0.40545769517767144,
+          "confusion_matrix": [
+            [
+              2368,
+              2838,
+              594
+            ],
+            [
+              1153,
+              2241,
+              825
+            ],
+            [
+              739,
+              1740,
+              1002
+            ]
+          ],
+          "two_tier_error_share": 0.09874074074074074,
+          "multiclass_brier": 0.7606886234411491,
+          "per_class_pr_auc": [
+            0.5333754583686537,
+            0.33201689104848764,
+            0.38717008709656475
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 8874,
+              "mean_probability": 0.05378545457930239,
+              "observed_frequency": 0.20171286905566824
+            },
+            {
+              "bin": 1,
+              "count": 1968,
+              "mean_probability": 0.2901882069979838,
+              "observed_frequency": 0.32113821138211385
+            },
+            {
+              "bin": 2,
+              "count": 1282,
+              "mean_probability": 0.4972188959962516,
+              "observed_frequency": 0.3244929797191888
+            },
+            {
+              "bin": 3,
+              "count": 879,
+              "mean_probability": 0.6904017011297275,
+              "observed_frequency": 0.42775881683731515
+            },
+            {
+              "bin": 4,
+              "count": 497,
+              "mean_probability": 0.8788513280305259,
+              "observed_frequency": 0.5372233400402414
+            }
+          ],
+          "thresholds": [
+            0.15539505174284715,
+            0.19463578014253466
+          ]
+        },
+        "without_trailing_vol": {
+          "macro_f1": 0.4524319869805344,
+          "confusion_matrix": [
+            [
+              2935,
+              2441,
+              424
+            ],
+            [
+              1823,
+              1795,
+              601
+            ],
+            [
+              837,
+              1251,
+              1393
+            ]
+          ],
+          "two_tier_error_share": 0.09340740740740741,
+          "multiclass_brier": 0.7304379250597596,
+          "per_class_pr_auc": [
+            0.5022158099313829,
+            0.3255084722756114,
+            0.575076153998257
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 9680,
+              "mean_probability": 0.04929958162925021,
+              "observed_frequency": 0.17696280991735538
+            },
+            {
+              "bin": 1,
+              "count": 1284,
+              "mean_probability": 0.2841184709557683,
+              "observed_frequency": 0.2616822429906542
+            },
+            {
+              "bin": 2,
+              "count": 612,
+              "mean_probability": 0.4915680216745763,
+              "observed_frequency": 0.27124183006535946
+            },
+            {
+              "bin": 3,
+              "count": 536,
+              "mean_probability": 0.7004951534429954,
+              "observed_frequency": 0.3656716417910448
+            },
+            {
+              "bin": 4,
+              "count": 1388,
+              "mean_probability": 0.9416814444566318,
+              "observed_frequency": 0.770893371757925
+            }
+          ],
+          "thresholds": [
+            0.15539505174284715,
+            0.19463578014253466
+          ]
+        },
+        "actionable_only": {
+          "macro_f1": 0.40545769517767144,
+          "confusion_matrix": [
+            [
+              2368,
+              2838,
+              594
+            ],
+            [
+              1153,
+              2241,
+              825
+            ],
+            [
+              739,
+              1740,
+              1002
+            ]
+          ],
+          "two_tier_error_share": 0.09874074074074074,
+          "multiclass_brier": 0.7606886234411491,
+          "per_class_pr_auc": [
+            0.5333754583686537,
+            0.33201689104848764,
+            0.38717008709656475
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 8874,
+              "mean_probability": 0.05378545457930239,
+              "observed_frequency": 0.20171286905566824
+            },
+            {
+              "bin": 1,
+              "count": 1968,
+              "mean_probability": 0.2901882069979838,
+              "observed_frequency": 0.32113821138211385
+            },
+            {
+              "bin": 2,
+              "count": 1282,
+              "mean_probability": 0.4972188959962516,
+              "observed_frequency": 0.3244929797191888
+            },
+            {
+              "bin": 3,
+              "count": 879,
+              "mean_probability": 0.6904017011297275,
+              "observed_frequency": 0.42775881683731515
+            },
+            {
+              "bin": 4,
+              "count": 497,
+              "mean_probability": 0.8788513280305259,
+              "observed_frequency": 0.5372233400402414
+            }
+          ],
+          "thresholds": [
+            0.15539505174284715,
+            0.19463578014253466
+          ]
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "unseen_portfolios": {
+        "macro_f1": 0.3586709808219742,
+        "confusion_matrix": [
+          [
+            1806,
+            281,
+            287
+          ],
+          [
+            154,
+            35,
+            57
+          ],
+          [
+            41,
+            10,
+            29
+          ]
+        ],
+        "two_tier_error_share": 0.12148148148148148,
+        "multiclass_brier": 0.41644184392965394,
+        "per_class_pr_auc": [
+          0.9412481767021756,
+          0.10742356785855028,
+          0.07126315744054693
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 1871,
+            "mean_probability": 0.0696268345084239,
+            "observed_frequency": 0.010689470871191877
+          },
+          {
+            "bin": 1,
+            "count": 435,
+            "mean_probability": 0.2872930095103744,
+            "observed_frequency": 0.0735632183908046
+          },
+          {
+            "bin": 2,
+            "count": 239,
+            "mean_probability": 0.4900463424246785,
+            "observed_frequency": 0.06694560669456066
+          },
+          {
+            "bin": 3,
+            "count": 123,
+            "mean_probability": 0.6816753011506242,
+            "observed_frequency": 0.0975609756097561
+          },
+          {
+            "bin": 4,
+            "count": 32,
+            "mean_probability": 0.8622556077853364,
+            "observed_frequency": 0.0
+          }
+        ],
+        "thresholds": [
+          0.1554221410138697,
+          0.19342856434603473
+        ]
+      },
+      "absolute_thresholds": {
+        "macro_f1": 0.3584492421211056,
+        "confusion_matrix": [
+          [
+            953,
+            1814,
+            189
+          ],
+          [
+            2435,
+            5607,
+            1735
+          ],
+          [
+            10,
+            549,
+            208
+          ]
+        ],
+        "two_tier_error_share": 0.01474074074074074,
+        "multiclass_brier": 0.6540511174262176,
+        "per_class_pr_auc": [
+          0.2748269539252871,
+          0.7097627239040523,
+          0.10719576581081293
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 7353,
+            "mean_probability": 0.08755184552556045,
+            "observed_frequency": 0.01835985312117503
+          },
+          {
+            "bin": 1,
+            "count": 3366,
+            "mean_probability": 0.2894464412729855,
+            "observed_frequency": 0.08972073677956031
+          },
+          {
+            "bin": 2,
+            "count": 1617,
+            "mean_probability": 0.4889395719678778,
+            "observed_frequency": 0.1422387136672851
+          },
+          {
+            "bin": 3,
+            "count": 857,
+            "mean_probability": 0.6881451247989123,
+            "observed_frequency": 0.08051341890315053
+          },
+          {
+            "bin": 4,
+            "count": 307,
+            "mean_probability": 0.867312235217858,
+            "observed_frequency": 0.10097719869706841
+          }
+        ],
+        "thresholds": [
+          0.1,
+          0.18
+        ]
+      },
+      "ablations": {
+        "without_vix": {
+          "macro_f1": 0.3955811650925705,
+          "confusion_matrix": [
+            [
+              9481,
+              1231,
+              759
+            ],
+            [
+              1080,
+              283,
+              228
+            ],
+            [
+              223,
+              93,
+              122
+            ]
+          ],
+          "two_tier_error_share": 0.07274074074074074,
+          "multiclass_brier": 0.3702430739656418,
+          "per_class_pr_auc": [
+            0.9302293932261566,
+            0.16968888404504548,
+            0.09611980068303072
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 9863,
+              "mean_probability": 0.06543247140577123,
+              "observed_frequency": 0.020176416911690156
+            },
+            {
+              "bin": 1,
+              "count": 2388,
+              "mean_probability": 0.2827530583417743,
+              "observed_frequency": 0.04648241206030151
+            },
+            {
+              "bin": 2,
+              "count": 907,
+              "mean_probability": 0.4819345233861457,
+              "observed_frequency": 0.08269018743109151
+            },
+            {
+              "bin": 3,
+              "count": 265,
+              "mean_probability": 0.6827180196783657,
+              "observed_frequency": 0.11320754716981132
+            },
+            {
+              "bin": 4,
+              "count": 77,
+              "mean_probability": 0.8802629623117736,
+              "observed_frequency": 0.2987012987012987
+            }
+          ],
+          "thresholds": [
+            0.15544048701449203,
+            0.19317244111042084
+          ]
+        },
+        "without_trailing_vol": {
+          "macro_f1": 0.32563723649720405,
+          "confusion_matrix": [
+            [
+              7546,
+              2411,
+              1514
+            ],
+            [
+              914,
+              225,
+              452
+            ],
+            [
+              188,
+              93,
+              157
+            ]
+          ],
+          "two_tier_error_share": 0.12607407407407406,
+          "multiclass_brier": 0.5184215394897055,
+          "per_class_pr_auc": [
+            0.9027082807215077,
+            0.10102253393449093,
+            0.06998270974113745
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 8557,
+              "mean_probability": 0.07465611000865621,
+              "observed_frequency": 0.00993338786958046
+            },
+            {
+              "bin": 1,
+              "count": 2792,
+              "mean_probability": 0.2861440813058265,
+              "observed_frequency": 0.07055873925501432
+            },
+            {
+              "bin": 2,
+              "count": 1470,
+              "mean_probability": 0.48722423771652723,
+              "observed_frequency": 0.07551020408163266
+            },
+            {
+              "bin": 3,
+              "count": 615,
+              "mean_probability": 0.678437299433444,
+              "observed_frequency": 0.06829268292682927
+            },
+            {
+              "bin": 4,
+              "count": 66,
+              "mean_probability": 0.8528135145790455,
+              "observed_frequency": 0.045454545454545456
+            }
+          ],
+          "thresholds": [
+            0.15544048701449203,
+            0.19317244111042084
+          ]
+        },
+        "actionable_only": {
+          "macro_f1": 0.3955811650925705,
+          "confusion_matrix": [
+            [
+              9481,
+              1231,
+              759
+            ],
+            [
+              1080,
+              283,
+              228
+            ],
+            [
+              223,
+              93,
+              122
+            ]
+          ],
+          "two_tier_error_share": 0.07274074074074074,
+          "multiclass_brier": 0.3702430739656418,
+          "per_class_pr_auc": [
+            0.9302293932261566,
+            0.16968888404504548,
+            0.09611980068303072
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 9863,
+              "mean_probability": 0.06543247140577123,
+              "observed_frequency": 0.020176416911690156
+            },
+            {
+              "bin": 1,
+              "count": 2388,
+              "mean_probability": 0.2827530583417743,
+              "observed_frequency": 0.04648241206030151
+            },
+            {
+              "bin": 2,
+              "count": 907,
+              "mean_probability": 0.4819345233861457,
+              "observed_frequency": 0.08269018743109151
+            },
+            {
+              "bin": 3,
+              "count": 265,
+              "mean_probability": 0.6827180196783657,
+              "observed_frequency": 0.11320754716981132
+            },
+            {
+              "bin": 4,
+              "count": 77,
+              "mean_probability": 0.8802629623117736,
+              "observed_frequency": 0.2987012987012987
+            }
+          ],
+          "thresholds": [
+            0.15544048701449203,
+            0.19317244111042084
+          ]
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "unseen_portfolios": {
+        "macro_f1": 0.3513447892780244,
+        "confusion_matrix": [
+          [
+            1661,
+            560,
+            97
+          ],
+          [
+            146,
+            121,
+            20
+          ],
+          [
+            56,
+            37,
+            2
+          ]
+        ],
+        "two_tier_error_share": 0.056666666666666664,
+        "multiclass_brier": 0.46209780231097686,
+        "per_class_pr_auc": [
+          0.9075951894499619,
+          0.15382704914783019,
+          0.04216250044019518
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 2391,
+            "mean_probability": 0.03398782617802063,
+            "observed_frequency": 0.03554997908824759
+          },
+          {
+            "bin": 1,
+            "count": 180,
+            "mean_probability": 0.2877700041096687,
+            "observed_frequency": 0.03888888888888889
+          },
+          {
+            "bin": 2,
+            "count": 76,
+            "mean_probability": 0.4879560513731159,
+            "observed_frequency": 0.013157894736842105
+          },
+          {
+            "bin": 3,
+            "count": 38,
+            "mean_probability": 0.6763955603227376,
+            "observed_frequency": 0.05263157894736842
+          },
+          {
+            "bin": 4,
+            "count": 15,
+            "mean_probability": 0.8614701284960101,
+            "observed_frequency": 0.0
+          }
+        ],
+        "thresholds": [
+          0.13362703672288462,
+          0.17442507468513735
+        ]
+      },
+      "absolute_thresholds": {
+        "macro_f1": 0.3674085421909628,
+        "confusion_matrix": [
+          [
+            2418,
+            2777,
+            281
+          ],
+          [
+            2340,
+            4511,
+            602
+          ],
+          [
+            177,
+            364,
+            30
+          ]
+        ],
+        "two_tier_error_share": 0.03392592592592593,
+        "multiclass_brier": 0.6988335859861137,
+        "per_class_pr_auc": [
+          0.5039677144766705,
+          0.5990691199873974,
+          0.04762394617671141
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 11428,
+            "mean_probability": 0.02720336181541851,
+            "observed_frequency": 0.0432271613580679
+          },
+          {
+            "bin": 1,
+            "count": 929,
+            "mean_probability": 0.28756271034897574,
+            "observed_frequency": 0.04305705059203445
+          },
+          {
+            "bin": 2,
+            "count": 578,
+            "mean_probability": 0.49302728039842736,
+            "observed_frequency": 0.029411764705882353
+          },
+          {
+            "bin": 3,
+            "count": 356,
+            "mean_probability": 0.6923062378777272,
+            "observed_frequency": 0.033707865168539325
+          },
+          {
+            "bin": 4,
+            "count": 209,
+            "mean_probability": 0.8985511696004739,
+            "observed_frequency": 0.03827751196172249
+          }
+        ],
+        "thresholds": [
+          0.1,
+          0.18
+        ]
+      },
+      "ablations": {
+        "without_vix": {
+          "macro_f1": 0.38135341118716864,
+          "confusion_matrix": [
+            [
+              8980,
+              2038,
+              154
+            ],
+            [
+              944,
+              609,
+              99
+            ],
+            [
+              348,
+              308,
+              20
+            ]
+          ],
+          "two_tier_error_share": 0.03718518518518518,
+          "multiclass_brier": 0.4020686701328678,
+          "per_class_pr_auc": [
+            0.910118965767053,
+            0.17238260496693406,
+            0.07398065667759454
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 12308,
+              "mean_probability": 0.04828767871703456,
+              "observed_frequency": 0.04753006174845629
+            },
+            {
+              "bin": 1,
+              "count": 873,
+              "mean_probability": 0.2691430179031395,
+              "observed_frequency": 0.07560137457044673
+            },
+            {
+              "bin": 2,
+              "count": 194,
+              "mean_probability": 0.47937959319852214,
+              "observed_frequency": 0.06701030927835051
+            },
+            {
+              "bin": 3,
+              "count": 108,
+              "mean_probability": 0.6815409180794517,
+              "observed_frequency": 0.1111111111111111
+            },
+            {
+              "bin": 4,
+              "count": 17,
+              "mean_probability": 0.8600745862647533,
+              "observed_frequency": 0.0
+            }
+          ],
+          "thresholds": [
+            0.1331224589560932,
+            0.17401829732903928
+          ]
+        },
+        "without_trailing_vol": {
+          "macro_f1": 0.34078656160056925,
+          "confusion_matrix": [
+            [
+              7290,
+              3200,
+              682
+            ],
+            [
+              760,
+              777,
+              115
+            ],
+            [
+              309,
+              355,
+              12
+            ]
+          ],
+          "two_tier_error_share": 0.07340740740740741,
+          "multiclass_brier": 0.5473017288318511,
+          "per_class_pr_auc": [
+            0.8995387272322934,
+            0.177918211037213,
+            0.05036622126999378
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 11517,
+              "mean_probability": 0.0345254897205878,
+              "observed_frequency": 0.0527915255708952
+            },
+            {
+              "bin": 1,
+              "count": 1052,
+              "mean_probability": 0.28277253589394363,
+              "observed_frequency": 0.051330798479087454
+            },
+            {
+              "bin": 2,
+              "count": 512,
+              "mean_probability": 0.4939314227360334,
+              "observed_frequency": 0.015625
+            },
+            {
+              "bin": 3,
+              "count": 332,
+              "mean_probability": 0.6954389380212214,
+              "observed_frequency": 0.012048192771084338
+            },
+            {
+              "bin": 4,
+              "count": 87,
+              "mean_probability": 0.8532490097989495,
+              "observed_frequency": 0.022988505747126436
+            }
+          ],
+          "thresholds": [
+            0.1331224589560932,
+            0.17401829732903928
+          ]
+        },
+        "actionable_only": {
+          "macro_f1": 0.38135341118716864,
+          "confusion_matrix": [
+            [
+              8980,
+              2038,
+              154
+            ],
+            [
+              944,
+              609,
+              99
+            ],
+            [
+              348,
+              308,
+              20
+            ]
+          ],
+          "two_tier_error_share": 0.03718518518518518,
+          "multiclass_brier": 0.4020686701328678,
+          "per_class_pr_auc": [
+            0.910118965767053,
+            0.17238260496693406,
+            0.07398065667759454
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 12308,
+              "mean_probability": 0.04828767871703456,
+              "observed_frequency": 0.04753006174845629
+            },
+            {
+              "bin": 1,
+              "count": 873,
+              "mean_probability": 0.2691430179031395,
+              "observed_frequency": 0.07560137457044673
+            },
+            {
+              "bin": 2,
+              "count": 194,
+              "mean_probability": 0.47937959319852214,
+              "observed_frequency": 0.06701030927835051
+            },
+            {
+              "bin": 3,
+              "count": 108,
+              "mean_probability": 0.6815409180794517,
+              "observed_frequency": 0.1111111111111111
+            },
+            {
+              "bin": 4,
+              "count": 17,
+              "mean_probability": 0.8600745862647533,
+              "observed_frequency": 0.0
+            }
+          ],
+          "thresholds": [
+            0.1331224589560932,
+            0.17401829732903928
+          ]
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "unseen_portfolios": {
+        "macro_f1": 0.5022958683657216,
+        "confusion_matrix": [
+          [
+            288,
+            152,
+            82
+          ],
+          [
+            197,
+            297,
+            441
+          ],
+          [
+            84,
+            339,
+            820
+          ]
+        ],
+        "two_tier_error_share": 0.061481481481481484,
+        "multiclass_brier": 0.6468165257786566,
+        "per_class_pr_auc": [
+          0.574524704245799,
+          0.39263300459069167,
+          0.7524251080472735
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 949,
+            "mean_probability": 0.06866200634670604,
+            "observed_frequency": 0.24552160168598525
+          },
+          {
+            "bin": 1,
+            "count": 358,
+            "mean_probability": 0.29039373790850576,
+            "observed_frequency": 0.44972067039106145
+          },
+          {
+            "bin": 2,
+            "count": 230,
+            "mean_probability": 0.5028966098989945,
+            "observed_frequency": 0.43043478260869567
+          },
+          {
+            "bin": 3,
+            "count": 227,
+            "mean_probability": 0.7089073035036563,
+            "observed_frequency": 0.3392070484581498
+          },
+          {
+            "bin": 4,
+            "count": 936,
+            "mean_probability": 0.9703467241507634,
+            "observed_frequency": 0.719017094017094
+          }
+        ],
+        "thresholds": [
+          0.11667587277316345,
+          0.16126189898485868
+        ]
+      },
+      "absolute_thresholds": {
+        "macro_f1": 0.47474357224127345,
+        "confusion_matrix": [
+          [
+            667,
+            207,
+            111
+          ],
+          [
+            1602,
+            3013,
+            3016
+          ],
+          [
+            164,
+            1663,
+            3057
+          ]
+        ],
+        "two_tier_error_share": 0.020370370370370372,
+        "multiclass_brier": 0.7118090066290034,
+        "per_class_pr_auc": [
+          0.46273192665276597,
+          0.6339766207492694,
+          0.5716720222525755
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 5541,
+            "mean_probability": 0.059520324275926226,
+            "observed_frequency": 0.2021295794982855
+          },
+          {
+            "bin": 1,
+            "count": 1328,
+            "mean_probability": 0.28991905471920193,
+            "observed_frequency": 0.3953313253012048
+          },
+          {
+            "bin": 2,
+            "count": 1012,
+            "mean_probability": 0.49999226748714615,
+            "observed_frequency": 0.34881422924901184
+          },
+          {
+            "bin": 3,
+            "count": 1069,
+            "mean_probability": 0.699982144571673,
+            "observed_frequency": 0.2441534144059869
+          },
+          {
+            "bin": 4,
+            "count": 4550,
+            "mean_probability": 0.9622984498345909,
+            "observed_frequency": 0.5769230769230769
+          }
+        ],
+        "thresholds": [
+          0.1,
+          0.18
+        ]
+      },
+      "ablations": {
+        "without_vix": {
+          "macro_f1": 0.543387718010937,
+          "confusion_matrix": [
+            [
+              1334,
+              821,
+              280
+            ],
+            [
+              803,
+              1989,
+              1843
+            ],
+            [
+              625,
+              1484,
+              4321
+            ]
+          ],
+          "two_tier_error_share": 0.06703703703703703,
+          "multiclass_brier": 0.5773632887758721,
+          "per_class_pr_auc": [
+            0.5203847800967523,
+            0.47910401044840645,
+            0.6954091320819963
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 4431,
+              "mean_probability": 0.08219770833126416,
+              "observed_frequency": 0.2286165651094561
+            },
+            {
+              "bin": 1,
+              "count": 2142,
+              "mean_probability": 0.2908659742008297,
+              "observed_frequency": 0.41876750700280113
+            },
+            {
+              "bin": 2,
+              "count": 1460,
+              "mean_probability": 0.4956156447568378,
+              "observed_frequency": 0.47465753424657536
+            },
+            {
+              "bin": 3,
+              "count": 1236,
+              "mean_probability": 0.7026926387010629,
+              "observed_frequency": 0.49029126213592233
+            },
+            {
+              "bin": 4,
+              "count": 4231,
+              "mean_probability": 0.9610393113858077,
+              "observed_frequency": 0.7612857480501064
+            }
+          ],
+          "thresholds": [
+            0.11629983692490266,
+            0.1608125644105323
+          ]
+        },
+        "without_trailing_vol": {
+          "macro_f1": 0.5138010881702543,
+          "confusion_matrix": [
+            [
+              1516,
+              445,
+              474
+            ],
+            [
+              939,
+              1153,
+              2543
+            ],
+            [
+              324,
+              1454,
+              4652
+            ]
+          ],
+          "two_tier_error_share": 0.059111111111111114,
+          "multiclass_brier": 0.6157033572904884,
+          "per_class_pr_auc": [
+            0.6296551296603277,
+            0.40790944451133593,
+            0.7828122926258348
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 3862,
+              "mean_probability": 0.05934665852610757,
+              "observed_frequency": 0.21051268772656653
+            },
+            {
+              "bin": 1,
+              "count": 1494,
+              "mean_probability": 0.29625924871117326,
+              "observed_frequency": 0.46586345381526106
+            },
+            {
+              "bin": 2,
+              "count": 1522,
+              "mean_probability": 0.5012417652918962,
+              "observed_frequency": 0.4835742444152431
+            },
+            {
+              "bin": 3,
+              "count": 1684,
+              "mean_probability": 0.7001121586482266,
+              "observed_frequency": 0.3919239904988123
+            },
+            {
+              "bin": 4,
+              "count": 4938,
+              "mean_probability": 0.962281263117218,
+              "observed_frequency": 0.7138517618469016
+            }
+          ],
+          "thresholds": [
+            0.11629983692490266,
+            0.1608125644105323
+          ]
+        },
+        "actionable_only": {
+          "macro_f1": 0.543387718010937,
+          "confusion_matrix": [
+            [
+              1334,
+              821,
+              280
+            ],
+            [
+              803,
+              1989,
+              1843
+            ],
+            [
+              625,
+              1484,
+              4321
+            ]
+          ],
+          "two_tier_error_share": 0.06703703703703703,
+          "multiclass_brier": 0.5773632887758721,
+          "per_class_pr_auc": [
+            0.5203847800967523,
+            0.47910401044840645,
+            0.6954091320819963
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 4431,
+              "mean_probability": 0.08219770833126416,
+              "observed_frequency": 0.2286165651094561
+            },
+            {
+              "bin": 1,
+              "count": 2142,
+              "mean_probability": 0.2908659742008297,
+              "observed_frequency": 0.41876750700280113
+            },
+            {
+              "bin": 2,
+              "count": 1460,
+              "mean_probability": 0.4956156447568378,
+              "observed_frequency": 0.47465753424657536
+            },
+            {
+              "bin": 3,
+              "count": 1236,
+              "mean_probability": 0.7026926387010629,
+              "observed_frequency": 0.49029126213592233
+            },
+            {
+              "bin": 4,
+              "count": 4231,
+              "mean_probability": 0.9610393113858077,
+              "observed_frequency": 0.7612857480501064
+            }
+          ],
+          "thresholds": [
+            0.11629983692490266,
+            0.1608125644105323
+          ]
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "unseen_portfolios": {
+        "macro_f1": 0.5080836076113682,
+        "confusion_matrix": [
+          [
+            630,
+            257,
+            96
+          ],
+          [
+            203,
+            424,
+            387
+          ],
+          [
+            78,
+            297,
+            328
+          ]
+        ],
+        "two_tier_error_share": 0.06444444444444444,
+        "multiclass_brier": 0.6003514971799556,
+        "per_class_pr_auc": [
+          0.7620854740289645,
+          0.4334541449936899,
+          0.4555174415465029
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 1292,
+            "mean_probability": 0.06331944138013067,
+            "observed_frequency": 0.1540247678018576
+          },
+          {
+            "bin": 1,
+            "count": 456,
+            "mean_probability": 0.29706199424221436,
+            "observed_frequency": 0.2565789473684211
+          },
+          {
+            "bin": 2,
+            "count": 419,
+            "mean_probability": 0.49983364424150806,
+            "observed_frequency": 0.31026252983293556
+          },
+          {
+            "bin": 3,
+            "count": 381,
+            "mean_probability": 0.6962258675693243,
+            "observed_frequency": 0.42782152230971127
+          },
+          {
+            "bin": 4,
+            "count": 152,
+            "mean_probability": 0.8657449615432221,
+            "observed_frequency": 0.618421052631579
+          }
+        ],
+        "thresholds": [
+          0.11787614346913433,
+          0.16320726535180394
+        ]
+      },
+      "absolute_thresholds": {
+        "macro_f1": 0.4825088774193129,
+        "confusion_matrix": [
+          [
+            1349,
+            1048,
+            71
+          ],
+          [
+            1609,
+            4844,
+            2190
+          ],
+          [
+            182,
+            1216,
+            991
+          ]
+        ],
+        "two_tier_error_share": 0.018740740740740742,
+        "multiclass_brier": 0.6087013451169685,
+        "per_class_pr_auc": [
+          0.5033194338443359,
+          0.6439489929074453,
+          0.31303974061374945
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 7467,
+            "mean_probability": 0.05281522145283955,
+            "observed_frequency": 0.11678050087049685
+          },
+          {
+            "bin": 1,
+            "count": 2109,
+            "mean_probability": 0.29165763410922224,
+            "observed_frequency": 0.17780938833570412
+          },
+          {
+            "bin": 2,
+            "count": 1529,
+            "mean_probability": 0.5005375222399095,
+            "observed_frequency": 0.24918247220405493
+          },
+          {
+            "bin": 3,
+            "count": 1480,
+            "mean_probability": 0.6959281854003716,
+            "observed_frequency": 0.28175675675675677
+          },
+          {
+            "bin": 4,
+            "count": 915,
+            "mean_probability": 0.8606029506822118,
+            "observed_frequency": 0.37595628415300547
+          }
+        ],
+        "thresholds": [
+          0.1,
+          0.18
+        ]
+      },
+      "ablations": {
+        "without_vix": {
+          "macro_f1": 0.48806464753898665,
+          "confusion_matrix": [
+            [
+              2905,
+              1247,
+              544
+            ],
+            [
+              1664,
+              1992,
+              1270
+            ],
+            [
+              438,
+              1727,
+              1713
+            ]
+          ],
+          "two_tier_error_share": 0.07274074074074074,
+          "multiclass_brier": 0.6479834727415312,
+          "per_class_pr_auc": [
+            0.6435655983834712,
+            0.3761957817870547,
+            0.4856807916704135
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 6855,
+              "mean_probability": 0.0545304965941282,
+              "observed_frequency": 0.1324580598103574
+            },
+            {
+              "bin": 1,
+              "count": 2452,
+              "mean_probability": 0.30191570663198214,
+              "observed_frequency": 0.41557911908646006
+            },
+            {
+              "bin": 2,
+              "count": 2336,
+              "mean_probability": 0.49314005093621216,
+              "observed_frequency": 0.4430650684931507
+            },
+            {
+              "bin": 3,
+              "count": 1384,
+              "mean_probability": 0.6871209603031908,
+              "observed_frequency": 0.4552023121387283
+            },
+            {
+              "bin": 4,
+              "count": 473,
+              "mean_probability": 0.8700670941852436,
+              "observed_frequency": 0.6046511627906976
+            }
+          ],
+          "thresholds": [
+            0.1175362736379158,
+            0.16273172513977568
+          ]
+        },
+        "without_trailing_vol": {
+          "macro_f1": 0.5168774875054453,
+          "confusion_matrix": [
+            [
+              2835,
+              1292,
+              569
+            ],
+            [
+              791,
+              1900,
+              2235
+            ],
+            [
+              390,
+              1286,
+              2202
+            ]
+          ],
+          "two_tier_error_share": 0.07103703703703704,
+          "multiclass_brier": 0.6247727788886858,
+          "per_class_pr_auc": [
+            0.7277511006607958,
+            0.4184832473283784,
+            0.5100142097656717
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 5852,
+              "mean_probability": 0.06295678627503475,
+              "observed_frequency": 0.1481544771018455
+            },
+            {
+              "bin": 1,
+              "count": 2049,
+              "mean_probability": 0.29726761852902117,
+              "observed_frequency": 0.28550512445095166
+            },
+            {
+              "bin": 2,
+              "count": 1907,
+              "mean_probability": 0.5018527432986849,
+              "observed_frequency": 0.33036182485579446
+            },
+            {
+              "bin": 3,
+              "count": 2124,
+              "mean_probability": 0.7024378191425682,
+              "observed_frequency": 0.4105461393596987
+            },
+            {
+              "bin": 4,
+              "count": 1568,
+              "mean_probability": 0.8776432262641463,
+              "observed_frequency": 0.5892857142857143
+            }
+          ],
+          "thresholds": [
+            0.1175362736379158,
+            0.16273172513977568
+          ]
+        },
+        "actionable_only": {
+          "macro_f1": 0.48806464753898665,
+          "confusion_matrix": [
+            [
+              2905,
+              1247,
+              544
+            ],
+            [
+              1664,
+              1992,
+              1270
+            ],
+            [
+              438,
+              1727,
+              1713
+            ]
+          ],
+          "two_tier_error_share": 0.07274074074074074,
+          "multiclass_brier": 0.6479834727415312,
+          "per_class_pr_auc": [
+            0.6435655983834712,
+            0.3761957817870547,
+            0.4856807916704135
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 6855,
+              "mean_probability": 0.0545304965941282,
+              "observed_frequency": 0.1324580598103574
+            },
+            {
+              "bin": 1,
+              "count": 2452,
+              "mean_probability": 0.30191570663198214,
+              "observed_frequency": 0.41557911908646006
+            },
+            {
+              "bin": 2,
+              "count": 2336,
+              "mean_probability": 0.49314005093621216,
+              "observed_frequency": 0.4430650684931507
+            },
+            {
+              "bin": 3,
+              "count": 1384,
+              "mean_probability": 0.6871209603031908,
+              "observed_frequency": 0.4552023121387283
+            },
+            {
+              "bin": 4,
+              "count": 473,
+              "mean_probability": 0.8700670941852436,
+              "observed_frequency": 0.6046511627906976
+            }
+          ],
+          "thresholds": [
+            0.1175362736379158,
+            0.16273172513977568
+          ]
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "unseen_portfolios": {
+        "macro_f1": 0.49674449632623213,
+        "confusion_matrix": [
+          [
+            184,
+            287,
+            90
+          ],
+          [
+            99,
+            487,
+            329
+          ],
+          [
+            62,
+            420,
+            742
+          ]
+        ],
+        "two_tier_error_share": 0.056296296296296296,
+        "multiclass_brier": 0.6131280123060955,
+        "per_class_pr_auc": [
+          0.5223568283469427,
+          0.4240173138279245,
+          0.6354930193289716
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 844,
+            "mean_probability": 0.09731524567697959,
+            "observed_frequency": 0.20497630331753555
+          },
+          {
+            "bin": 1,
+            "count": 571,
+            "mean_probability": 0.29669360370384995,
+            "observed_frequency": 0.4343257443082312
+          },
+          {
+            "bin": 2,
+            "count": 468,
+            "mean_probability": 0.4982011679738012,
+            "observed_frequency": 0.5662393162393162
+          },
+          {
+            "bin": 3,
+            "count": 427,
+            "mean_probability": 0.693587875376597,
+            "observed_frequency": 0.6861826697892272
+          },
+          {
+            "bin": 4,
+            "count": 390,
+            "mean_probability": 0.9233380728924544,
+            "observed_frequency": 0.6282051282051282
+          }
+        ],
+        "thresholds": [
+          0.11750590837477903,
+          0.1622118507160708
+        ]
+      },
+      "absolute_thresholds": {
+        "macro_f1": 0.5116156881854345,
+        "confusion_matrix": [
+          [
+            400,
+            714,
+            47
+          ],
+          [
+            537,
+            5541,
+            2449
+          ],
+          [
+            32,
+            1741,
+            2039
+          ]
+        ],
+        "two_tier_error_share": 0.005851851851851852,
+        "multiclass_brier": 0.5514849913770753,
+        "per_class_pr_auc": [
+          0.42612994544019295,
+          0.7177741962907473,
+          0.4715612061534563
+        ],
+        "high_reliability": [
+          {
+            "bin": 0,
+            "count": 5146,
+            "mean_probability": 0.07763275395497284,
+            "observed_frequency": 0.07481539059463661
+          },
+          {
+            "bin": 1,
+            "count": 2863,
+            "mean_probability": 0.29437731253661964,
+            "observed_frequency": 0.3220398183723367
+          },
+          {
+            "bin": 2,
+            "count": 2067,
+            "mean_probability": 0.49347319971887,
+            "observed_frequency": 0.4852443154329947
+          },
+          {
+            "bin": 3,
+            "count": 1785,
+            "mean_probability": 0.6946065995914318,
+            "observed_frequency": 0.426890756302521
+          },
+          {
+            "bin": 4,
+            "count": 1639,
+            "mean_probability": 0.9279735062403826,
+            "observed_frequency": 0.4514948139109213
+          }
+        ],
+        "thresholds": [
+          0.1,
+          0.18
+        ]
+      },
+      "ablations": {
+        "without_vix": {
+          "macro_f1": 0.3962476635220482,
+          "confusion_matrix": [
+            [
+              968,
+              1489,
+              398
+            ],
+            [
+              1315,
+              1775,
+              1478
+            ],
+            [
+              1535,
+              1702,
+              2840
+            ]
+          ],
+          "two_tier_error_share": 0.1431851851851852,
+          "multiclass_brier": 0.6923509471747206,
+          "per_class_pr_auc": [
+            0.26674046970470355,
+            0.3514732137520523,
+            0.587996603706643
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 4445,
+              "mean_probability": 0.09545668471694127,
+              "observed_frequency": 0.322384701912261
+            },
+            {
+              "bin": 1,
+              "count": 3939,
+              "mean_probability": 0.295322054534957,
+              "observed_frequency": 0.4138106118304138
+            },
+            {
+              "bin": 2,
+              "count": 2887,
+              "mean_probability": 0.49232674729257936,
+              "observed_frequency": 0.5521302390024246
+            },
+            {
+              "bin": 3,
+              "count": 1695,
+              "mean_probability": 0.6917297444963312,
+              "observed_frequency": 0.6106194690265486
+            },
+            {
+              "bin": 4,
+              "count": 534,
+              "mean_probability": 0.863980383034364,
+              "observed_frequency": 0.7209737827715356
+            }
+          ],
+          "thresholds": [
+            0.11712879493746386,
+            0.1616734462153407
+          ]
+        },
+        "without_trailing_vol": {
+          "macro_f1": 0.5485727864297191,
+          "confusion_matrix": [
+            [
+              1245,
+              1093,
+              517
+            ],
+            [
+              406,
+              2412,
+              1750
+            ],
+            [
+              255,
+              1903,
+              3919
+            ]
+          ],
+          "two_tier_error_share": 0.057185185185185186,
+          "multiclass_brier": 0.5926345453634285,
+          "per_class_pr_auc": [
+            0.590791084963926,
+            0.44085733479878997,
+            0.64121350136391
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 4127,
+              "mean_probability": 0.09373637993692967,
+              "observed_frequency": 0.2003876908165738
+            },
+            {
+              "bin": 1,
+              "count": 2524,
+              "mean_probability": 0.30024518467990946,
+              "observed_frequency": 0.40729001584786056
+            },
+            {
+              "bin": 2,
+              "count": 2439,
+              "mean_probability": 0.4974138058666097,
+              "observed_frequency": 0.5301353013530136
+            },
+            {
+              "bin": 3,
+              "count": 2190,
+              "mean_probability": 0.6991901708349973,
+              "observed_frequency": 0.6566210045662101
+            },
+            {
+              "bin": 4,
+              "count": 2220,
+              "mean_probability": 0.9208714672543464,
+              "observed_frequency": 0.6716216216216216
+            }
+          ],
+          "thresholds": [
+            0.11712879493746386,
+            0.1616734462153407
+          ]
+        },
+        "actionable_only": {
+          "macro_f1": 0.3962476635220482,
+          "confusion_matrix": [
+            [
+              968,
+              1489,
+              398
+            ],
+            [
+              1315,
+              1775,
+              1478
+            ],
+            [
+              1535,
+              1702,
+              2840
+            ]
+          ],
+          "two_tier_error_share": 0.1431851851851852,
+          "multiclass_brier": 0.6923509471747206,
+          "per_class_pr_auc": [
+            0.26674046970470355,
+            0.3514732137520523,
+            0.587996603706643
+          ],
+          "high_reliability": [
+            {
+              "bin": 0,
+              "count": 4445,
+              "mean_probability": 0.09545668471694127,
+              "observed_frequency": 0.322384701912261
+            },
+            {
+              "bin": 1,
+              "count": 3939,
+              "mean_probability": 0.295322054534957,
+              "observed_frequency": 0.4138106118304138
+            },
+            {
+              "bin": 2,
+              "count": 2887,
+              "mean_probability": 0.49232674729257936,
+              "observed_frequency": 0.5521302390024246
+            },
+            {
+              "bin": 3,
+              "count": 1695,
+              "mean_probability": 0.6917297444963312,
+              "observed_frequency": 0.6106194690265486
+            },
+            {
+              "bin": 4,
+              "count": 534,
+              "mean_probability": 0.863980383034364,
+              "observed_frequency": 0.7209737827715356
+            }
+          ],
+          "thresholds": [
+            0.11712879493746386,
+            0.1616734462153407
+          ]
+        }
+      }
+    }
+  ],
+  "controls": {
+    "seed": 42,
+    "shuffled_label_macro_f1": [
+      0.3097545439951243,
+      0.27143366941281394,
+      0.27257242809372867,
+      0.2722861186994798
+    ],
+    "shuffled_label_mean": 0.2815116900502867,
+    "chance_tolerance": 0.08,
+    "synthetic_persistent_volatility": {
+      "purged": [
+        0.2822386693354435,
+        0.39597083573331965,
+        0.1903028867803008,
+        0.23701648588071336
+      ],
+      "naive": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "demo_description": "Crafted date-fingerprint memorization demo on simulated persistent-volatility labels; no real market observations."
+  },
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "lightgbm": "4.7.0"
+  },
+  "model_available_after": "2025-10-16",
+  "final_model_thresholds": [
+    0.1095161788126652,
+    0.15413673902523012
+  ],
+  "caveats": [
+    "Eleven eligible equity/gold holdings; debt sleeve excluded pending verified distributions.",
+    "Historical session discrepancies and retrospective corrections remain disclosed.",
+    "Synthetic portfolios share market dates and are highly dependent.",
+    "Volatility tiers are annualized forward-20-session realized-volatility terciles fitted within training folds.",
+    "Classical point forecasts have no probability mapping yet; probability metrics are null.",
+    "Classifier probabilities are uncalibrated.",
+    "Fold windows have equal eligible-date counts and can span different calendar durations.",
+    "Actionable-only and without-VIX ablations coincide because VIX comprises all market-state features.",
+    "Final experimental bundle uses all realized labels after held-out evaluation; it has no production-selection approval."
+  ]
+}

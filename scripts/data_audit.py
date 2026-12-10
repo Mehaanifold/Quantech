@@ -12,6 +12,8 @@ from importlib.metadata import version
 from datetime import datetime, timezone
 from pathlib import Path
 
+from quantech.fingerprints import text_sha256
+
 import pandas as pd
 import yaml
 import yfinance as yf
@@ -96,8 +98,7 @@ def main():
     report = {
         "adapter_version": "0.1.0",
         "yfinance_version": version("yfinance"),
-        "universe_config_sha256": hashlib.sha256(
-            (ROOT / "config/universe.yaml").read_bytes()).hexdigest(),
+        "universe_config_sha256": text_sha256(ROOT / "config/universe.yaml"),
         "fetched_at_utc": datetime.now(timezone.utc).isoformat(),
         "requested_start": config["start"], "end_exclusive": config["end"],
         "instruments": records, "successful": len(frames),

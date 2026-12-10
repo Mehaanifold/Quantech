@@ -2,10 +2,16 @@
 __pycache__/
 .pytest_cache/
 .mypy_cache/
+.hypothesis/
 .ruff_cache/
 *.egg-info/
 node_modules/
 dist/
+test-results/
+playwright-report/
 data/cache/
 data/imports/
+data/reference/
+data/ml/
+artifacts/models/
 *.tmp

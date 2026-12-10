@@ -17,6 +17,46 @@ Fetched all 19 candidates with Yahoo Finance through yfinance. Cached actual ret
 
 Gold and liquid ETF histories stop at 8 December while most series stop at 9 December. Stale prices and outliers require investigation. Exchange-session validation, corporate-action validation, reliable turnover inputs and fund distribution conventions remain part of completing the data engine. The candidate universe clears the initial availability gate. It remains provisional for model training.
 
+## Data-quality review and risk layer
+
+Reviewed the original snapshot and recorded source-backed decisions in DATA_QUALITY_REVIEW.md. The research loader verifies snapshot hashes, quarantines two split-window Gold BeES prices and excludes Liquid BeES returns pending verified reinvested-distribution data. The quality report retains documented Infosys/SBI events and VIX jumps, and records exact coverage dates and maximal stale runs.
+
+Implemented descriptive risk metrics, strict session alignment, Kupiec coverage and buy-and-hold versus daily-rebalanced aggregation. The reproducible cached-data report includes every complete return window and the longest-window example. See RISK_METRICS.md for formulas, units, null behavior and sample assumptions.
+
+Twenty-eight tests pass, including hand-calculated metrics, tail integration, coverage-test boundaries, accounting drift, missing-return handling, exclusion enforcement and snapshot tampering. Ruff passes. Existing API mypy scope passes. Metrics type checking has not yet been added to that scope.
+
 ## Next phase
 
-Review flagged rows and distributions, confirm investable proxies and dated sector maps, verify NSE sessions and implement the complete risk-metrics layer with hand-calculated examples. Keep VIX and non-investable indices outside executable portfolio holdings.
+Resolve the debt/liquid return source, verify NSE sessions and turnover units, then add sector mappings and complete the liquidity/stress adapters. Expose reviewed metrics through API contracts and the dashboard. Keep VIX and non-investable indices outside executable portfolio holdings.
+
+## Risk API, dashboard and validation integration
+
+Added typed risk-report and data-validation endpoints, real-data fixtures and generated frontend contracts. The dashboard displays complete-window risk metrics, holdings, assumptions and validation evidence. Independent request states allow validation to remain usable if the risk report is unavailable.
+
+Added structural validation and the sourced 2026 NSE calendar with amendments. The reference refresh successfully downloaded 39 of 58 requested official files. All twenty recent sessions have official INR turnover for twelve holdings. Four gold split-window files support two explicit research-price corrections. Calendar gaps, including two missing special sessions, remain explicit in report windows.
+
+Thirty-five Python tests pass. Two Chromium browser tests pass for the real-data journey, window selection, mobile width and missing-report recovery. Frontend lint/build, backend lint and the existing API type-check scope pass. The desktop dashboard was visually inspected. Hosted CI and Docker engine execution remain unverified.
+
+Remaining source issues are the Liquid BeES total-return convention, eighteen forbidden older archive downloads, one date-invalid archive response and historical turnover outside the verified recent window. The full return universe remains unapproved for training. The next work should resolve the debt proxy and older session evidence before forecasting, while sector mapping and scenario adapters can proceed independently.
+
+## Interactive liquidity and sector scenarios
+
+Integrated the existing calculation engines through typed GET /portfolio/tools, POST /portfolio/liquidity and POST /stress/sectors routes. Added an explicit dated scenario-group configuration, real-input request/response fixtures and a small deployable official-turnover artifact. Both tools use user-entered INR amounts, and all requests remain offline.
+
+The dashboard supports participation, available-volume stress, horizon and date controls, plus banking, IT, oil/gas and combined presets with editable direct shocks. Results include coverage, exit capacity, unsold/unknown capital, post-shock valuation and attribution. Input changes cancel pending calculations and clear previous results. Reliance's simplified scenario assignment is visible.
+
+Fifty-seven Python tests and four browser tests pass. Backend lint and the configured strict type checks pass, as do frontend lint and build. Desktop tool results were visually inspected. API export and the turnover build reproduce their existing artifacts. Raw caches remain excluded from Git.
+
+The historical-risk display retains its separate portfolio and sample assumptions. The newly integrated tools are independent of forecasting. Next, finish the training-universe evidence and build the date-grouped validation harness before introducing model predictions.
+
+## Purged validation and initial ML classifier
+
+Implemented the explicit-session PurgedWalkForward splitter, strict forward-label purge and embargo, expanding training, date grouping and a separately purged final holdout. Added property tests, randomized-label controls and a clearly synthetic date-fingerprint leakage demo.
+
+Built deterministic capped portfolios, continuous forward-volatility labels, shared causal features, five-model comparisons, unseen-portfolio sensitivity, feature ablations and fixed-cutoff sensitivity. The initial dataset has 118,200 rows and 394 distinct dates. Training and evaluation use the eleven eligible equity/gold holdings, with production approval false.
+
+The initial purged means put logistic regression first at 0.478070 macro-F1. Persistence leads the later holdout at 0.457253. LightGBM scores 0.788432 with shuffled rows and 0.457488 with purged folds. Complete metrics remain in generated artifacts. Current results support continuing the research and retaining the baseline comparison.
+
+Repeated training reproduces the score report. Twenty real-data truncated-history feature checks pass. Local inference demonstrates a historical eligible window and rejects the current incomplete window. Model and dataset binaries stay local. Text fingerprints now normalize line endings so Git checkouts retain source identity across operating systems; raw market-file hashes remain byte-exact.
+
+See VALIDATION.md and MODEL_CARD.md for the initial experimental design and remaining calibration, data-source and model-selection work.

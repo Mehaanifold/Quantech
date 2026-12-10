@@ -3,6 +3,23 @@
 from collections.abc import Mapping, Sequence
 from math import ceil, isfinite
 from statistics import median
+from typing import Literal, NotRequired, TypedDict, cast
+
+
+class HoldingResult(TypedDict):
+    status: Literal["unknown", "estimated", "zero_capacity"]
+    days_to_exit: int | None
+    daily_capacity_inr: NotRequired[float]
+    sellable_inr: NotRequired[float]
+
+
+class LiquidityResult(TypedDict):
+    holdings: dict[str, HoldingResult]
+    portfolio_value_inr: float
+    estimated_sellable_inr: float
+    known_unsold_inr: float
+    unknown_inr: float
+    coverage_fraction: float
 
 
 def analyze_liquidity(
@@ -13,7 +30,7 @@ def analyze_liquidity(
     volume_multiplier: float = 1.0,
     horizon_days: int = 5,
     window: int = 20,
-) -> dict:
+) -> LiquidityResult:
     """Use the last window sessions ending as of the report date, oldest first.
 
     Inputs are aligned to the exchange calendar by the caller. A missing value
@@ -27,9 +44,9 @@ def analyze_liquidity(
     if any(not isfinite(v) or v < 0 for v in positions_inr.values()):
         raise ValueError("Positions must be finite and long-only.")
     total = sum(positions_inr.values())
-    if total <= 0:
+    if not isfinite(total) or total <= 0:
         raise ValueError("Portfolio must have positive value.")
-    rows = {}
+    rows: dict[str, HoldingResult] = {}
     unknown = sellable = 0.0
     for asset, value in positions_inr.items():
         if not value:
@@ -41,7 +58,7 @@ def analyze_liquidity(
             unknown += value
             rows[asset] = {"status": "unknown", "days_to_exit": None}
             continue
-        capacity = median(history) * participation * volume_multiplier
+        capacity = median(cast(Sequence[float], history)) * participation * volume_multiplier
         proceeds = min(value, capacity * horizon_days)
         sellable += proceeds
         rows[asset] = {

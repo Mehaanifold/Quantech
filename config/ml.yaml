@@ -1,0 +1,21 @@
+# Initial experiment configuration fixed before inspecting scores.
+portfolios: 300
+seed: 42
+horizon: 20
+stride: 5
+n_splits: 6
+min_train_days: 504
+embargo: 20
+holdout_fraction: 0.20
+model_features:
+  - beta_60
+  - correlation_60
+  - hhi
+  - top3
+  - vol_20
+  - vol_60
+  - drawdown_252
+  - skew_60
+  - kurtosis_60
+  - vix
+  - vix_change_20

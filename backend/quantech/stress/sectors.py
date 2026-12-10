@@ -2,13 +2,23 @@
 
 from collections.abc import Mapping
 from math import isclose, isfinite
+from typing import TypedDict
+
+
+class StressResult(TypedDict):
+    holding_pnl_inr: dict[str, float | None]
+    sector_pnl_inr: dict[str, float]
+    mapped_pnl_inr: float
+    unknown_inr: float
+    portfolio_return: float | None
+    post_shock_value_inr: float | None
 
 
 def sector_crash(
     positions_inr: Mapping[str, float],
     sector_weights: Mapping[str, Mapping[str, float]],
     shocks: Mapping[str, float],
-) -> dict:
+) -> StressResult:
     """Apply decimal sector returns to fully mapped exposures, once per rupee.
 
     Unshocked sectors have zero assumed return. Omit a holding's mapping
@@ -19,7 +29,7 @@ def sector_crash(
     if any(not isfinite(v) or v < 0 for v in positions_inr.values()):
         raise ValueError("Positions must be finite and long-only.")
     total = sum(positions_inr.values())
-    if total <= 0:
+    if not isfinite(total) or total <= 0:
         raise ValueError("Portfolio must have positive value.")
     by_sector: dict[str, float] = {}
     by_asset: dict[str, float | None] = {}

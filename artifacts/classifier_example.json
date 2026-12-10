@@ -1,0 +1,31 @@
+{
+  "as_of": "2025-10-23",
+  "experimental": true,
+  "production_approved": false,
+  "tier": "Low",
+  "probabilities": {
+    "Low": 0.738556046570069,
+    "Medium": 0.25523314536699565,
+    "High": 0.00621080806293527
+  },
+  "annualized_volatility_cutoffs": [
+    0.1095161788126652,
+    0.15413673902523012
+  ],
+  "features": {
+    "beta_60": 0.8039730616492654,
+    "correlation_60": 0.1131827180555904,
+    "hhi": 0.09090909090909091,
+    "top3": 0.2727272727272727,
+    "vol_20": 0.0710450951458153,
+    "vol_60": 0.07630305061450664,
+    "drawdown_252": 0.0,
+    "skew_60": -0.2622862298135225,
+    "kurtosis_60": -0.7008582003774747,
+    "vix": 11.729999542236328,
+    "vix_change_20": 0.10348066001439205
+  },
+  "model_available_after": "2025-10-16",
+  "probability_calibration": "uncalibrated",
+  "purpose": "Retrospective experimental inference demonstration; excluded from evaluation scores."
+}
