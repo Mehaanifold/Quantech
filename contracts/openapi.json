@@ -453,6 +453,159 @@
         }
       }
     },
+    "/research/options": {
+      "get": {
+        "summary": "Research Options",
+        "operationId": "research_options_research_options_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Phase8Options"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/simulate": {
+      "post": {
+        "summary": "Simulate Portfolio",
+        "operationId": "simulate_portfolio_portfolio_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/replay": {
+      "post": {
+        "summary": "Replay Portfolio",
+        "operationId": "replay_portfolio_portfolio_replay_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/market/regimes": {
+      "get": {
+        "summary": "Market Regimes",
+        "operationId": "market_regimes_market_regimes_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "window_sessions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 504,
+              "minimum": 21,
+              "default": 126,
+              "title": "Window Sessions"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegimeReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -1869,6 +2022,41 @@
         ],
         "title": "CurrentRiskRequest"
       },
+      "EventOption": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "endpoints_covered": {
+            "type": "boolean",
+            "title": "Endpoints Covered"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "start",
+          "end",
+          "endpoints_covered"
+        ],
+        "title": "EventOption"
+      },
       "Explanation": {
         "properties": {
           "class_name": {
@@ -1920,6 +2108,34 @@
           "narrative"
         ],
         "title": "Explanation"
+      },
+      "FanPoint": {
+        "properties": {
+          "session": {
+            "type": "integer",
+            "title": "Session"
+          },
+          "p05": {
+            "type": "number",
+            "title": "P05"
+          },
+          "median": {
+            "type": "number",
+            "title": "Median"
+          },
+          "p95": {
+            "type": "number",
+            "title": "P95"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session",
+          "p05",
+          "median",
+          "p95"
+        ],
+        "title": "FanPoint"
       },
       "GlobalContribution": {
         "properties": {
@@ -2576,6 +2792,65 @@
         ],
         "title": "ParetoPoint"
       },
+      "Phase8Options": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "first_price_date": {
+            "type": "string",
+            "format": "date",
+            "title": "First Price Date"
+          },
+          "eligible_assets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Eligible Assets"
+          },
+          "example_positions_inr": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Example Positions Inr"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventOption"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "default_lookback": {
+            "type": "integer",
+            "title": "Default Lookback"
+          },
+          "maximum_path_sessions": {
+            "type": "integer",
+            "title": "Maximum Path Sessions"
+          },
+          "panel_sha256": {
+            "type": "string",
+            "title": "Panel Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "first_price_date",
+          "eligible_assets",
+          "example_positions_inr",
+          "events",
+          "default_lookback",
+          "maximum_path_sessions",
+          "panel_sha256"
+        ],
+        "title": "Phase8Options"
+      },
       "PortfolioEntry": {
         "properties": {
           "mode": {
@@ -2973,6 +3248,494 @@
         ],
         "title": "RecommendResponse"
       },
+      "RegimeFit": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "signal_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Signal Start"
+          },
+          "train_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train Start"
+          },
+          "train_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train End"
+          },
+          "training_observations": {
+            "type": "integer",
+            "title": "Training Observations"
+          },
+          "training_sequences": {
+            "type": "integer",
+            "title": "Training Sequences"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "iterations": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Iterations"
+          },
+          "log_likelihood": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Log Likelihood"
+          },
+          "state_volatility_centers": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Volatility Centers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "signal_start",
+          "train_start",
+          "train_end",
+          "training_observations",
+          "training_sequences",
+          "method",
+          "reason",
+          "iterations",
+          "log_likelihood",
+          "state_volatility_centers"
+        ],
+        "title": "RegimeFit"
+      },
+      "RegimePoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "fit_id": {
+            "type": "integer",
+            "title": "Fit Id"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "hmm_filtered",
+              "rule_fallback",
+              "unavailable"
+            ],
+            "title": "Method"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "probabilities": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probabilities"
+          },
+          "vix": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vix"
+          },
+          "trailing_volatility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trailing Volatility"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "fit_id",
+          "method",
+          "state",
+          "probabilities",
+          "vix",
+          "trailing_volatility"
+        ],
+        "title": "RegimePoint"
+      },
+      "RegimeReport": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "states": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "States"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/RegimePoint"
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "fits": {
+            "items": {
+              "$ref": "#/components/schemas/RegimeFit"
+            },
+            "type": "array",
+            "title": "Fits"
+          },
+          "input_hashes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Input Hashes"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "library_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Library Versions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "as_of",
+          "states",
+          "points",
+          "fits",
+          "input_hashes",
+          "assumptions",
+          "library_versions"
+        ],
+        "title": "RegimeReport"
+      },
+      "ReplayPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "value_inr": {
+            "type": "number",
+            "title": "Value Inr"
+          },
+          "benchmark_growth": {
+            "type": "number",
+            "title": "Benchmark Growth"
+          },
+          "growth": {
+            "type": "number",
+            "title": "Growth"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "value_inr",
+          "benchmark_growth",
+          "growth"
+        ],
+        "title": "ReplayPoint"
+      },
+      "ReplayRequest": {
+        "properties": {
+          "positions_inr": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "type": "object",
+            "maxProperties": 25,
+            "minProperties": 1,
+            "title": "Positions Inr"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "event_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Event Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "positions_inr",
+          "as_of",
+          "event_id"
+        ],
+        "title": "ReplayRequest"
+      },
+      "ReplayResponse": {
+        "properties": {
+          "protocol_version": {
+            "type": "string",
+            "title": "Protocol Version"
+          },
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "observations": {
+            "type": "integer",
+            "title": "Observations"
+          },
+          "portfolio_value_inr": {
+            "type": "number",
+            "title": "Portfolio Value Inr"
+          },
+          "portfolio_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio Return"
+          },
+          "pnl_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pnl Inr"
+          },
+          "post_value_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Value Inr"
+          },
+          "benchmark_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Return"
+          },
+          "holding_pnl_inr": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Holding Pnl Inr"
+          },
+          "repriced_positions_inr": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Repriced Positions Inr"
+          },
+          "path": {
+            "items": {
+              "$ref": "#/components/schemas/ReplayPoint"
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Metrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "panel_sha256": {
+            "type": "string",
+            "title": "Panel Sha256"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "protocol_version",
+          "event_id",
+          "label",
+          "start",
+          "end",
+          "as_of",
+          "status",
+          "reason",
+          "observations",
+          "portfolio_value_inr",
+          "portfolio_return",
+          "pnl_inr",
+          "post_value_inr",
+          "benchmark_return",
+          "holding_pnl_inr",
+          "repriced_positions_inr",
+          "path",
+          "metrics",
+          "panel_sha256",
+          "assumptions"
+        ],
+        "title": "ReplayResponse"
+      },
       "RiskConfig": {
         "properties": {
           "annualization": {
@@ -3144,6 +3907,297 @@
           "shocks"
         ],
         "title": "Scenario"
+      },
+      "SimulationRequest": {
+        "properties": {
+          "positions_inr": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "type": "object",
+            "maxProperties": 25,
+            "minProperties": 1,
+            "title": "Positions Inr"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "both",
+              "gaussian",
+              "block_bootstrap"
+            ],
+            "title": "Method",
+            "default": "both"
+          },
+          "lookback": {
+            "type": "integer",
+            "maximum": 756.0,
+            "minimum": 60.0,
+            "title": "Lookback",
+            "default": 252
+          },
+          "horizon": {
+            "type": "integer",
+            "maximum": 252.0,
+            "minimum": 1.0,
+            "title": "Horizon",
+            "default": 20
+          },
+          "paths": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 100.0,
+            "title": "Paths",
+            "default": 2000
+          },
+          "block": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Block",
+            "default": 5
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 42
+          },
+          "drift": {
+            "type": "string",
+            "enum": [
+              "zero_log",
+              "historical_log"
+            ],
+            "title": "Drift",
+            "default": "zero_log"
+          },
+          "target_return": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": -1.0,
+            "title": "Target Return",
+            "default": 0.05
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "positions_inr",
+          "as_of"
+        ],
+        "title": "SimulationRequest"
+      },
+      "SimulationResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "protocol_version": {
+            "type": "string",
+            "title": "Protocol Version"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "panel_sha256": {
+            "type": "string",
+            "title": "Panel Sha256"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/SimulationResult"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "protocol_version",
+          "weights",
+          "panel_sha256",
+          "results",
+          "assumptions"
+        ],
+        "title": "SimulationResponse"
+      },
+      "SimulationResult": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "paths": {
+            "type": "integer",
+            "title": "Paths"
+          },
+          "horizon_sessions": {
+            "type": "integer",
+            "title": "Horizon Sessions"
+          },
+          "block_sessions": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Block Sessions"
+          },
+          "drift": {
+            "type": "string",
+            "title": "Drift"
+          },
+          "fit_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Fit Start"
+          },
+          "fit_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Fit End"
+          },
+          "fit_sessions": {
+            "type": "integer",
+            "title": "Fit Sessions"
+          },
+          "portfolio_value_inr": {
+            "type": "number",
+            "title": "Portfolio Value Inr"
+          },
+          "target_return": {
+            "type": "number",
+            "title": "Target Return"
+          },
+          "probability_loss": {
+            "type": "number",
+            "title": "Probability Loss"
+          },
+          "probability_target": {
+            "type": "number",
+            "title": "Probability Target"
+          },
+          "loss_frequency_interval_95": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Loss Frequency Interval 95"
+          },
+          "target_frequency_interval_95": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Target Frequency Interval 95"
+          },
+          "mean_terminal_return": {
+            "type": "number",
+            "title": "Mean Terminal Return"
+          },
+          "median_terminal_return": {
+            "type": "number",
+            "title": "Median Terminal Return"
+          },
+          "terminal_return_p05": {
+            "type": "number",
+            "title": "Terminal Return P05"
+          },
+          "terminal_return_p95": {
+            "type": "number",
+            "title": "Terminal Return P95"
+          },
+          "terminal_var_95": {
+            "type": "number",
+            "title": "Terminal Var 95"
+          },
+          "terminal_cvar_95": {
+            "type": "number",
+            "title": "Terminal Cvar 95"
+          },
+          "terminal_var_inr": {
+            "type": "number",
+            "title": "Terminal Var Inr"
+          },
+          "terminal_cvar_inr": {
+            "type": "number",
+            "title": "Terminal Cvar Inr"
+          },
+          "median_max_drawdown": {
+            "type": "number",
+            "title": "Median Max Drawdown"
+          },
+          "p95_max_drawdown": {
+            "type": "number",
+            "title": "P95 Max Drawdown"
+          },
+          "fan": {
+            "items": {
+              "$ref": "#/components/schemas/FanPoint"
+            },
+            "type": "array",
+            "title": "Fan"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "seed",
+          "paths",
+          "horizon_sessions",
+          "block_sessions",
+          "drift",
+          "fit_start",
+          "fit_end",
+          "fit_sessions",
+          "portfolio_value_inr",
+          "target_return",
+          "probability_loss",
+          "probability_target",
+          "loss_frequency_interval_95",
+          "target_frequency_interval_95",
+          "mean_terminal_return",
+          "median_terminal_return",
+          "terminal_return_p05",
+          "terminal_return_p95",
+          "terminal_var_95",
+          "terminal_cvar_95",
+          "terminal_var_inr",
+          "terminal_cvar_inr",
+          "median_max_drawdown",
+          "p95_max_drawdown",
+          "fan"
+        ],
+        "title": "SimulationResult"
       },
       "StressRequest": {
         "properties": {

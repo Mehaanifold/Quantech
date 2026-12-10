@@ -98,3 +98,13 @@ Added stateless manual INR values, quantity × user-supplied INR mark, and weigh
 One applied portfolio now supplies positions, weights, valuation date and capital to current risk, classification/SHAP, allocation/counterfactual, liquidity and sector analysis. Reapplying a changed portfolio clears previous results. Draft edits preserve the applied state. Missing model sleeves and unsupported dates retain all holdings and disable the affected whole-portfolio tools. User valuations remain unverified, saved backtests remain independent and portfolios are held only in page-session memory.
 
 Three major phases remain after this Phase 7 entry deliverable: Phase 8 simulation/stress/regimes, Phase 9 governance/optional extensions and Phase 10 reproduction/deployment/presentation. Earlier research gates remain open as recorded above; no production-readiness claim is implied by the dashboard integration.
+
+## Phase 8 simulation, historical stress and regimes
+
+Added seeded Ledoit-Wolf log-Gaussian and joint moving-block simulations with explicit log-drift assumptions, horizon loss/target frequencies, Monte Carlo sampling intervals, terminal tails, drawdowns and INR percentile bands. Missing held-asset history rejects the full estimation window. Controlled distribution tests verify quantiles, dependence, tail differences and deterministic seeding.
+
+Added exact cached historical event replays with buy-and-hold drift, per-holding attribution and benchmark comparison. Registry coverage includes explicit unavailable 2008 history. The equal-value COVID example returns approximately −32.523%; actual results and source hashes are retained.
+
+Added a three-state diagonal Gaussian HMM, segmented past-only fitting, calendar-anchored refits and forward-filtered market probabilities, with explicit rule fallback and unavailable-feature states. Future-data tests verify unchanged earlier filtered outputs. The frozen two-year artifact contains 502 HMM-filtered points and two unavailable observations. Numerical versions and input/code fingerprints support reproduction.
+
+Integrated all three views into typed API routes and the shared applied-portfolio dashboard, with controls, charts, coverage, stale-result clearing and independent regime recovery. Two major phases remain: Phase 9 governance/optional extensions and Phase 10 reproduction/deployment/presentation. Optional combined price/volume execution and earlier model/data/final-evaluation gates remain open.

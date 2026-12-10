@@ -1,0 +1,17 @@
+{
+  "positions_inr": {
+    "GOLDBEES.NS": 100000.0,
+    "RELIANCE.NS": 100000.0,
+    "TCS.NS": 100000.0,
+    "INFY.NS": 100000.0,
+    "HDFCBANK.NS": 100000.0,
+    "ICICIBANK.NS": 100000.0,
+    "SBIN.NS": 100000.0,
+    "ITC.NS": 100000.0,
+    "LT.NS": 100000.0,
+    "SUNPHARMA.NS": 100000.0,
+    "MARUTI.NS": 100000.0
+  },
+  "as_of": "2026-12-09",
+  "event_id": "covid_crash_2020"
+}

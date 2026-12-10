@@ -1,0 +1,196 @@
+{
+  "protocol_version": "phase8-research-v1",
+  "event_id": "covid_crash_2020",
+  "label": "COVID-19 crash",
+  "start": "2020-02-19",
+  "end": "2020-03-23",
+  "as_of": "2026-12-09",
+  "status": "available",
+  "reason": null,
+  "observations": 21,
+  "portfolio_value_inr": 1100000.0,
+  "portfolio_return": -0.325230745782931,
+  "pnl_inr": -357753.8203612241,
+  "post_value_inr": 742246.1796387759,
+  "benchmark_return": -0.37239712063907626,
+  "holding_pnl_inr": {
+    "GOLDBEES.NS": -4603.646605438917,
+    "HDFCBANK.NS": -37129.231690280525,
+    "ICICIBANK.NS": -47870.76660345324,
+    "INFY.NS": -34230.733883824476,
+    "ITC.NS": -25350.74835513899,
+    "LT.NS": -43495.40326758963,
+    "MARUTI.NS": -37537.3708933897,
+    "RELIANCE.NS": -41212.265666479056,
+    "SBIN.NS": -43312.00721763874,
+    "SUNPHARMA.NS": -19588.654912416358,
+    "TCS.NS": -23422.991265574427
+  },
+  "repriced_positions_inr": {
+    "GOLDBEES.NS": 95396.35339456108,
+    "HDFCBANK.NS": 62870.768309719475,
+    "ICICIBANK.NS": 52129.23339654676,
+    "INFY.NS": 65769.26611617552,
+    "ITC.NS": 74649.25164486101,
+    "LT.NS": 56504.59673241037,
+    "MARUTI.NS": 62462.6291066103,
+    "RELIANCE.NS": 58787.734333520944,
+    "SBIN.NS": 56687.99278236126,
+    "SUNPHARMA.NS": 80411.34508758364,
+    "TCS.NS": 76577.00873442557
+  },
+  "path": [
+    {
+      "date": "2020-02-19",
+      "value_inr": 1100000.0,
+      "benchmark_growth": 100.0,
+      "growth": 100.0
+    },
+    {
+      "date": "2020-02-20",
+      "value_inr": 1099402.611355281,
+      "benchmark_growth": 99.62847475404935,
+      "growth": 99.94569194138919
+    },
+    {
+      "date": "2020-02-24",
+      "value_inr": 1084448.0079647428,
+      "benchmark_growth": 97.55482075187393,
+      "growth": 98.58618254224935
+    },
+    {
+      "date": "2020-02-25",
+      "value_inr": 1077235.2001829813,
+      "benchmark_growth": 97.29504622804266,
+      "growth": 97.93047274390739
+    },
+    {
+      "date": "2020-02-26",
+      "value_inr": 1061276.1838821203,
+      "benchmark_growth": 96.31037385915768,
+      "growth": 96.47965308019275
+    },
+    {
+      "date": "2020-02-27",
+      "value_inr": 1059271.3437779674,
+      "benchmark_growth": 95.93761642378038,
+      "growth": 96.29739488890613
+    },
+    {
+      "date": "2020-02-28",
+      "value_inr": 1028093.432017618,
+      "benchmark_growth": 92.37870705799715,
+      "growth": 93.4630392743289
+    },
+    {
+      "date": "2020-03-02",
+      "value_inr": 1020489.6467238612,
+      "benchmark_growth": 91.80967714865245,
+      "growth": 92.77178606580556
+    },
+    {
+      "date": "2020-03-03",
+      "value_inr": 1035717.9359573149,
+      "benchmark_growth": 93.21616903126234,
+      "growth": 94.15617599611954
+    },
+    {
+      "date": "2020-03-04",
+      "value_inr": 1035994.5136731951,
+      "benchmark_growth": 92.78486246430477,
+      "growth": 94.18131942483592
+    },
+    {
+      "date": "2020-03-05",
+      "value_inr": 1036125.620489719,
+      "benchmark_growth": 92.9333050493512,
+      "growth": 94.1932382263381
+    },
+    {
+      "date": "2020-03-06",
+      "value_inr": 1018876.5820384256,
+      "benchmark_growth": 90.62791084618233,
+      "growth": 92.62514382167507
+    },
+    {
+      "date": "2020-03-09",
+      "value_inr": 971006.8483972339,
+      "benchmark_growth": 86.19112691534988,
+      "growth": 88.273349854294
+    },
+    {
+      "date": "2020-03-11",
+      "value_inr": 966859.2019500415,
+      "benchmark_growth": 86.2484438575035,
+      "growth": 87.89629108636741
+    },
+    {
+      "date": "2020-03-12",
+      "value_inr": 887392.5964184953,
+      "benchmark_growth": 79.08815083158291,
+      "growth": 80.67205421986321
+    },
+    {
+      "date": "2020-03-13",
+      "value_inr": 922715.0051434872,
+      "benchmark_growth": 82.09864731372235,
+      "growth": 83.88318228577157
+    },
+    {
+      "date": "2020-03-16",
+      "value_inr": 859191.190442479,
+      "benchmark_growth": 75.8492160939724,
+      "growth": 78.10829004022536
+    },
+    {
+      "date": "2020-03-17",
+      "value_inr": 842241.848425795,
+      "benchmark_growth": 73.94955851377661,
+      "growth": 76.56744076598136
+    },
+    {
+      "date": "2020-03-18",
+      "value_inr": 819430.5855588322,
+      "benchmark_growth": 69.84058529158837,
+      "growth": 74.49368959625747
+    },
+    {
+      "date": "2020-03-19",
+      "value_inr": 803565.9405656462,
+      "benchmark_growth": 68.14710602192717,
+      "growth": 73.05144914233146
+    },
+    {
+      "date": "2020-03-20",
+      "value_inr": 840573.127333726,
+      "benchmark_growth": 72.1220685770596,
+      "growth": 76.41573884852055
+    },
+    {
+      "date": "2020-03-23",
+      "value_inr": 742246.1796387759,
+      "benchmark_growth": 62.760287936092375,
+      "growth": 67.4769254217069
+    }
+  ],
+  "metrics": {
+    "observations": 21,
+    "annualized_return": -0.9910902928524379,
+    "annualized_volatility": 0.591581585643771,
+    "sharpe": -7.611596337022671,
+    "sortino": -7.436673382374235,
+    "max_drawdown": 0.32523074578293065,
+    "calmar": -3.0473450179704815,
+    "historical_var": 0.08219046306977416,
+    "historical_cvar": 0.11531962013174085,
+    "normal_var": 0.07916591302074952,
+    "normal_cvar": 0.09473791050814961
+  },
+  "panel_sha256": "1135575a67451b6df3d78597f7f46d5a3de2ecfd011478dddce4dc2b5bf3c680",
+  "assumptions": [
+    "Historical event replay of today's supplied weight mix and capital, bought at the event's starting close and held through its ending close. This is not the investor's actual transaction history.",
+    "Exact cached adjusted prices reprice every holding and allow weights to drift. No missing sessions are filled or skipped. Uncovered events return no partial portfolio P&L.",
+    "NIFTY 50 is a cost-free non-investable price-index reference; adjusted holdings can include distributions. No transaction costs, slippage, liquidity or lot-size constraints.",
+    "Named windows were fixed before measuring P&L. Current surviving instruments and retrospective data/calendar corrections limit historical inference. Direct sector shocks elsewhere are hypothetical inputs; this panel replays recorded price changes."
+  ]
+}

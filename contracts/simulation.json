@@ -1,0 +1,351 @@
+{
+  "as_of": "2026-12-09",
+  "protocol_version": "phase8-research-v1",
+  "weights": {
+    "GOLDBEES.NS": 0.09090909090909091,
+    "HDFCBANK.NS": 0.09090909090909091,
+    "ICICIBANK.NS": 0.09090909090909091,
+    "INFY.NS": 0.09090909090909091,
+    "ITC.NS": 0.09090909090909091,
+    "LT.NS": 0.09090909090909091,
+    "MARUTI.NS": 0.09090909090909091,
+    "RELIANCE.NS": 0.09090909090909091,
+    "SBIN.NS": 0.09090909090909091,
+    "SUNPHARMA.NS": 0.09090909090909091,
+    "TCS.NS": 0.09090909090909091
+  },
+  "panel_sha256": "1135575a67451b6df3d78597f7f46d5a3de2ecfd011478dddce4dc2b5bf3c680",
+  "results": [
+    {
+      "method": "gaussian",
+      "seed": 42,
+      "paths": 2000,
+      "horizon_sessions": 20,
+      "block_sessions": null,
+      "drift": "zero_log",
+      "fit_start": "2025-12-03",
+      "fit_end": "2026-12-09",
+      "fit_sessions": 252,
+      "portfolio_value_inr": 1100000.0,
+      "target_return": 0.05,
+      "probability_loss": 0.4725,
+      "probability_target": 0.1255,
+      "loss_frequency_interval_95": [
+        0.45069374278170404,
+        0.4944116948187647
+      ],
+      "target_frequency_interval_95": [
+        0.11169516279841597,
+        0.14074070561524243
+      ],
+      "mean_terminal_return": 0.0036715281858521287,
+      "median_terminal_return": 0.0029171513684864703,
+      "terminal_return_p05": -0.060849964743731236,
+      "terminal_return_p95": 0.06934889844841638,
+      "terminal_var_95": 0.06084996474373122,
+      "terminal_cvar_95": 0.07629193680899436,
+      "terminal_var_inr": 66934.96121810435,
+      "terminal_cvar_inr": 83921.1304898938,
+      "median_max_drawdown": 0.034051124460244,
+      "p95_max_drawdown": 0.0742740650341082,
+      "fan": [
+        {
+          "session": 0,
+          "p05": 1100000.0,
+          "median": 1100000.0,
+          "p95": 1100000.0
+        },
+        {
+          "session": 1,
+          "p05": 1084572.1303814913,
+          "median": 1100518.368319024,
+          "p95": 1116510.913222013
+        },
+        {
+          "session": 2,
+          "p05": 1078771.46951589,
+          "median": 1100754.9191284715,
+          "p95": 1123349.0944570801
+        },
+        {
+          "session": 3,
+          "p05": 1073915.0574676504,
+          "median": 1100797.4456386091,
+          "p95": 1128119.8069449405
+        },
+        {
+          "session": 4,
+          "p05": 1070602.757459091,
+          "median": 1100615.501050699,
+          "p95": 1132965.7345454402
+        },
+        {
+          "session": 5,
+          "p05": 1067599.9946285232,
+          "median": 1100764.9372147787,
+          "p95": 1137468.514320635
+        },
+        {
+          "session": 6,
+          "p05": 1063618.389387332,
+          "median": 1100356.1349412303,
+          "p95": 1140792.7170060524
+        },
+        {
+          "session": 7,
+          "p05": 1058941.4995459274,
+          "median": 1099792.6345089711,
+          "p95": 1143934.0910881541
+        },
+        {
+          "session": 8,
+          "p05": 1056883.080534302,
+          "median": 1100589.9833456439,
+          "p95": 1146164.058321008
+        },
+        {
+          "session": 9,
+          "p05": 1055038.4199502168,
+          "median": 1100392.3646911427,
+          "p95": 1149181.1445557773
+        },
+        {
+          "session": 10,
+          "p05": 1052290.9513396819,
+          "median": 1100905.4632782745,
+          "p95": 1152466.1463478098
+        },
+        {
+          "session": 11,
+          "p05": 1049720.148652003,
+          "median": 1101246.2360786523,
+          "p95": 1154970.1100844406
+        },
+        {
+          "session": 12,
+          "p05": 1046950.4777361625,
+          "median": 1101753.6123301464,
+          "p95": 1158078.7394922187
+        },
+        {
+          "session": 13,
+          "p05": 1045559.3965360182,
+          "median": 1101762.3487648927,
+          "p95": 1161317.201237589
+        },
+        {
+          "session": 14,
+          "p05": 1044951.9313350475,
+          "median": 1101907.5546580723,
+          "p95": 1164590.9973606255
+        },
+        {
+          "session": 15,
+          "p05": 1042257.2824023296,
+          "median": 1102369.656711589,
+          "p95": 1168234.8536186612
+        },
+        {
+          "session": 16,
+          "p05": 1039716.1992304699,
+          "median": 1103592.2572543898,
+          "p95": 1169000.6371028489
+        },
+        {
+          "session": 17,
+          "p05": 1038187.4647359966,
+          "median": 1102404.2052480425,
+          "p95": 1173196.2369349971
+        },
+        {
+          "session": 18,
+          "p05": 1036259.2728782053,
+          "median": 1102241.6418528953,
+          "p95": 1173163.2288951497
+        },
+        {
+          "session": 19,
+          "p05": 1034809.0057281117,
+          "median": 1103113.8806883802,
+          "p95": 1174115.712527904
+        },
+        {
+          "session": 20,
+          "p05": 1033065.0387818957,
+          "median": 1103208.866505335,
+          "p95": 1176283.7882932578
+        }
+      ]
+    },
+    {
+      "method": "block_bootstrap",
+      "seed": 42,
+      "paths": 2000,
+      "horizon_sessions": 20,
+      "block_sessions": 5,
+      "drift": "zero_log",
+      "fit_start": "2025-12-03",
+      "fit_end": "2026-12-09",
+      "fit_sessions": 252,
+      "portfolio_value_inr": 1100000.0,
+      "target_return": 0.05,
+      "probability_loss": 0.5175,
+      "probability_target": 0.1055,
+      "loss_frequency_interval_95": [
+        0.4955877896916976,
+        0.5393451136534584
+      ],
+      "target_frequency_interval_95": [
+        0.0927847041684807,
+        0.11972784613642784
+      ],
+      "mean_terminal_return": 0.0003829670335974552,
+      "median_terminal_return": -0.0013507561792522327,
+      "terminal_return_p05": -0.06086622081630512,
+      "terminal_return_p95": 0.07071875441708461,
+      "terminal_var_95": 0.06086622081630511,
+      "terminal_cvar_95": 0.07379660453806919,
+      "terminal_var_inr": 66952.84289793562,
+      "terminal_cvar_inr": 81176.2649918761,
+      "median_max_drawdown": 0.03576284986347805,
+      "p95_max_drawdown": 0.07498975779747946,
+      "fan": [
+        {
+          "session": 0,
+          "p05": 1100000.0,
+          "median": 1100000.0,
+          "p95": 1100000.0
+        },
+        {
+          "session": 1,
+          "p05": 1085420.6828239427,
+          "median": 1100847.66721099,
+          "p95": 1118263.9359291266
+        },
+        {
+          "session": 2,
+          "p05": 1075784.2652979216,
+          "median": 1099869.5470380168,
+          "p95": 1121818.7642501148
+        },
+        {
+          "session": 3,
+          "p05": 1074058.8457373956,
+          "median": 1098525.763557755,
+          "p95": 1129683.9251903982
+        },
+        {
+          "session": 4,
+          "p05": 1070754.583870753,
+          "median": 1098246.2685649465,
+          "p95": 1137507.6928839209
+        },
+        {
+          "session": 5,
+          "p05": 1068252.113195414,
+          "median": 1098324.60553084,
+          "p95": 1140911.6805847252
+        },
+        {
+          "session": 6,
+          "p05": 1063874.2618540328,
+          "median": 1097864.1207115692,
+          "p95": 1144814.1958898378
+        },
+        {
+          "session": 7,
+          "p05": 1059731.004800541,
+          "median": 1098254.8500339168,
+          "p95": 1145658.693191208
+        },
+        {
+          "session": 8,
+          "p05": 1058283.6122938797,
+          "median": 1098538.7545932212,
+          "p95": 1150228.3320656214
+        },
+        {
+          "session": 9,
+          "p05": 1055863.4003834976,
+          "median": 1098051.563528269,
+          "p95": 1151357.9091824081
+        },
+        {
+          "session": 10,
+          "p05": 1053685.0197929884,
+          "median": 1097958.336783143,
+          "p95": 1155056.364659577
+        },
+        {
+          "session": 11,
+          "p05": 1049537.5691566435,
+          "median": 1097975.6730154054,
+          "p95": 1158801.7073470382
+        },
+        {
+          "session": 12,
+          "p05": 1047170.9302317258,
+          "median": 1097802.1517671938,
+          "p95": 1160222.6928132325
+        },
+        {
+          "session": 13,
+          "p05": 1044876.891132232,
+          "median": 1097958.1742979612,
+          "p95": 1163368.2988969893
+        },
+        {
+          "session": 14,
+          "p05": 1045911.5258987601,
+          "median": 1097012.5557678964,
+          "p95": 1163555.271578817
+        },
+        {
+          "session": 15,
+          "p05": 1042558.7938607077,
+          "median": 1097796.3853504802,
+          "p95": 1166318.9422424037
+        },
+        {
+          "session": 16,
+          "p05": 1040696.3626298835,
+          "median": 1097462.1745999388,
+          "p95": 1168140.5773893034
+        },
+        {
+          "session": 17,
+          "p05": 1039126.3643765174,
+          "median": 1097069.2983964002,
+          "p95": 1170738.2891455076
+        },
+        {
+          "session": 18,
+          "p05": 1036437.2987410944,
+          "median": 1097677.8964292496,
+          "p95": 1174700.3433364118
+        },
+        {
+          "session": 19,
+          "p05": 1037377.7679063039,
+          "median": 1098588.3989527614,
+          "p95": 1177043.785806567
+        },
+        {
+          "session": 20,
+          "p05": 1033047.1571020643,
+          "median": 1098514.1682028226,
+          "p95": 1177790.629858793
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    "Conditional distribution experiments, not calibrated return forecasts. Terminal loss/target probabilities describe the selected model and inputs.",
+    "Gaussian draws use Ledoit-Wolf covariance of daily log returns and independent time increments. Log-Gaussian prices remain positive, but this model can understate heavy tails and serial dependence.",
+    "Historical moving blocks use common non-circular indices across holdings, preserving observed within-block dependence. Block joins and limited tail observations constrain extrapolation.",
+    "Zero-log drift subtracts historical mean log returns for bootstrap and uses zero mean log increments for Gaussian draws. It does not imply zero expected arithmetic portfolio return. Historical-log drift uses the sample log-return mean without forecasting approval.",
+    "Initial weights buy and hold; holdings drift during each path. No fees, taxes, slippage, distributions paid separately, rebalancing or liquidity execution model.",
+    "Fan bounds are pointwise 5th/50th/95th percentiles, not individual paths or a simultaneous confidence band. VaR/CVaR are signed terminal losses at 95% confidence over the chosen horizon.",
+    "Wilson intervals describe finite Monte Carlo sampling error only and exclude parameter/model/data uncertainty. Seeded paths reproduce for fixed inputs and library versions."
+  ]
+}

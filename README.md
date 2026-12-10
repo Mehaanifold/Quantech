@@ -4,6 +4,8 @@ Indian-market portfolio research in INR, covering volatility forecasting, explai
 
 Enter manual INR values, quantities with dated INR marks, or CSV holdings under **Your portfolio**. Review and apply one portfolio across the current analysis tools. Read [the portfolio entry guide](docs/PORTFOLIO_IMPORT.md) for CSV schemas, API routes, coverage and session-memory behavior.
 
+Phase 8 adds seeded simulations, exact historical event replays and past-filtered market regimes for the applied portfolio. Read [the Phase 8 research guide](docs/PHASE8_RESEARCH.md). Reproduce its offline evidence with `python scripts/build_phase8.py`.
+
 ## Run locally
 
 Use Python 3.12 and Node 22. On Windows, run these commands in PowerShell from the repository root.

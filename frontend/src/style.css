@@ -74,3 +74,12 @@ dt { font-size: 12px; color: #4b645b; line-height: 1.5; } dd { margin: 6px 0 0; 
 .portfolio-entry .table-scroll table { min-width: 580px; }
 @media(max-width: 760px) { .holding-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media(max-width: 480px) { .portfolio-entry .control-grid, .holding-row { grid-template-columns: 1fr; } }
+.phase8-research .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.phase8-research label, .phase8-research select { min-width: 0; width: 100%; }
+.phase8-research .table-scroll table { min-width: 680px; }
+.phase8-research th, .phase8-research td { padding: 12px 8px; }
+.research-plot { overflow-x: auto; }
+.research-plot svg { width: 100%; min-width: 600px; height: auto; font-size: 12px; fill: #425b50; }
+.research-subheading { margin-top: 32px; }
+.phase8-research input[type=range] { width: 100%; }
+@media(max-width: 600px) { .phase8-research .control-grid { grid-template-columns: 1fr; } }

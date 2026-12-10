@@ -7,6 +7,7 @@ import VolatilityClassifier from './VolatilityClassifier';
 import BacktestDashboard from './BacktestDashboard';
 import PortfolioEntry, { type PortfolioSnapshot } from './PortfolioEntry';
 import CurrentPortfolioRisk from './CurrentPortfolioRisk';
+import Phase8Research from './Phase8Research';
 
 type Report = components['schemas']['RiskReport'];
 type Validation = components['schemas']['ValidationReport'];
@@ -110,6 +111,7 @@ function App() {
       risk.data ? <RiskDashboard report={risk.data}/> : <p role="status">Loading reviewed risk metrics…</p>}
     <PortfolioTools key={'tools-' + (portfolio?.portfolio_id ?? 'example')} portfolio={portfolio}/>
     <VolatilityClassifier key={'classifier-' + (portfolio?.portfolio_id ?? 'example')} portfolio={portfolio}/>
+    <Phase8Research key={'research-' + (portfolio?.portfolio_id ?? 'example')} portfolio={portfolio}/>
     <BacktestDashboard/>
     <section aria-labelledby="quality-title"><h2 id="quality-title">Data validation</h2>
       {validation.error ? <div role="alert"><p>{validation.error}</p><button onClick={validation.retry}>Retry validation</button></div> :

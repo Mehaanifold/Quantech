@@ -1,0 +1,38 @@
+# Fixed research protocol. Events were selected before evaluating their P&L.
+version: phase8-research-v1
+seed: 42
+simulation_lookback: 252
+simulation_max_path_sessions: 250000
+regime_output_sessions: 504
+regime_fit_window: 756
+regime_min_train: 252
+regime_refit_sessions: 21
+regime_max_iterations: 80
+regime_tolerance: 0.00001
+fallback_vix: [18, 25]
+fallback_volatility: [0.15, 0.25]
+events:
+  - id: financial_crisis_2008
+    label: Global financial crisis
+    start: "2008-09-12"
+    end: "2009-03-09"
+  - id: demonetisation_2016
+    label: Demonetisation aftermath
+    start: "2016-11-08"
+    end: "2016-11-15"
+  - id: february_selloff_2018
+    label: February 2018 selloff
+    start: "2018-01-29"
+    end: "2018-02-06"
+  - id: covid_crash_2020
+    label: COVID-19 crash
+    start: "2020-02-19"
+    end: "2020-03-23"
+  - id: rate_shock_2022
+    label: 2022 tightening window
+    start: "2022-04-04"
+    end: "2022-06-17"
+  - id: election_2024
+    label: 2024 election result session
+    start: "2024-06-03"
+    end: "2024-06-04"

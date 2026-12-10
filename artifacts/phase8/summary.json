@@ -1,0 +1,61 @@
+{
+  "regime_methods": {
+    "hmm_filtered": 502,
+    "rule_fallback": 0,
+    "unavailable": 2
+  },
+  "simulation_comparison": [
+    {
+      "method": "gaussian",
+      "terminal_var_95": 0.06084996474373122,
+      "terminal_cvar_95": 0.07629193680899436,
+      "probability_loss": 0.4725
+    },
+    {
+      "method": "block_bootstrap",
+      "terminal_var_95": 0.06086622081630511,
+      "terminal_cvar_95": 0.07379660453806919,
+      "probability_loss": 0.5175
+    }
+  ],
+  "covid_replay_return": -0.325230745782931,
+  "replay_coverage": [
+    {
+      "event_id": "financial_crisis_2008",
+      "status": "unavailable",
+      "reason": "Exact event endpoints are outside the reviewed price calendar.",
+      "portfolio_return": null
+    },
+    {
+      "event_id": "demonetisation_2016",
+      "status": "available",
+      "reason": null,
+      "portfolio_return": -0.024262858192658054
+    },
+    {
+      "event_id": "february_selloff_2018",
+      "status": "available",
+      "reason": null,
+      "portfolio_return": -0.05245233787656978
+    },
+    {
+      "event_id": "covid_crash_2020",
+      "status": "available",
+      "reason": null,
+      "portfolio_return": -0.325230745782931
+    },
+    {
+      "event_id": "rate_shock_2022",
+      "status": "available",
+      "reason": null,
+      "portfolio_return": -0.1056940598433479
+    },
+    {
+      "event_id": "election_2024",
+      "status": "available",
+      "reason": null,
+      "portfolio_return": -0.049271149705654715
+    }
+  ],
+  "caveat": "Observed model differences on a fixed snapshot; no assumption that bootstrap tails must be larger."
+}

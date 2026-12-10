@@ -1,0 +1,77 @@
+{
+  "as_of": "2026-12-09",
+  "first_price_date": "2010-01-04",
+  "eligible_assets": [
+    "GOLDBEES.NS",
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "MARUTI.NS"
+  ],
+  "example_positions_inr": {
+    "GOLDBEES.NS": 100000.0,
+    "RELIANCE.NS": 100000.0,
+    "TCS.NS": 100000.0,
+    "INFY.NS": 100000.0,
+    "HDFCBANK.NS": 100000.0,
+    "ICICIBANK.NS": 100000.0,
+    "SBIN.NS": 100000.0,
+    "ITC.NS": 100000.0,
+    "LT.NS": 100000.0,
+    "SUNPHARMA.NS": 100000.0,
+    "MARUTI.NS": 100000.0
+  },
+  "events": [
+    {
+      "id": "financial_crisis_2008",
+      "label": "Global financial crisis",
+      "start": "2008-09-12",
+      "end": "2009-03-09",
+      "endpoints_covered": false
+    },
+    {
+      "id": "demonetisation_2016",
+      "label": "Demonetisation aftermath",
+      "start": "2016-11-08",
+      "end": "2016-11-15",
+      "endpoints_covered": true
+    },
+    {
+      "id": "february_selloff_2018",
+      "label": "February 2018 selloff",
+      "start": "2018-01-29",
+      "end": "2018-02-06",
+      "endpoints_covered": true
+    },
+    {
+      "id": "covid_crash_2020",
+      "label": "COVID-19 crash",
+      "start": "2020-02-19",
+      "end": "2020-03-23",
+      "endpoints_covered": true
+    },
+    {
+      "id": "rate_shock_2022",
+      "label": "2022 tightening window",
+      "start": "2022-04-04",
+      "end": "2022-06-17",
+      "endpoints_covered": true
+    },
+    {
+      "id": "election_2024",
+      "label": "2024 election result session",
+      "start": "2024-06-03",
+      "end": "2024-06-04",
+      "endpoints_covered": true
+    }
+  ],
+  "default_lookback": 252,
+  "maximum_path_sessions": 250000,
+  "panel_sha256": "1135575a67451b6df3d78597f7f46d5a3de2ecfd011478dddce4dc2b5bf3c680"
+}
