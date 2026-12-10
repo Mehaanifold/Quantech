@@ -208,6 +208,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/portfolio/entry-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Entry Options */
+        get: operations["entry_options_portfolio_entry_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Portfolio */
+        post: operations["preview_portfolio_portfolio_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/import/csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import Csv */
+        post: operations["import_csv_portfolio_import_csv_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/current-risk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Current Risk */
+        post: operations["current_risk_portfolio_current_risk_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -716,6 +784,57 @@ export interface components {
             /** Failure Reason */
             failure_reason?: string | null;
         };
+        /** CsvPortfolioEntry */
+        CsvPortfolioEntry: {
+            /** Csv Text */
+            csv_text: string;
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Portfolio Value Inr */
+            portfolio_value_inr?: number | string | null;
+        };
+        /** CurrentPortfolioRisk */
+        CurrentPortfolioRisk: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Observations */
+            observations: number;
+            /** Weights */
+            weights: {
+                [key: string]: number;
+            };
+            /** Portfolio Value Inr */
+            portfolio_value_inr: number;
+            metrics: components["schemas"]["Metrics"];
+            benchmark_metrics: components["schemas"]["BenchmarkMetrics"];
+            /** Panel Sha256 */
+            panel_sha256: string;
+            /** Assumptions */
+            assumptions: string[];
+        };
+        /** CurrentRiskRequest */
+        CurrentRiskRequest: {
+            /** Positions Inr */
+            positions_inr: {
+                [key: string]: number;
+            };
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+        };
         /** Explanation */
         Explanation: {
             /**
@@ -778,6 +897,32 @@ export interface components {
              * @default 0.1.0
              */
             version: string;
+        };
+        /** HoldingInput */
+        HoldingInput: {
+            /** Ticker */
+            ticker: string;
+            /** Value Inr */
+            value_inr?: number | string | null;
+            /** Quantity */
+            quantity?: number | string | null;
+            /** Price Inr */
+            price_inr?: number | string | null;
+            /** Weight Percent */
+            weight_percent?: number | string | null;
+        };
+        /** HoldingValue */
+        HoldingValue: {
+            /** Ticker */
+            ticker: string;
+            /** Quantity */
+            quantity: number | null;
+            /** Price Inr */
+            price_inr: number | null;
+            /** Value Inr */
+            value_inr: number;
+            /** Weight */
+            weight: number;
         };
         /** InstrumentCheck */
         InstrumentCheck: {
@@ -926,6 +1071,100 @@ export interface components {
             turnover: number;
             /** Probability */
             probability: number;
+        };
+        /** PortfolioEntry */
+        PortfolioEntry: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "value" | "quantity" | "weight";
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Holdings */
+            holdings: components["schemas"]["HoldingInput"][];
+            /** Portfolio Value Inr */
+            portfolio_value_inr?: number | string | null;
+        };
+        /** PortfolioEntryOptions */
+        PortfolioEntryOptions: {
+            /** Instruments */
+            instruments: string[];
+            /**
+             * Default As Of
+             * Format: date
+             */
+            default_as_of: string;
+            /** Model Assets */
+            model_assets: string[];
+            /**
+             * Max Holdings
+             * @default 25
+             */
+            max_holdings: number;
+            /**
+             * Max Csv Bytes
+             * @default 65536
+             */
+            max_csv_bytes: number;
+            /** Csv Templates */
+            csv_templates: {
+                [key: string]: string;
+            };
+            /** Assumptions */
+            assumptions: string[];
+        };
+        /** PortfolioSnapshot */
+        PortfolioSnapshot: {
+            /** Weights */
+            weights: {
+                [key: string]: number;
+            };
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Snapshot Id */
+            snapshot_id: string;
+            /** Value Inr */
+            value_inr?: number | null;
+            /** Portfolio Id */
+            portfolio_id: string;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "value" | "quantity" | "weight";
+            /**
+             * Currency
+             * @default INR
+             * @constant
+             */
+            currency: "INR";
+            /**
+             * Valuation Basis
+             * @default user_supplied
+             * @constant
+             */
+            valuation_basis: "user_supplied";
+            /** Holdings */
+            holdings: components["schemas"]["HoldingValue"][];
+            /** Positions Inr */
+            positions_inr: {
+                [key: string]: number;
+            };
+            /** Model Compatible */
+            model_compatible: boolean;
+            /** Unsupported Model Assets */
+            unsupported_model_assets: string[];
+            /** Snapshot Date Compatible */
+            snapshot_date_compatible: boolean;
+            /** Warnings */
+            warnings: string[];
         };
         /** RebalanceRequest */
         RebalanceRequest: {
@@ -1521,6 +1760,125 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BacktestReport"];
+                };
+            };
+        };
+    };
+    entry_options_portfolio_entry_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioEntryOptions"];
+                };
+            };
+        };
+    };
+    preview_portfolio_portfolio_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortfolioEntry"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioSnapshot"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_csv_portfolio_import_csv_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CsvPortfolioEntry"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioSnapshot"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    current_risk_portfolio_current_risk_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CurrentRiskRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurrentPortfolioRisk"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

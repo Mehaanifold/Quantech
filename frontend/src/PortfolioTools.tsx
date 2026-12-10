@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { components } from './api';
+import type { PortfolioSnapshot } from './PortfolioEntry';
 
 type Options = components['schemas']['ToolOptions'];
 type Liquidity = components['schemas']['LiquidityResponse'];
@@ -22,7 +23,7 @@ async function post<T>(path: string, body: unknown, signal: AbortSignal): Promis
   return data;
 }
 
-export default function PortfolioTools() {
+export default function PortfolioTools({ portfolio }: { portfolio?: PortfolioSnapshot }) {
   const [options, setOptions] = useState<Options>();
   const [optionsError, setOptionsError] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -52,8 +53,8 @@ export default function PortfolioTools() {
         const settings = data as Options;
         setOptions(settings); setOptionsError('');
         setPositions(Object.fromEntries(settings.instruments.map(t =>
-          [t, String(settings.example_positions_inr[t] ?? 0)])));
-        setAsOf(settings.available_sessions[settings.available_sessions.length - 1]);
+          [t, String(portfolio?.positions_inr[t] ?? (portfolio ? 0 : settings.example_positions_inr[t] ?? 0))])));
+        setAsOf(portfolio?.as_of ?? settings.available_sessions[settings.available_sessions.length - 1]);
         setPreset(settings.scenarios[0].id);
         setShocks(Object.fromEntries(Object.keys(settings.sectors).map(s =>
           [s, String((settings.scenarios[0].shocks[s] ?? 0) * 100)])));
@@ -67,7 +68,7 @@ export default function PortfolioTools() {
       liquidityController.current?.abort();
       stressController.current?.abort();
     };
-  }, [attempt]);
+  }, [attempt, portfolio]);
 
   function resetLiquidity() {
     liquidityController.current?.abort();
@@ -127,13 +128,14 @@ export default function PortfolioTools() {
   const total = Object.values(positions).reduce((sum, value) => sum + Number(value || 0), 0);
   return <section className="portfolio-tools" aria-labelledby="tools-title">
     <h2 id="tools-title">Liquidity and sector stress</h2>
-    <p>Start with the example amounts below or enter your current INR holdings. Both tools use these positions. The historical risk report above uses its own equal-weight portfolio.</p>
-    <fieldset><legend>Your holdings · INR</legend><div className="position-inputs">
+    <p>{portfolio ? 'Using the applied portfolio above. Edit and review it there to update every analysis tool.' :
+      'Start with the example amounts below or enter your current INR holdings. Both tools use these positions. The historical risk report above uses its own equal-weight portfolio.'}</p>
+    {!portfolio && <fieldset><legend>Your holdings · INR</legend><div className="position-inputs">
       {options.instruments.map(ticker => <label key={ticker}>{ticker}
         <input type="number" min="0" step="any" value={positions[ticker] ?? ''}
           onChange={e => { setPositions({ ...positions, [ticker]: e.target.value }); resetLiquidity(); resetStress(); }}/>
       </label>)}
-    </div></fieldset>
+    </div></fieldset>}
     <p className="portfolio-total">Portfolio value <strong>{Number.isFinite(total) ? money(total) : 'Check holding amounts'}</strong></p>
     <div className="tool-columns">
       <article className="tool-panel"><h3>Liquidity risk analyser</h3>
@@ -141,7 +143,7 @@ export default function PortfolioTools() {
           The estimate requires twenty completed sessions ending on the selected date.</p>
         <form onSubmit={e => { e.preventDefault(); void calculateLiquidity(); }}>
           <div className="control-grid">
-            <label>Liquidity as-of date<input type="date" required value={asOf} onChange={e => { setAsOf(e.target.value); resetLiquidity(); }}/></label>
+            <label>Liquidity as-of date<input type="date" required readOnly={portfolio != null} value={asOf} onChange={e => { setAsOf(e.target.value); resetLiquidity(); }}/></label>
             <label>Daily participation (%)<input type="number" required min="0.01" max="100" step="any" value={participation} onChange={e => { setParticipation(e.target.value); resetLiquidity(); }}/></label>
             <label>Available trading volume (%)<input type="number" required min="0.01" max="100" step="any" value={volume} onChange={e => { setVolume(e.target.value); resetLiquidity(); }}/></label>
             <label>Liquidation horizon (sessions)<input type="number" required min="1" max="252" step="1" value={horizon} onChange={e => { setHorizon(e.target.value); resetLiquidity(); }}/></label>

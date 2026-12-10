@@ -1,0 +1,40 @@
+{
+  "weights": {
+    "HDFCBANK.NS": 0.6603275224511358,
+    "TCS.NS": 0.33967247754886426
+  },
+  "as_of": "2026-12-09",
+  "snapshot_id": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
+  "value_inr": 9086.4,
+  "portfolio_id": "6fd876a9950a9a6f5236f4d7dfa545dce55419513d2996e9d2665311c74cbc6f",
+  "mode": "quantity",
+  "currency": "INR",
+  "valuation_basis": "user_supplied",
+  "holdings": [
+    {
+      "ticker": "HDFCBANK.NS",
+      "quantity": 3.0,
+      "price_inr": 2000.0,
+      "value_inr": 6000.0,
+      "weight": 0.6603275224511358
+    },
+    {
+      "ticker": "TCS.NS",
+      "quantity": 2.5,
+      "price_inr": 1234.56,
+      "value_inr": 3086.4,
+      "weight": 0.33967247754886426
+    }
+  ],
+  "positions_inr": {
+    "HDFCBANK.NS": 6000.0,
+    "TCS.NS": 3086.4
+  },
+  "model_compatible": true,
+  "unsupported_model_assets": [],
+  "snapshot_date_compatible": true,
+  "warnings": [
+    "Values and quantity marks are user-supplied and are not verified market valuations.",
+    "Historical risk and backtests describe hypothetical portfolios; a current holding list does not supply your transaction history."
+  ]
+}

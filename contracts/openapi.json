@@ -321,6 +321,138 @@
         }
       }
     },
+    "/portfolio/entry-options": {
+      "get": {
+        "summary": "Entry Options",
+        "operationId": "entry_options_portfolio_entry_options_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortfolioEntryOptions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/preview": {
+      "post": {
+        "summary": "Preview Portfolio",
+        "operationId": "preview_portfolio_portfolio_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioEntry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortfolioSnapshot"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/import/csv": {
+      "post": {
+        "summary": "Import Csv",
+        "operationId": "import_csv_portfolio_import_csv_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CsvPortfolioEntry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortfolioSnapshot"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/current-risk": {
+      "post": {
+        "summary": "Current Risk",
+        "operationId": "current_risk_portfolio_current_risk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrentRiskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentPortfolioRisk"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -1614,6 +1746,129 @@
         ],
         "title": "CounterfactualResponse"
       },
+      "CsvPortfolioEntry": {
+        "properties": {
+          "csv_text": {
+            "type": "string",
+            "maxLength": 65536,
+            "minLength": 1,
+            "title": "Csv Text"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "portfolio_value_inr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000000.0,
+                "minimum": 1e-08
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio Value Inr"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "csv_text",
+          "as_of"
+        ],
+        "title": "CsvPortfolioEntry"
+      },
+      "CurrentPortfolioRisk": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "observations": {
+            "type": "integer",
+            "title": "Observations"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "portfolio_value_inr": {
+            "type": "number",
+            "title": "Portfolio Value Inr"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "benchmark_metrics": {
+            "$ref": "#/components/schemas/BenchmarkMetrics"
+          },
+          "panel_sha256": {
+            "type": "string",
+            "title": "Panel Sha256"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "start",
+          "observations",
+          "weights",
+          "portfolio_value_inr",
+          "metrics",
+          "benchmark_metrics",
+          "panel_sha256",
+          "assumptions"
+        ],
+        "title": "CurrentPortfolioRisk"
+      },
+      "CurrentRiskRequest": {
+        "properties": {
+          "positions_inr": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "type": "object",
+            "maxProperties": 25,
+            "minProperties": 1,
+            "title": "Positions Inr"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "positions_inr",
+          "as_of"
+        ],
+        "title": "CurrentRiskRequest"
+      },
       "Explanation": {
         "properties": {
           "class_name": {
@@ -1751,6 +2006,133 @@
         },
         "type": "object",
         "title": "Health"
+      },
+      "HoldingInput": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Ticker"
+          },
+          "value_inr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000000.0,
+                "minimum": 1e-08
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Inr"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000000.0,
+                "minimum": 1e-08
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "price_inr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000000.0,
+                "minimum": 1e-08
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Inr"
+          },
+          "weight_percent": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Percent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ticker"
+        ],
+        "title": "HoldingInput"
+      },
+      "HoldingValue": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "price_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Inr"
+          },
+          "value_inr": {
+            "type": "number",
+            "title": "Value Inr"
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "quantity",
+          "price_inr",
+          "value_inr",
+          "weight"
+        ],
+        "title": "HoldingValue"
       },
       "InstrumentCheck": {
         "properties": {
@@ -2193,6 +2575,223 @@
           "probability"
         ],
         "title": "ParetoPoint"
+      },
+      "PortfolioEntry": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "value",
+              "quantity",
+              "weight"
+            ],
+            "title": "Mode"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/HoldingInput"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "minItems": 1,
+            "title": "Holdings"
+          },
+          "portfolio_value_inr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000000.0,
+                "minimum": 1e-08
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio Value Inr"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "as_of",
+          "holdings"
+        ],
+        "title": "PortfolioEntry"
+      },
+      "PortfolioEntryOptions": {
+        "properties": {
+          "instruments": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Instruments"
+          },
+          "default_as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "Default As Of"
+          },
+          "model_assets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Model Assets"
+          },
+          "max_holdings": {
+            "type": "integer",
+            "title": "Max Holdings",
+            "default": 25
+          },
+          "max_csv_bytes": {
+            "type": "integer",
+            "title": "Max Csv Bytes",
+            "default": 65536
+          },
+          "csv_templates": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Csv Templates"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instruments",
+          "default_as_of",
+          "model_assets",
+          "csv_templates",
+          "assumptions"
+        ],
+        "title": "PortfolioEntryOptions"
+      },
+      "PortfolioSnapshot": {
+        "properties": {
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "snapshot_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Snapshot Id"
+          },
+          "value_inr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Inr"
+          },
+          "portfolio_id": {
+            "type": "string",
+            "title": "Portfolio Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "value",
+              "quantity",
+              "weight"
+            ],
+            "title": "Mode"
+          },
+          "currency": {
+            "type": "string",
+            "const": "INR",
+            "title": "Currency",
+            "default": "INR"
+          },
+          "valuation_basis": {
+            "type": "string",
+            "const": "user_supplied",
+            "title": "Valuation Basis",
+            "default": "user_supplied"
+          },
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/HoldingValue"
+            },
+            "type": "array",
+            "title": "Holdings"
+          },
+          "positions_inr": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Positions Inr"
+          },
+          "model_compatible": {
+            "type": "boolean",
+            "title": "Model Compatible"
+          },
+          "unsupported_model_assets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported Model Assets"
+          },
+          "snapshot_date_compatible": {
+            "type": "boolean",
+            "title": "Snapshot Date Compatible"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weights",
+          "as_of",
+          "snapshot_id",
+          "portfolio_id",
+          "mode",
+          "holdings",
+          "positions_inr",
+          "model_compatible",
+          "unsupported_model_assets",
+          "snapshot_date_compatible",
+          "warnings"
+        ],
+        "title": "PortfolioSnapshot"
       },
       "RebalanceRequest": {
         "properties": {

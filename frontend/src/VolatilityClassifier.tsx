@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { components } from './api';
 import RebalancingTools from './RebalancingTools';
+import type { PortfolioSnapshot } from './PortfolioEntry';
 
 type Status = components['schemas']['ClassifierStatus'];
 type Classification = components['schemas']['Classification'];
@@ -43,7 +44,7 @@ function Waterfall({ explanation }: { explanation: Explanation }) {
   </div>;
 }
 
-export default function VolatilityClassifier() {
+export default function VolatilityClassifier({ portfolio }: { portfolio?: PortfolioSnapshot }) {
   const [status, setStatus] = useState<Status>();
   const [global, setGlobal] = useState<Global>();
   const [weights, setWeights] = useState<Record<string, string>>({});
@@ -63,20 +64,24 @@ export default function VolatilityClassifier() {
         const [metadata, importance] = await Promise.all(responses.map(r => r.json()));
         if (!responses[0].ok || !responses[1].ok) throw new Error(metadata.detail?.message ?? importance.detail?.message ?? 'Classifier artifacts could not load.');
         setStatus(metadata); setGlobal(importance); setSettingsError('');
-        const entries = Object.entries((metadata as Status).example_weights);
-        let remaining = 1000000;
-        setWeights(Object.fromEntries(entries.map(([key, value], index) => {
-          const units = index === entries.length - 1 ? remaining : Math.round(value * 1000000);
-          remaining -= units;
-          return [key, String(units / 10000)];
-        })));
+        if (portfolio) {
+          setWeights(Object.fromEntries((metadata as Status).assets.map(asset => [asset, String((portfolio.weights[asset] ?? 0) * 100)])));
+        } else {
+          const entries = Object.entries((metadata as Status).example_weights);
+          let remaining = 1000000;
+          setWeights(Object.fromEntries(entries.map(([key, value], index) => {
+            const units = index === entries.length - 1 ? remaining : Math.round(value * 1000000);
+            remaining -= units;
+            return [key, String(units / 10000)];
+          })));
+        }
       } catch (e) {
         if (!controller.signal.aborted) setSettingsError(e instanceof Error ? e.message : String(e));
       }
     }
     void load();
     return () => { controller.abort(); pending.current?.abort(); };
-  }, [attempt]);
+  }, [attempt, portfolio]);
   function invalidate() {
     pending.current?.abort(); setResult(undefined); setError(''); setLoading(false);
   }
@@ -108,22 +113,25 @@ export default function VolatilityClassifier() {
     <button onClick={() => { setSettingsError(''); setAttempt(a => a + 1); }}>Retry classifier</button></section>;
   if (!status) return <section role="status">Loading volatility classifier…</section>;
   const explanation = result && (target === 'High' ? result.high_explanation : result.predicted_explanation);
+  const compatible = !portfolio || (portfolio.model_compatible && portfolio.snapshot_date_compatible);
   return <section aria-labelledby="classifier-title">
     <div className="classifier-heading"><h2 id="classifier-title">Predicted 20-day volatility tier</h2><span className="status">Experimental</span></div>
     <p>{status.model_name} · as of {status.as_of} · uncalibrated probabilities</p>
     <p className="note">Annualized forward-volatility cutoffs are {percent(status.annualized_volatility_cutoffs[0])} and {percent(status.annualized_volatility_cutoffs[1])}.
-      The tiers are relative to the training distribution. This prototype uses the weights entered below.</p>
+      The tiers are relative to the training distribution. {portfolio ? 'This estimate uses the applied portfolio weights.' : 'This prototype uses the weights entered below.'}</p>
     <p className="note">Training feature dates {status.training_feature_start} through {status.training_feature_end}.
       Labels are realized through {status.label_data_through}.</p>
     <form onSubmit={e => { e.preventDefault(); void classify(); }}>
-      <fieldset><legend>Classifier weights (%) · total 100%</legend><div className="position-inputs">
+      {!portfolio && <fieldset><legend>Classifier weights (%) · total 100%</legend><div className="position-inputs">
         {status.assets.map(asset => <label key={asset}>{asset} weight (%)
           <input type="number" min="0" max="100" step="any" required value={weights[asset] ?? ''}
             onChange={e => { setWeights({ ...weights, [asset]: e.target.value }); invalidate(); }}/>
         </label>)}
-      </div></fieldset>
-      <button type="submit" disabled={loading}>{loading ? 'Classifying…' : 'Classify volatility'}</button>
+      </div></fieldset>}
+      <button type="submit" disabled={loading || !compatible}>{loading ? 'Classifying…' : 'Classify volatility'}</button>
     </form>
+    {!compatible && <p role="status">Classification and allocation are unavailable for this complete portfolio at its valuation date.
+      No holdings are removed or renormalized. Review the portfolio coverage warnings above.</p>}
     {error && <p role="alert">{error}</p>}
     {result && explanation && <div data-testid="classification-result" aria-live="polite">
       <div className="classification-result"><strong>{result.tier}</strong><div>
@@ -146,7 +154,7 @@ export default function VolatilityClassifier() {
           <tr key={row.feature}><th scope="row">{row.label}</th><td>{row.mean_absolute_shap.toFixed(4)}</td></tr>)}</tbody></table>
       </details>}
     </div>}
-    <RebalancingTools weights={weights} asOf={status.as_of}/>
+    {compatible && <RebalancingTools weights={weights} asOf={status.as_of} portfolioValue={portfolio?.value_inr ?? undefined}/>}
     <details><summary>Model limitations and provenance</summary><ul>{status.limitations.map(text => <li key={text}>{text}</li>)}</ul>
       <p className="note">Version {status.version}. Training labels realized through {status.label_data_through}.</p></details>
   </section>;

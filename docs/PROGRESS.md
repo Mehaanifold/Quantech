@@ -90,3 +90,11 @@ Historical counterfactuals refit expanding LightGBM and train-only thresholds at
 Published three independent windows totaling 227 test returns, with net growth/drawdowns, rolling CAPM, turnover, fees, decision audit, coverage and paired block-bootstrap intervals. The typed report endpoint checks provenance; the dashboard supports window/strategy/chart selection and artifact recovery. The frozen historical panel enables offline reproduction without raw-cache downloads.
 
 The evidence is retrospective temporal out-of-sample research, not an untouched final holdout or point-in-time universe reconstruction. Missing data, short windows, static current sectors and survivor selection remain material. The 2022 minimum-variance orders are all rejected at execution turnover limits; the latest default counterfactual strategy makes no trades. Liquidity-aware execution, production model selection/calibration and a stronger final evaluation remain pending.
+
+## Phase 7 portfolio entry and shared dashboard
+
+Added stateless manual INR values, quantity × user-supplied INR mark, and weight/capital entry with Decimal normalization and provenance-bearing canonical portfolio snapshots. Added strict UTF-8 CSV import, three templates, review/apply/edit/clear controls and atomic row-level validation. Inputs reject duplicate/unknown tickers, invalid/nonfinite values, mixed schemas and oversized files.
+
+One applied portfolio now supplies positions, weights, valuation date and capital to current risk, classification/SHAP, allocation/counterfactual, liquidity and sector analysis. Reapplying a changed portfolio clears previous results. Draft edits preserve the applied state. Missing model sleeves and unsupported dates retain all holdings and disable the affected whole-portfolio tools. User valuations remain unverified, saved backtests remain independent and portfolios are held only in page-session memory.
+
+Three major phases remain after this Phase 7 entry deliverable: Phase 8 simulation/stress/regimes, Phase 9 governance/optional extensions and Phase 10 reproduction/deployment/presentation. Earlier research gates remain open as recorded above; no production-readiness claim is implied by the dashboard integration.

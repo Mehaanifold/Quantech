@@ -1,0 +1,44 @@
+{
+  "instruments": [
+    "GOLDBEES.NS",
+    "LIQUIDBEES.NS",
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "MARUTI.NS"
+  ],
+  "default_as_of": "2026-12-09",
+  "model_assets": [
+    "GOLDBEES.NS",
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "MARUTI.NS"
+  ],
+  "max_holdings": 25,
+  "max_csv_bytes": 65536,
+  "csv_templates": {
+    "value": "ticker,value_inr\nTCS.NS,60000\nHDFCBANK.NS,40000\n",
+    "quantity": "ticker,quantity,price_inr\nTCS.NS,10,3000\nHDFCBANK.NS,20,1500\n",
+    "weight": "ticker,weight_percent\nTCS.NS,60\nHDFCBANK.NS,40\n"
+  },
+  "assumptions": [
+    "INR only. Long-only holdings. Quantities may be fractional research units.",
+    "Quantity marks are user-supplied INR unit prices on the stated valuation date; cached adjusted prices are never used as share-valuation marks.",
+    "CSV is UTF-8, comma-delimited, with one exact header schema. Numeric fields use plain decimal amounts without currency symbols or thousands separators.",
+    "Repeated tickers are rejected after case/space normalization. Consolidate lots before importing.",
+    "Entries are reviewed in memory; the application does not persist portfolios or execute trades."
+  ]
+}

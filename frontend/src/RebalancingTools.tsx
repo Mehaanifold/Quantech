@@ -12,8 +12,8 @@ const targetProbability = (probabilities: Record<string, number>, target: string
   ['Low', 'Medium', 'High'].slice(0, ['Low', 'Medium', 'High'].indexOf(target) + 1)
     .reduce((sum, tier) => sum + probabilities[tier], 0);
 
-export default function RebalancingTools({ weights, asOf }: {
-  weights: Record<string, string>; asOf: string;
+export default function RebalancingTools({ weights, asOf, portfolioValue }: {
+  weights: Record<string, string>; asOf: string; portfolioValue?: number;
 }) {
   const [options, setOptions] = useState<Options>();
   const [optionsError, setOptionsError] = useState('');
@@ -24,7 +24,7 @@ export default function RebalancingTools({ weights, asOf }: {
   const [maxSector, setMaxSector] = useState('');
   const [maxVol, setMaxVol] = useState('');
   const [maxTurnover, setMaxTurnover] = useState('30');
-  const [value, setValue] = useState('1000000');
+  const [value, setValue] = useState(String(portfolioValue ?? 1000000));
   const [cost, setCost] = useState('15');
   const [locked, setLocked] = useState<string[]>([]);
   const [recommendation, setRecommendation] = useState<{ key: string; data: Recommendation }>();
@@ -90,7 +90,7 @@ export default function RebalancingTools({ weights, asOf }: {
   if (!options) return <p role="status">Loading allocation constraints…</p>;
   return <article className="rebalancing" aria-labelledby="rebalance-heading">
     <h3 id="rebalance-heading">Allocation and counterfactual rebalancing</h3>
-    <p className="note">Both tools use the classifier weights above. Profile limits apply to optimizer recommendations.
+    <p className="note">Both tools use {portfolioValue == null ? 'the classifier weights above' : 'the applied portfolio weights and capital'}. Profile limits apply to optimizer recommendations.
       Counterfactual defaults follow the target tier. Optional overrides apply to both.</p>
     <form onSubmit={e => { e.preventDefault(); void run('recommend'); }}>
       <div className="control-grid">
@@ -100,7 +100,7 @@ export default function RebalancingTools({ weights, asOf }: {
         <label htmlFor="counterfactual-target">Target volatility tier</label><select id="counterfactual-target" value={target} onChange={e => setTarget(e.target.value)}>
           <option value="">One tier lower</option><option>Low</option><option>Medium</option><option>High</option>
         </select>
-        <label>Portfolio value (INR)<input type="number" required min="1" step="any" value={value} onChange={e => setValue(e.target.value)}/></label>
+        <label>Portfolio value (INR)<input type="number" required min="0.00000001" step="any" readOnly={portfolioValue != null} value={value} onChange={e => setValue(e.target.value)}/></label>
         <label>Maximum one-way turnover (%)<input type="number" required min="0" max="100" step="any" value={maxTurnover} onChange={e => setMaxTurnover(e.target.value)}/></label>
         <label>Cost per unit of turnover (bps)<input type="number" required min="0" max="1000" step="any" value={cost} onChange={e => setCost(e.target.value)}/></label>
         <label>Maximum asset weight override (%)<input type="number" min="0.01" max="100" step="any" placeholder="Use default" value={maxAsset} onChange={e => setMaxAsset(e.target.value)}/></label>

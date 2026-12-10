@@ -2,6 +2,8 @@
 
 Indian-market portfolio research in INR, covering volatility forecasting, explainability, rebalancing, liquidity capacity and sector stress. Development follows [the phased workflow](PROJECT_WORKFLOW.md).
 
+Enter manual INR values, quantities with dated INR marks, or CSV holdings under **Your portfolio**. Review and apply one portfolio across the current analysis tools. Read [the portfolio entry guide](docs/PORTFOLIO_IMPORT.md) for CSV schemas, API routes, coverage and session-memory behavior.
+
 ## Run locally
 
 Use Python 3.12 and Node 22. On Windows, run these commands in PowerShell from the repository root.

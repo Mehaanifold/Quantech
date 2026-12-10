@@ -1,0 +1,40 @@
+{
+  "measured_at_utc": "2026-12-10T16:28:06.234923+00:00",
+  "environment": "Windows-11-10.0.26300-SP0",
+  "transport": "loopback HTTP, one request at a time, development server",
+  "portfolio": "equal-value eleven-asset INR 1,100,000 portfolio",
+  "counterfactual_override": "explicit 18% volatility ceiling",
+  "samples_per_endpoint": 5,
+  "measurements": {
+    "classify": {
+      "first_request_seconds": 0.5545075999980327,
+      "warm_seconds": [
+        0.03324199999769917,
+        0.03348750000441214,
+        0.03223489999800222,
+        0.032736699999077246
+      ],
+      "maximum_seconds": 0.5545075999980327,
+      "qualifying": null
+    },
+    "counterfactual": {
+      "first_request_seconds": 0.2059408999994048,
+      "warm_seconds": [
+        0.18525030000455445,
+        0.19896549999975832,
+        0.17155089999869233,
+        0.1875309000024572
+      ],
+      "maximum_seconds": 0.2059408999994048,
+      "qualifying": true
+    }
+  },
+  "input_hashes": {
+    "backend/quantech/api/portfolios.py": "0551bcadb017d927def4e9dcac53d0a13cd32dc407d4aa79cf06c9f9c6996757",
+    "artifacts/classifier/metadata.json": "2e41b8d14b55b028cc1c2c92eee250622d87d2891fd60a863c07f4c24d33b3fb",
+    "artifacts/classifier/model.txt": "63283ff22b02c7c7c77c10c29cd254a39ffecf059079ef3f6be994f90687e4c6",
+    "artifacts/classifier/prices.json": "6efefe2da966895e4b6cf59234b734d16fc78fed03658e358acc394a351150ce"
+  },
+  "caveat": "Small local sample; no cross-hardware, browser-render, concurrency or load-test guarantee.",
+  "cpu": "12th Gen Intel Core i5-12450H"
+}

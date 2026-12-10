@@ -67,3 +67,10 @@ dt { font-size: 12px; color: #4b645b; line-height: 1.5; } dd { margin: 6px 0 0; 
 .backtest-chart input[type=range] { width: 100%; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; list-style: none; padding: 0; font-size: .85rem; }
 @media(max-width: 600px) { .backtest-panel .control-grid { grid-template-columns: 1fr; } }
+.portfolio-entry .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.portfolio-entry select, .portfolio-entry label { min-width: 0; width: 100%; }
+.holding-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; margin-bottom: 16px; }
+.portfolio-entry button { margin-top: 12px; }
+.portfolio-entry .table-scroll table { min-width: 580px; }
+@media(max-width: 760px) { .holding-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width: 480px) { .portfolio-entry .control-grid, .holding-row { grid-template-columns: 1fr; } }

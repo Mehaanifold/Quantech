@@ -5,6 +5,8 @@ import './style.css';
 import PortfolioTools from './PortfolioTools';
 import VolatilityClassifier from './VolatilityClassifier';
 import BacktestDashboard from './BacktestDashboard';
+import PortfolioEntry, { type PortfolioSnapshot } from './PortfolioEntry';
+import CurrentPortfolioRisk from './CurrentPortfolioRisk';
 
 type Report = components['schemas']['RiskReport'];
 type Validation = components['schemas']['ValidationReport'];
@@ -100,12 +102,14 @@ function RiskDashboard({ report }: { report: Report }) {
 function App() {
   const risk = useReport<Report>('/risk/report');
   const validation = useReport<Validation>('/data/validation');
+  const [portfolio, setPortfolio] = useState<PortfolioSnapshot>();
   return <main>
     <header><a href="/">QUANTECH</a><span>Portfolio research · INR</span></header>
-    {risk.error ? <section role="alert"><h1>Risk report unavailable</h1><p>{risk.error}</p><button onClick={risk.retry}>Try again</button></section> :
+    <PortfolioEntry active={portfolio} onApply={setPortfolio}/>
+    {portfolio ? <CurrentPortfolioRisk key={'risk-' + portfolio.portfolio_id} portfolio={portfolio}/> : risk.error ? <section role="alert"><h1>Risk report unavailable</h1><p>{risk.error}</p><button onClick={risk.retry}>Try again</button></section> :
       risk.data ? <RiskDashboard report={risk.data}/> : <p role="status">Loading reviewed risk metrics…</p>}
-    <PortfolioTools/>
-    <VolatilityClassifier/>
+    <PortfolioTools key={'tools-' + (portfolio?.portfolio_id ?? 'example')} portfolio={portfolio}/>
+    <VolatilityClassifier key={'classifier-' + (portfolio?.portfolio_id ?? 'example')} portfolio={portfolio}/>
     <BacktestDashboard/>
     <section aria-labelledby="quality-title"><h2 id="quality-title">Data validation</h2>
       {validation.error ? <div role="alert"><p>{validation.error}</p><button onClick={validation.retry}>Retry validation</button></div> :

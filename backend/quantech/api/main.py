@@ -14,6 +14,7 @@ from quantech.api.tools import export_tool_contracts, router as tools_router
 from quantech.api.classifier import router as classifier_router
 from quantech.api.rebalancing import router as rebalancing_router
 from quantech.api.backtest import router as backtest_router
+from quantech.api.portfolios import router as portfolios_router
 
 
 class Health(BaseModel):
@@ -32,6 +33,7 @@ app.include_router(tools_router)
 app.include_router(classifier_router)
 app.include_router(rebalancing_router)
 app.include_router(backtest_router)
+app.include_router(portfolios_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -77,6 +79,8 @@ def export_contracts() -> None:
         (source / "example.json").read_text()).model_dump_json(indent=2))
     (folder / "shap_global.json").write_text(GlobalShap.model_validate_json(
         (source / "shap_global.json").read_text()).model_dump_json(indent=2))
+    from quantech.api.portfolios import entry_options
+    (folder / "portfolio_entry_options.json").write_text(entry_options().model_dump_json(indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
