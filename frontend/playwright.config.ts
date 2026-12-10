@@ -9,7 +9,7 @@ export default defineConfig({
   webServer: {
     command: 'python scripts/dev.py',
     cwd: '..',
-    url: 'http://127.0.0.1:5173',
+    url: 'http://127.0.0.1:5173/api/health',
     reuseExistingServer: !process.env.CI,
   },
 });
