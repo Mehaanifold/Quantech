@@ -1,0 +1,5 @@
+annualization: 252
+# Research default assumption, annual effective INR cash return. User configurable.
+# This is an explicit zero-cash hurdle, awaiting a verified dated T-bill series.
+risk_free_annual: 0.0
+confidence: 0.95

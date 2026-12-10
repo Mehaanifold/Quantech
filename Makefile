@@ -1,5 +1,5 @@
 PYTHON ?= python
-.PHONY: setup data test lint api web all contracts train
+.PHONY: setup data review risk test lint api web all contracts train
 setup:
 	$(PYTHON) -m pip install -r requirements.lock
 	cd frontend && npm ci
@@ -8,6 +8,10 @@ contracts:
 	cd frontend && npm run types
 data:
 	$(PYTHON) scripts/data_audit.py
+review:
+	$(PYTHON) scripts/review_data.py
+risk:
+	$(PYTHON) scripts/build_risk_report.py
 test:
 	cd backend && $(PYTHON) -m pytest
 lint:

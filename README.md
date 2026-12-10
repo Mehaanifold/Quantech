@@ -23,6 +23,8 @@ Open http://localhost:5173 and http://localhost:8000/docs. The initial page repo
 
 Read [the data audit](docs/DATA_AUDIT.md), `data/manifest.json` and `artifacts/data_audit.json`. Refresh is explicit. `load_prices(ticker)` reads only local snapshots. Preserve the local parquet files to reproduce an audited snapshot.
 
+Run `python scripts/review_data.py` and `python scripts/build_risk_report.py` with the project environment to generate reviewed quality evidence and descriptive risk tables. Read the [quality decisions](docs/DATA_QUALITY_REVIEW.md) and [metric conventions](docs/RISK_METRICS.md) before interpreting them.
+
 For provider failures, place an exported `Date,Close,Adj Close,Volume` CSV at `data/imports/<ticker>.csv` with a sibling JSON recording `source` and `price_convention`. Index imports can omit Adj Close. Keep the original export and record its provenance.
 
 ## Verify
