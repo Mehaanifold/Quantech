@@ -44,7 +44,7 @@ def main():
     result = {
         "input_hashes": {
             name: text_sha256(ROOT / name)
-            for name in ("data/manifest.json", "config/data_quality.yaml",
+            for name in ("data/manifest.json", "data/price_repairs.json", "config/data_quality.yaml",
                          "config/calendar_2026.yaml", "config/risk.yaml", "config/universe.yaml",
                          "data/reference_manifest.json")
             if (ROOT / name).exists()

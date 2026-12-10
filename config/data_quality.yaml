@@ -1,4 +1,5 @@
 # Reviewed exclusions affect research inputs only. Raw snapshots remain intact.
+reviewed_recent_repairs: "data/price_repairs.json"
 excluded_return_series:
   LIQUIDBEES.NS: "Daily reinvested distributions require a verified total-return series."
 quarantined_prices: {}

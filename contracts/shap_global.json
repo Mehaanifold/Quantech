@@ -1,0 +1,178 @@
+{
+  "units": "mean_absolute_raw_margin",
+  "sample_rows": 500,
+  "purpose": "Descriptive training-sample Tree SHAP importance",
+  "classes": {
+    "Low": [
+      {
+        "feature": "beta_60",
+        "label": "Benchmark beta",
+        "mean_absolute_shap": 0.31421604647313395
+      },
+      {
+        "feature": "correlation_60",
+        "label": "Pairwise correlation",
+        "mean_absolute_shap": 0.11236439325895035
+      },
+      {
+        "feature": "hhi",
+        "label": "Concentration",
+        "mean_absolute_shap": 0.10747389540540273
+      },
+      {
+        "feature": "top3",
+        "label": "Top-three weight",
+        "mean_absolute_shap": 0.03663421622674277
+      },
+      {
+        "feature": "vol_20",
+        "label": "Trailing 20-session volatility",
+        "mean_absolute_shap": 0.3538415267446101
+      },
+      {
+        "feature": "vol_60",
+        "label": "Trailing 60-session volatility",
+        "mean_absolute_shap": 0.5927304254144126
+      },
+      {
+        "feature": "drawdown_252",
+        "label": "Trailing drawdown",
+        "mean_absolute_shap": 0.1641173251560607
+      },
+      {
+        "feature": "skew_60",
+        "label": "Return skew",
+        "mean_absolute_shap": 0.13429075385098002
+      },
+      {
+        "feature": "kurtosis_60",
+        "label": "Return excess kurtosis",
+        "mean_absolute_shap": 0.14022864992753376
+      },
+      {
+        "feature": "vix",
+        "label": "India VIX",
+        "mean_absolute_shap": 0.6899844897206082
+      },
+      {
+        "feature": "vix_change_20",
+        "label": "India VIX change",
+        "mean_absolute_shap": 0.2089132605853619
+      }
+    ],
+    "Medium": [
+      {
+        "feature": "beta_60",
+        "label": "Benchmark beta",
+        "mean_absolute_shap": 0.016381811487415708
+      },
+      {
+        "feature": "correlation_60",
+        "label": "Pairwise correlation",
+        "mean_absolute_shap": 0.0852596285275423
+      },
+      {
+        "feature": "hhi",
+        "label": "Concentration",
+        "mean_absolute_shap": 0.012421496493628965
+      },
+      {
+        "feature": "top3",
+        "label": "Top-three weight",
+        "mean_absolute_shap": 0.003993754493276273
+      },
+      {
+        "feature": "vol_20",
+        "label": "Trailing 20-session volatility",
+        "mean_absolute_shap": 0.09167911205101655
+      },
+      {
+        "feature": "vol_60",
+        "label": "Trailing 60-session volatility",
+        "mean_absolute_shap": 0.17521233672117376
+      },
+      {
+        "feature": "drawdown_252",
+        "label": "Trailing drawdown",
+        "mean_absolute_shap": 0.08108377959602826
+      },
+      {
+        "feature": "skew_60",
+        "label": "Return skew",
+        "mean_absolute_shap": 0.02741396455852507
+      },
+      {
+        "feature": "kurtosis_60",
+        "label": "Return excess kurtosis",
+        "mean_absolute_shap": 0.014124927145579311
+      },
+      {
+        "feature": "vix",
+        "label": "India VIX",
+        "mean_absolute_shap": 0.17009875358115908
+      },
+      {
+        "feature": "vix_change_20",
+        "label": "India VIX change",
+        "mean_absolute_shap": 0.18979442669257962
+      }
+    ],
+    "High": [
+      {
+        "feature": "beta_60",
+        "label": "Benchmark beta",
+        "mean_absolute_shap": 0.10055459673538872
+      },
+      {
+        "feature": "correlation_60",
+        "label": "Pairwise correlation",
+        "mean_absolute_shap": 0.07497901394582701
+      },
+      {
+        "feature": "hhi",
+        "label": "Concentration",
+        "mean_absolute_shap": 0.1919960588337675
+      },
+      {
+        "feature": "top3",
+        "label": "Top-three weight",
+        "mean_absolute_shap": 0.015832791637481487
+      },
+      {
+        "feature": "vol_20",
+        "label": "Trailing 20-session volatility",
+        "mean_absolute_shap": 0.32475945316916993
+      },
+      {
+        "feature": "vol_60",
+        "label": "Trailing 60-session volatility",
+        "mean_absolute_shap": 0.3598069686170518
+      },
+      {
+        "feature": "drawdown_252",
+        "label": "Trailing drawdown",
+        "mean_absolute_shap": 0.17160563795104206
+      },
+      {
+        "feature": "skew_60",
+        "label": "Return skew",
+        "mean_absolute_shap": 0.23606461049427285
+      },
+      {
+        "feature": "kurtosis_60",
+        "label": "Return excess kurtosis",
+        "mean_absolute_shap": 0.12158803772446096
+      },
+      {
+        "feature": "vix",
+        "label": "India VIX",
+        "mean_absolute_shap": 0.8360811875339738
+      },
+      {
+        "feature": "vix_change_20",
+        "label": "India VIX change",
+        "mean_absolute_shap": 0.277986468359523
+      }
+    ]
+  }
+}

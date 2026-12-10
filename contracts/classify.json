@@ -1,0 +1,191 @@
+{
+  "as_of": "2026-12-09",
+  "model_version": "volatility-tree-v1",
+  "model_name": "Experimental LightGBM",
+  "experimental": true,
+  "production_approved": false,
+  "tier": "Medium",
+  "probabilities": {
+    "Low": 0.4745086431139993,
+    "Medium": 0.4919712344947668,
+    "High": 0.0335201223912338
+  },
+  "annualized_volatility_cutoffs": [
+    0.10958247108409148,
+    0.15425074508686734
+  ],
+  "features": {
+    "beta_60": 0.8606223410698777,
+    "correlation_60": 0.2327275578286602,
+    "hhi": 0.09090909090909091,
+    "top3": 0.2727272727272727,
+    "vol_20": 0.14769511905741492,
+    "vol_60": 0.1459293702639039,
+    "drawdown_252": -0.03922498527284746,
+    "skew_60": 0.45071705866280515,
+    "kurtosis_60": -0.029720087316188387,
+    "vix": 14.449999809265137,
+    "vix_change_20": -0.17049370000121533
+  },
+  "probability_calibration": "uncalibrated",
+  "predicted_explanation": {
+    "class_name": "Medium",
+    "base_value": -1.1212176335501387,
+    "raw_score": -0.3638279244726819,
+    "additivity_error": 1.1657341758564144e-15,
+    "units": "raw_margin",
+    "contributions": [
+      {
+        "feature": "beta_60",
+        "label": "Benchmark beta",
+        "value": 0.8606223410698777,
+        "contribution": 0.00010530798636362501
+      },
+      {
+        "feature": "correlation_60",
+        "label": "Pairwise correlation",
+        "value": 0.2327275578286602,
+        "contribution": 0.16740828135682273
+      },
+      {
+        "feature": "hhi",
+        "label": "Concentration",
+        "value": 0.09090909090909091,
+        "contribution": -0.0005148319627155153
+      },
+      {
+        "feature": "top3",
+        "label": "Top-three weight",
+        "value": 0.2727272727272727,
+        "contribution": 0.004436380552757316
+      },
+      {
+        "feature": "vol_20",
+        "label": "Trailing 20-session volatility",
+        "value": 0.14769511905741492,
+        "contribution": 0.054289990265772976
+      },
+      {
+        "feature": "vol_60",
+        "label": "Trailing 60-session volatility",
+        "value": 0.1459293702639039,
+        "contribution": 0.1781171624117213
+      },
+      {
+        "feature": "drawdown_252",
+        "label": "Trailing drawdown",
+        "value": -0.03922498527284746,
+        "contribution": 0.008598982637717193
+      },
+      {
+        "feature": "skew_60",
+        "label": "Return skew",
+        "value": 0.45071705866280515,
+        "contribution": -0.03153006374425278
+      },
+      {
+        "feature": "kurtosis_60",
+        "label": "Return excess kurtosis",
+        "value": -0.029720087316188387,
+        "contribution": 0.0031975307247067443
+      },
+      {
+        "feature": "vix",
+        "label": "India VIX",
+        "value": 14.449999809265137,
+        "contribution": 0.18052804084234897
+      },
+      {
+        "feature": "vix_change_20",
+        "label": "India VIX change",
+        "value": -0.17049370000121533,
+        "contribution": 0.1927529280062131
+      }
+    ],
+    "narrative": "India VIX change (+0.193), India VIX (+0.181), Trailing 60-session volatility (+0.178), Return skew (-0.032) contribute to the Medium raw score."
+  },
+  "high_explanation": {
+    "class_name": "High",
+    "base_value": -1.7792811590336748,
+    "raw_score": -3.0501022458847005,
+    "additivity_error": 3.552713678800501e-15,
+    "units": "raw_margin",
+    "contributions": [
+      {
+        "feature": "beta_60",
+        "label": "Benchmark beta",
+        "value": 0.8606223410698777,
+        "contribution": -0.010119533595308216
+      },
+      {
+        "feature": "correlation_60",
+        "label": "Pairwise correlation",
+        "value": 0.2327275578286602,
+        "contribution": -0.11347406186997809
+      },
+      {
+        "feature": "hhi",
+        "label": "Concentration",
+        "value": 0.09090909090909091,
+        "contribution": -0.23608980851984737
+      },
+      {
+        "feature": "top3",
+        "label": "Top-three weight",
+        "value": 0.2727272727272727,
+        "contribution": 0.0031578691185585573
+      },
+      {
+        "feature": "vol_20",
+        "label": "Trailing 20-session volatility",
+        "value": 0.14769511905741492,
+        "contribution": 0.43096894110512196
+      },
+      {
+        "feature": "vol_60",
+        "label": "Trailing 60-session volatility",
+        "value": 0.1459293702639039,
+        "contribution": 0.04065114351931987
+      },
+      {
+        "feature": "drawdown_252",
+        "label": "Trailing drawdown",
+        "value": -0.03922498527284746,
+        "contribution": 0.04565585751488747
+      },
+      {
+        "feature": "skew_60",
+        "label": "Return skew",
+        "value": 0.45071705866280515,
+        "contribution": -0.31773382662948235
+      },
+      {
+        "feature": "kurtosis_60",
+        "label": "Return excess kurtosis",
+        "value": -0.029720087316188387,
+        "contribution": 0.08582415472462145
+      },
+      {
+        "feature": "vix",
+        "label": "India VIX",
+        "value": 14.449999809265137,
+        "contribution": -0.7435587987842434
+      },
+      {
+        "feature": "vix_change_20",
+        "label": "India VIX change",
+        "value": -0.17049370000121533,
+        "contribution": -0.4561030234346719
+      }
+    ],
+    "narrative": "Trailing 20-session volatility (+0.431), Return excess kurtosis (+0.086), Trailing drawdown (+0.046), India VIX (-0.744) contribute to the High raw score."
+  },
+  "limitations": [
+    "Experimental equity/gold model with synthetic portfolios and retrospective source corrections.",
+    "LightGBM supports this Tree SHAP prototype; production model selection remains open.",
+    "Uncalibrated tier probabilities concern relative forward volatility.",
+    "Multiclass SHAP explains raw class margins. Probabilities use softmax across all class scores.",
+    "The explanatory contributions are model associations.",
+    "Later-date holdout macro-F1 was 0.468 for persistence and 0.434 for LightGBM."
+  ]
+}

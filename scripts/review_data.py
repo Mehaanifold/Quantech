@@ -10,6 +10,7 @@ import exchange_calendars as xc
 from quantech.fingerprints import text_sha256
 from quantech.data.cache import load_prices
 from quantech.data.validation import nse_2026_sessions, validate_frame
+from quantech.data.research import load_research_panel
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -98,10 +99,22 @@ def main():
         {"name": "Executable liquidity turnover", "status": "passed" if any(verified_windows.values()) else "blocked",
          "detail": f"Official INR turnover available over the latest 20-session reference window for {sum(verified_windows.values())} instruments. Earlier split-adjusted provider volume remains unsuitable for raw INR turnover."},
     ]
+    repairs_path = ROOT / "data/price_repairs.json"
+    if repairs_path.exists():
+        eligible = [t for t in manifest["instruments"]
+                    if not t.startswith("^") and t not in policy["excluded_return_series"]]
+        panel = load_research_panel(eligible + ["^NSEI", "^INDIAVIX"])
+        complete = len(panel) >= 253 and not panel.tail(253).isna().any(axis=None)
+        repairs = json.loads(repairs_path.read_text())
+        checks.append({
+            "name": "Latest reviewed feature prices", "status": "passed" if complete else "flagged",
+            "detail": f"{len(repairs['repairs'])} source-reconciled recent prices. Latest 253-session price window through {panel.index[-1].date()} is "
+                      + ("complete." if complete else "incomplete."),
+        })
     output = {
         "input_hashes": {
             name: text_sha256(ROOT / name)
-            for name in ("data/manifest.json", "config/data_quality.yaml",
+            for name in ("data/manifest.json", "data/price_repairs.json", "config/data_quality.yaml",
                          "config/calendar_2026.yaml", "data/reference_manifest.json")
             if (ROOT / name).exists()
         },

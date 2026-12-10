@@ -2,11 +2,11 @@
 
 ## Intended use
 
-Research on relative twenty-trading-session portfolio volatility tiers in an eleven-instrument equity/gold universe. This stage builds the evaluation pipeline and model prototype. Production approval is false. The existing dashboard continues to display descriptive risk, liquidity and sector scenarios.
+Research on relative twenty-trading-session portfolio volatility tiers in an eleven-instrument equity/gold universe. This stage builds the evaluation pipeline and model prototype. Production approval is false. The dashboard labels the classifier as experimental and displays its date, training cutoffs, probabilities and raw-margin SHAP evidence.
 
 ## Dataset and targets
 
-The current frozen snapshot produces 118,200 portfolio/date rows across 300 capped synthetic portfolios and 394 distinct dates. Eligible feature dates run from 10 January 2011 through 17 September 2025. The later held-out block starts on 13 January 2023. Quality gaps and the required 252-session lookback remove large portions of the raw history.
+The current frozen snapshot produces 118,500 portfolio/date rows across 300 capped synthetic portfolios and 395 distinct dates. Eligible feature dates run from 10 January 2011 through 5 November 2026. The later held-out block starts on 20 January 2023. Quality gaps and the required 252-session lookback remove large portions of the raw history.
 
 Portfolio weights are long-only and sum to one, with a forty-percent single-asset cap. Initial portfolios include equal weight and deterministic IT, banking and gold tilts. Remaining vectors use seeded Dirichlet draws with concentration selected from 0.2, 0.5, 1 and 3, rejecting cap violations.
 
@@ -32,15 +32,15 @@ The experimental final bundle is fixed to LightGBM to start the tree-classifier 
 
 | Model | Purged mean macro-F1 | Fold standard deviation | Later held-out macro-F1 |
 |---|---|---|---|
-| Persistence | 0.451188 | 0.074176 | 0.457253 |
-| HAR-RV daily proxy | 0.416150 | 0.087161 | 0.352885 |
-| EWMA | 0.432682 | 0.065350 | 0.448183 |
-| Logistic regression | 0.478070 | 0.057292 | 0.421755 |
-| LightGBM | 0.457488 | 0.069407 | 0.426595 |
+| Persistence | 0.455727 | 0.063388 | 0.468080 |
+| HAR-RV daily proxy | 0.419173 | 0.075103 | 0.370518 |
+| EWMA | 0.430450 | 0.061833 | 0.462362 |
+| Logistic regression | 0.481894 | 0.055764 | 0.424888 |
+| LightGBM | 0.449040 | 0.077654 | 0.434342 |
 
 The table is rounded for reading. Full values and per-fold evidence are generated in artifacts/model_comparison.csv and artifacts/validation_report.json. Logistic regression leads the cross-validation means. Persistence leads the later held-out block.
 
-LightGBM's shuffled-row mean macro-F1 is approximately 0.788432. The purged mean is approximately 0.457488. This comparison demonstrates the sensitivity to evaluation design and training-set composition. It supplies no evidence of a profitable trading strategy.
+LightGBM's shuffled-row mean macro-F1 is approximately 0.789554. The purged mean is approximately 0.449040. This comparison demonstrates the sensitivity to evaluation design and training-set composition. It supplies no evidence of a profitable trading strategy.
 
 ## Limitations and pending work
 
@@ -48,6 +48,6 @@ Liquid BeES is excluded until its distribution-aware total returns are verified.
 
 Classifier probabilities are uncalibrated. Classical point forecasts have no class-probability mapping yet. Calibration and probability mappings require inner training-only evaluation. A GARCH alternative to the EWMA baseline remains future work.
 
-Latest-session inference currently fails explicitly because the required trailing features are incomplete. The saved example is a retrospective experimental demonstration dated 23 October 2025, after all labels used by its final bundle had matured. It is excluded from evaluation tables. Source revisions and retrospective universe choices remain disclosed.
+Latest-session features are complete through 9 December 2026 following 28 official-source price repairs. The API serves that explicitly dated snapshot with Tree SHAP explanations. The final model uses labels realized through 4 December 2026. Its current prediction and SHAP display are excluded from evaluation score tables. Source revisions and retrospective universe choices remain disclosed.
 
-The serialized bundle and dataset are local generated files. Rebuild them from the identified cache. Arbitrary external joblib files are outside the inference interface.
+The development bundle and dataset are local generated files. Deployment uses native LightGBM text, a reviewed 320-session price panel and versioned metadata. Rebuild these from the identified cache. The API loads the committed native model and remains offline.

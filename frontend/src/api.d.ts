@@ -89,6 +89,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/model/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Classifier Status */
+        get: operations["classifier_status_model_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/model/shap-global": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shap Global */
+        get: operations["shap_global_model_shap_global_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/classify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Classify */
+        post: operations["classify_portfolio_classify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -148,6 +199,151 @@ export interface components {
             up_capture: number | null;
             /** Down Capture */
             down_capture: number | null;
+        };
+        /** Classification */
+        Classification: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Model Version */
+            model_version: string;
+            /** Model Name */
+            model_name: string;
+            /** Experimental */
+            experimental: boolean;
+            /** Production Approved */
+            production_approved: boolean;
+            /**
+             * Tier
+             * @enum {string}
+             */
+            tier: "Low" | "Medium" | "High";
+            /** Probabilities */
+            probabilities: {
+                [key: string]: number;
+            };
+            /** Annualized Volatility Cutoffs */
+            annualized_volatility_cutoffs: number[];
+            /** Features */
+            features: {
+                [key: string]: number;
+            };
+            /** Probability Calibration */
+            probability_calibration: string;
+            predicted_explanation: components["schemas"]["Explanation"];
+            high_explanation: components["schemas"]["Explanation"];
+            /** Limitations */
+            limitations: string[];
+        };
+        /** ClassifierStatus */
+        ClassifierStatus: {
+            /** Version */
+            version: string;
+            /** Model Name */
+            model_name: string;
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Label Data Through
+             * Format: date
+             */
+            label_data_through: string;
+            /**
+             * Training Feature Start
+             * Format: date
+             */
+            training_feature_start: string;
+            /**
+             * Training Feature End
+             * Format: date
+             */
+            training_feature_end: string;
+            /** Experimental */
+            experimental: boolean;
+            /** Production Approved */
+            production_approved: boolean;
+            /** Assets */
+            assets: string[];
+            /** Example Weights */
+            example_weights: {
+                [key: string]: number;
+            };
+            /** Annualized Volatility Cutoffs */
+            annualized_volatility_cutoffs: number[];
+            /** Probability Calibration */
+            probability_calibration: string;
+            /** Limitations */
+            limitations: string[];
+        };
+        /** ClassifyRequest */
+        ClassifyRequest: {
+            /** Weights */
+            weights: {
+                [key: string]: number;
+            };
+            /** As Of */
+            as_of?: string | null;
+        };
+        /** Contribution */
+        Contribution: {
+            /** Feature */
+            feature: string;
+            /** Label */
+            label: string;
+            /** Value */
+            value: number;
+            /** Contribution */
+            contribution: number;
+        };
+        /** Explanation */
+        Explanation: {
+            /**
+             * Class Name
+             * @enum {string}
+             */
+            class_name: "Low" | "Medium" | "High";
+            /** Base Value */
+            base_value: number;
+            /** Raw Score */
+            raw_score: number;
+            /** Additivity Error */
+            additivity_error: number;
+            /**
+             * Units
+             * @constant
+             */
+            units: "raw_margin";
+            /** Contributions */
+            contributions: components["schemas"]["Contribution"][];
+            /** Narrative */
+            narrative: string;
+        };
+        /** GlobalContribution */
+        GlobalContribution: {
+            /** Feature */
+            feature: string;
+            /** Label */
+            label: string;
+            /** Mean Absolute Shap */
+            mean_absolute_shap: number;
+        };
+        /** GlobalShap */
+        GlobalShap: {
+            /** Units */
+            units: string;
+            /** Sample Rows */
+            sample_rows: number;
+            /** Purpose */
+            purpose: string;
+            /** Classes */
+            classes: {
+                [key: string]: components["schemas"]["GlobalContribution"][];
+            };
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -641,6 +837,79 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StressResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    classifier_status_model_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassifierStatus"];
+                };
+            };
+        };
+    };
+    shap_global_model_shap_global_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GlobalShap"];
+                };
+            };
+        };
+    };
+    classify_portfolio_classify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassifyRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Classification"];
                 };
             };
             /** @description Validation Error */

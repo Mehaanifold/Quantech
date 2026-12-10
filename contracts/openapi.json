@@ -135,6 +135,80 @@
         }
       }
     },
+    "/model/status": {
+      "get": {
+        "summary": "Classifier Status",
+        "operationId": "classifier_status_model_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassifierStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model/shap-global": {
+      "get": {
+        "summary": "Shap Global",
+        "operationId": "shap_global_model_shap_global_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalShap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/classify": {
+      "post": {
+        "summary": "Classify",
+        "operationId": "classify_portfolio_classify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Classification"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -270,6 +344,353 @@
           "down_capture"
         ],
         "title": "BenchmarkMetrics"
+      },
+      "Classification": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental"
+          },
+          "production_approved": {
+            "type": "boolean",
+            "title": "Production Approved"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "title": "Tier"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Probabilities"
+          },
+          "annualized_volatility_cutoffs": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Annualized Volatility Cutoffs"
+          },
+          "features": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Features"
+          },
+          "probability_calibration": {
+            "type": "string",
+            "title": "Probability Calibration"
+          },
+          "predicted_explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "high_explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "model_version",
+          "model_name",
+          "experimental",
+          "production_approved",
+          "tier",
+          "probabilities",
+          "annualized_volatility_cutoffs",
+          "features",
+          "probability_calibration",
+          "predicted_explanation",
+          "high_explanation",
+          "limitations"
+        ],
+        "title": "Classification"
+      },
+      "ClassifierStatus": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "label_data_through": {
+            "type": "string",
+            "format": "date",
+            "title": "Label Data Through"
+          },
+          "training_feature_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Training Feature Start"
+          },
+          "training_feature_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Training Feature End"
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental"
+          },
+          "production_approved": {
+            "type": "boolean",
+            "title": "Production Approved"
+          },
+          "assets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assets"
+          },
+          "example_weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Example Weights"
+          },
+          "annualized_volatility_cutoffs": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Annualized Volatility Cutoffs"
+          },
+          "probability_calibration": {
+            "type": "string",
+            "title": "Probability Calibration"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "model_name",
+          "as_of",
+          "label_data_through",
+          "training_feature_start",
+          "training_feature_end",
+          "experimental",
+          "production_approved",
+          "assets",
+          "example_weights",
+          "annualized_volatility_cutoffs",
+          "probability_calibration",
+          "limitations"
+        ],
+        "title": "ClassifierStatus"
+      },
+      "ClassifyRequest": {
+        "properties": {
+          "weights": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "type": "object",
+            "maxProperties": 25,
+            "minProperties": 1,
+            "title": "Weights"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weights"
+        ],
+        "title": "ClassifyRequest"
+      },
+      "Contribution": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "contribution": {
+            "type": "number",
+            "title": "Contribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "label",
+          "value",
+          "contribution"
+        ],
+        "title": "Contribution"
+      },
+      "Explanation": {
+        "properties": {
+          "class_name": {
+            "type": "string",
+            "enum": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "title": "Class Name"
+          },
+          "base_value": {
+            "type": "number",
+            "title": "Base Value"
+          },
+          "raw_score": {
+            "type": "number",
+            "title": "Raw Score"
+          },
+          "additivity_error": {
+            "type": "number",
+            "title": "Additivity Error"
+          },
+          "units": {
+            "type": "string",
+            "const": "raw_margin",
+            "title": "Units"
+          },
+          "contributions": {
+            "items": {
+              "$ref": "#/components/schemas/Contribution"
+            },
+            "type": "array",
+            "title": "Contributions"
+          },
+          "narrative": {
+            "type": "string",
+            "title": "Narrative"
+          }
+        },
+        "type": "object",
+        "required": [
+          "class_name",
+          "base_value",
+          "raw_score",
+          "additivity_error",
+          "units",
+          "contributions",
+          "narrative"
+        ],
+        "title": "Explanation"
+      },
+      "GlobalContribution": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "mean_absolute_shap": {
+            "type": "number",
+            "title": "Mean Absolute Shap"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "label",
+          "mean_absolute_shap"
+        ],
+        "title": "GlobalContribution"
+      },
+      "GlobalShap": {
+        "properties": {
+          "units": {
+            "type": "string",
+            "title": "Units"
+          },
+          "sample_rows": {
+            "type": "integer",
+            "title": "Sample Rows"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "classes": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/GlobalContribution"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Classes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "units",
+          "sample_rows",
+          "purpose",
+          "classes"
+        ],
+        "title": "GlobalShap"
       },
       "HTTPValidationError": {
         "properties": {

@@ -60,3 +60,13 @@ The initial purged means put logistic regression first at 0.478070 macro-F1. Per
 Repeated training reproduces the score report. Twenty real-data truncated-history feature checks pass. Local inference demonstrates a historical eligible window and rejects the current incomplete window. Model and dataset binaries stay local. Text fingerprints now normalize line endings so Git checkouts retain source identity across operating systems; raw market-file hashes remain byte-exact.
 
 See VALIDATION.md and MODEL_CARD.md for the initial experimental design and remaining calibration, data-source and model-selection work.
+
+## Latest-session classifier and SHAP integration
+
+Resolved the latest feature gaps with 28 official-source price repairs while retaining the raw snapshots. The repaired feature panel is complete through 9 December 2026. Training now yields 118,500 rows across 395 dates, with labels realized through 4 December.
+
+Added a native deployment model, reviewed price panel, local/global SHAP artifacts, typed classifier endpoints and a dashboard weight editor with probability display and class-selectable waterfall. Every class's additive explanation is checked against raw scores within 1e-3. Inference uses the shared feature function and stays offline.
+
+Eighty local Python tests pass. Browser coverage includes classification, SHAP class selection, mobile width, invalid weights and missing-artifact recovery alongside the existing tools. Raw-margin and softmax language, uncalibrated probabilities, the snapshot date, training period and experimental status are visible.
+
+The revised data rerun retains the original fixed protocol. Logistic regression leads the purged means at 0.481894 macro-F1, while persistence leads the later block at 0.468080. Calibration, production model selection, the debt sleeve and older source gaps remain pending.

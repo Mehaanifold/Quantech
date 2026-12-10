@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import type { components } from './api';
 import './style.css';
 import PortfolioTools from './PortfolioTools';
+import VolatilityClassifier from './VolatilityClassifier';
 
 type Report = components['schemas']['RiskReport'];
 type Validation = components['schemas']['ValidationReport'];
@@ -103,6 +104,7 @@ function App() {
     {risk.error ? <section role="alert"><h1>Risk report unavailable</h1><p>{risk.error}</p><button onClick={risk.retry}>Try again</button></section> :
       risk.data ? <RiskDashboard report={risk.data}/> : <p role="status">Loading reviewed risk metrics…</p>}
     <PortfolioTools/>
+    <VolatilityClassifier/>
     <section aria-labelledby="quality-title"><h2 id="quality-title">Data validation</h2>
       {validation.error ? <div role="alert"><p>{validation.error}</p><button onClick={validation.retry}>Retry validation</button></div> :
         validation.data ? <>

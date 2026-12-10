@@ -35,7 +35,7 @@ The dashboard also accepts INR holdings for interactive liquidity and sector-cra
 
 Run `make train` in the project environment, or run `python scripts/train.py` followed by `python scripts/check_ml_features.py`. The pipeline uses the reviewed local cache and saves six-fold purged evaluation, a final date holdout, five-model comparisons, ablations and feature checks. Dataset and model binaries remain local. Read the [validation design](docs/VALIDATION.md) and [initial model card](docs/MODEL_CARD.md).
 
-The current experiment has 118,200 rows across 394 distinct dates. Logistic regression leads the purged cross-validation means, and persistence leads the later held-out block. The classifier remains experimental while source review and probability calibration are pending.
+The current experiment has 118,500 rows across 395 distinct dates. Logistic regression leads the purged cross-validation means, and persistence leads the later held-out block. The classifier remains experimental while source review and probability calibration are pending.
 
 For provider failures, place an exported `Date,Close,Adj Close,Volume` CSV at `data/imports/<ticker>.csv` with a sibling JSON recording `source` and `price_convention`. Index imports can omit Adj Close. Keep the original export and record its provenance.
 
@@ -53,3 +53,5 @@ Regenerate contracts by running `python -m quantech.api.main` from backend, then
 Docker Compose starts the same two services with `docker compose up --build`. Snapshot metadata is included in the API image. Raw market cache is local.
 
 The product is a decision-support research tool. Forecasting, backtesting and integrated portfolio pages are delivered in later phases. See [progress](docs/PROGRESS.md) for verified status.
+
+The experimental classifier now serves the completed 9 December 2026 snapshot. Use POST /portfolio/classify, GET /model/status and GET /model/shap-global, or the dashboard weight editor and SHAP waterfall. See [classification and repair details](docs/CLASSIFIER_API.md).

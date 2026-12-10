@@ -85,7 +85,7 @@ def main() -> None:
     final_model.fit(data[config["model_features"]], label_volatility(data.fwd_vol.to_numpy(), thresholds))
     hashes = {
         name: text_sha256(ROOT / name)
-        for name in ("data/manifest.json", "data/reference_manifest.json", "config/universe.yaml",
+        for name in ("data/manifest.json", "data/reference_manifest.json", "data/price_repairs.json", "config/universe.yaml",
                      "config/data_quality.yaml", "config/calendar_2026.yaml", "config/ml.yaml")
     }
     summary = []

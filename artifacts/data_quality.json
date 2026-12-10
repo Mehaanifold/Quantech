@@ -1,13 +1,15 @@
 {
   "input_hashes": {
     "data/manifest.json": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
-    "config/data_quality.yaml": "e83a54bd11b762c76f08cbb8ca5b84f088a03771aa113fd11bae6116115032b2",
+    "data/price_repairs.json": "256e60849ce1cd0228dc81310fe26c09d11191c79932fd86536b6367c72f97e1",
+    "config/data_quality.yaml": "1acb38786966ea8e797af5e5d0ffc6077e5421860bcffb27d23b2f11106b78d3",
     "config/calendar_2026.yaml": "ab91f2ac2a0904bc1edaa1478e34d841d6b81e8ef54e2496324e639049d59fa1",
     "data/reference_manifest.json": "a999dce2ec7fa5b4e22b3830454bbf046c169d370a67ad268015eb79d6723a91"
   },
   "manifest_sha256": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
-  "policy_sha256": "e83a54bd11b762c76f08cbb8ca5b84f088a03771aa113fd11bae6116115032b2",
+  "policy_sha256": "1acb38786966ea8e797af5e5d0ffc6077e5421860bcffb27d23b2f11106b78d3",
   "policy": {
+    "reviewed_recent_repairs": "data/price_repairs.json",
     "excluded_return_series": {
       "LIQUIDBEES.NS": "Daily reinvested distributions require a verified total-return series."
     },
@@ -2333,6 +2335,11 @@
       "name": "Executable liquidity turnover",
       "status": "passed",
       "detail": "Official INR turnover available over the latest 20-session reference window for 12 instruments. Earlier split-adjusted provider volume remains unsuitable for raw INR turnover."
+    },
+    {
+      "name": "Latest reviewed feature prices",
+      "status": "passed",
+      "detail": "28 source-reconciled recent prices. Latest 253-session price window through 2026-12-09 is complete."
     }
   ],
   "instrument_checks": {

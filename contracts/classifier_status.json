@@ -1,0 +1,49 @@
+{
+  "version": "volatility-tree-v1",
+  "model_name": "Experimental LightGBM",
+  "as_of": "2026-12-09",
+  "label_data_through": "2026-12-04",
+  "training_feature_start": "2011-01-10",
+  "training_feature_end": "2026-11-05",
+  "experimental": true,
+  "production_approved": false,
+  "assets": [
+    "GOLDBEES.NS",
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "MARUTI.NS"
+  ],
+  "example_weights": {
+    "GOLDBEES.NS": 0.09090909090909091,
+    "RELIANCE.NS": 0.09090909090909091,
+    "TCS.NS": 0.09090909090909091,
+    "INFY.NS": 0.09090909090909091,
+    "HDFCBANK.NS": 0.09090909090909091,
+    "ICICIBANK.NS": 0.09090909090909091,
+    "SBIN.NS": 0.09090909090909091,
+    "ITC.NS": 0.09090909090909091,
+    "LT.NS": 0.09090909090909091,
+    "SUNPHARMA.NS": 0.09090909090909091,
+    "MARUTI.NS": 0.09090909090909091
+  },
+  "annualized_volatility_cutoffs": [
+    0.10958247108409148,
+    0.15425074508686734
+  ],
+  "probability_calibration": "uncalibrated",
+  "limitations": [
+    "Experimental equity/gold model with synthetic portfolios and retrospective source corrections.",
+    "LightGBM supports this Tree SHAP prototype; production model selection remains open.",
+    "Uncalibrated tier probabilities concern relative forward volatility.",
+    "Multiclass SHAP explains raw class margins. Probabilities use softmax across all class scores.",
+    "The explanatory contributions are model associations.",
+    "Later-date holdout macro-F1 was 0.468 for persistence and 0.434 for LightGBM."
+  ]
+}

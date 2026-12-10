@@ -1,31 +1,31 @@
 {
-  "as_of": "2025-10-23",
+  "as_of": "2026-12-09",
   "experimental": true,
   "production_approved": false,
-  "tier": "Low",
+  "tier": "Medium",
   "probabilities": {
-    "Low": 0.738556046570069,
-    "Medium": 0.25523314536699565,
-    "High": 0.00621080806293527
+    "Low": 0.4745086431139993,
+    "Medium": 0.4919712344947668,
+    "High": 0.0335201223912338
   },
   "annualized_volatility_cutoffs": [
-    0.1095161788126652,
-    0.15413673902523012
+    0.10958247108409148,
+    0.15425074508686734
   ],
   "features": {
-    "beta_60": 0.8039730616492654,
-    "correlation_60": 0.1131827180555904,
+    "beta_60": 0.8606223410698879,
+    "correlation_60": 0.23272755782865973,
     "hhi": 0.09090909090909091,
     "top3": 0.2727272727272727,
-    "vol_20": 0.0710450951458153,
-    "vol_60": 0.07630305061450664,
-    "drawdown_252": 0.0,
-    "skew_60": -0.2622862298135225,
-    "kurtosis_60": -0.7008582003774747,
-    "vix": 11.729999542236328,
-    "vix_change_20": 0.10348066001439205
+    "vol_20": 0.14769511905741436,
+    "vol_60": 0.14592937026390435,
+    "drawdown_252": -0.03922498527284746,
+    "skew_60": 0.45071705866283807,
+    "kurtosis_60": -0.02972008731677626,
+    "vix": 14.449999809265137,
+    "vix_change_20": -0.17049370000121533
   },
-  "model_available_after": "2025-10-16",
+  "model_available_after": "2026-12-04",
   "probability_calibration": "uncalibrated",
   "purpose": "Retrospective experimental inference demonstration; excluded from evaluation scores."
 }

@@ -1,0 +1,332 @@
+{
+  "manifest_sha256": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
+  "sources": [
+    {
+      "path": "data/reference/ind_close_all_01012026.csv",
+      "source": "https://archives.nseindia.com/content/indices/ind_close_all_01012026.csv",
+      "sha256": "7ff45c572457acaecf6bd6bf6b4e7436d55a63618cff9e8d11e764f294e15d87"
+    },
+    {
+      "path": "data/reference/ind_close_all_01022026.csv",
+      "source": "https://archives.nseindia.com/content/indices/ind_close_all_01022026.csv",
+      "sha256": "c0513659ebe392cb611175d899910d3143b3f8a9b0a21262544b9b6eb54e1520"
+    },
+    {
+      "path": "data/reference/ind_close_all_08112026.csv",
+      "source": "https://archives.nseindia.com/content/indices/ind_close_all_08112026.csv",
+      "sha256": "6c9a4ff82fc00d57740d4fd53417c3e30e79be78719efd9c737bfc68ab78f940"
+    },
+    {
+      "date": "2026-02-01",
+      "source": "https://archives.nseindia.com/products/content/sec_bhavdata_full_01022026.csv",
+      "path": "data/reference/sec_bhavdata_full_01022026.csv",
+      "sha256": "18aef3b3e75af4eb4d9b199b2fb1af692f4ac1798ceebc5f8a0a9c3cc0102247",
+      "status": "ok"
+    },
+    {
+      "date": "2026-11-08",
+      "source": "https://archives.nseindia.com/products/content/sec_bhavdata_full_08112026.csv",
+      "path": "data/reference/sec_bhavdata_full_08112026.csv",
+      "sha256": "0957123246e06fec4fa4d361c515cbda4bb707a66d7548cced610e8a2e2b4bf8",
+      "status": "ok"
+    },
+    {
+      "date": "2026-12-09",
+      "source": "https://archives.nseindia.com/products/content/sec_bhavdata_full_09122026.csv",
+      "path": "data/reference/sec_bhavdata_full_09122026.csv",
+      "sha256": "7339d2d133e167f1d22bad0e8a69477055d31767ab25540325c90438f0011a4a",
+      "status": "ok"
+    }
+  ],
+  "repairs": [
+    {
+      "ticker": "^INDIAVIX",
+      "date": "2026-01-01",
+      "price": 9.19,
+      "method": "official_index_close",
+      "source_path": "data/reference/ind_close_all_01012026.csv"
+    },
+    {
+      "ticker": "^NSEI",
+      "date": "2026-02-01",
+      "price": 24825.45,
+      "method": "official_index_close",
+      "source_path": "data/reference/ind_close_all_01022026.csv"
+    },
+    {
+      "ticker": "^INDIAVIX",
+      "date": "2026-02-01",
+      "price": 15.1,
+      "method": "official_index_close",
+      "source_path": "data/reference/ind_close_all_01022026.csv"
+    },
+    {
+      "ticker": "^NSEI",
+      "date": "2026-11-08",
+      "price": 24986.4,
+      "method": "official_index_close",
+      "source_path": "data/reference/ind_close_all_08112026.csv"
+    },
+    {
+      "ticker": "^INDIAVIX",
+      "date": "2026-11-08",
+      "price": 18.43,
+      "method": "official_index_close",
+      "source_path": "data/reference/ind_close_all_08112026.csv"
+    },
+    {
+      "ticker": "GOLDBEES.NS",
+      "date": "2026-02-01",
+      "price": 122.31,
+      "official_close": 122.31,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "RELIANCE.NS",
+      "date": "2026-02-01",
+      "price": 1340.800634706127,
+      "official_close": 1347.0,
+      "adjustment_factor": 0.9953976501159073,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "TCS.NS",
+      "date": "2026-02-01",
+      "price": 3110.5847240755224,
+      "official_close": 3186.9,
+      "adjustment_factor": 0.9760534450643328,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "INFY.NS",
+      "date": "2026-02-01",
+      "price": 1583.1890073563543,
+      "official_close": 1654.5,
+      "adjustment_factor": 0.9568987654012416,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "HDFCBANK.NS",
+      "date": "2026-02-01",
+      "price": 907.0971311801668,
+      "official_close": 922.1,
+      "adjustment_factor": 0.9837296726821025,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "ICICIBANK.NS",
+      "date": "2026-02-01",
+      "price": 1323.0460083818612,
+      "official_close": 1334.2,
+      "adjustment_factor": 0.9916399403251845,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "SBIN.NS",
+      "date": "2026-02-01",
+      "price": 1000.1718632100836,
+      "official_close": 1018.2,
+      "adjustment_factor": 0.9822941104007893,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "ITC.NS",
+      "date": "2026-02-01",
+      "price": 295.059396894397,
+      "official_close": 309.45,
+      "adjustment_factor": 0.9534961929048216,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "LT.NS",
+      "date": "2026-02-01",
+      "price": 3777.1076797166597,
+      "official_close": 3814.0,
+      "adjustment_factor": 0.9903271315460566,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "SUNPHARMA.NS",
+      "date": "2026-02-01",
+      "price": 1595.527081687862,
+      "official_close": 1610.1,
+      "adjustment_factor": 0.9909490601129508,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "MARUTI.NS",
+      "date": "2026-02-01",
+      "price": 14057.817106747467,
+      "official_close": 14199.0,
+      "adjustment_factor": 0.9900568425063361,
+      "factor_date": "2026-01-30",
+      "factor_check_date": "2026-02-02",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_01022026.csv"
+    },
+    {
+      "ticker": "GOLDBEES.NS",
+      "date": "2026-11-08",
+      "price": 116.59,
+      "official_close": 116.59,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "RELIANCE.NS",
+      "date": "2026-11-08",
+      "price": 1324.0,
+      "official_close": 1324.0,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "TCS.NS",
+      "date": "2026-11-08",
+      "price": 2498.8,
+      "official_close": 2498.8,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "INFY.NS",
+      "date": "2026-11-08",
+      "price": 1171.6,
+      "official_close": 1171.6,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "HDFCBANK.NS",
+      "date": "2026-11-08",
+      "price": 784.1,
+      "official_close": 784.1,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "ICICIBANK.NS",
+      "date": "2026-11-08",
+      "price": 1565.0,
+      "official_close": 1565.0,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "SBIN.NS",
+      "date": "2026-11-08",
+      "price": 1016.0,
+      "official_close": 1016.0,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "ITC.NS",
+      "date": "2026-11-08",
+      "price": 283.45,
+      "official_close": 283.45,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "LT.NS",
+      "date": "2026-11-08",
+      "price": 4110.0,
+      "official_close": 4110.0,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "SUNPHARMA.NS",
+      "date": "2026-11-08",
+      "price": 1915.0,
+      "official_close": 1915.0,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "MARUTI.NS",
+      "date": "2026-11-08",
+      "price": 12815.0,
+      "official_close": 12815.0,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-11-06",
+      "factor_check_date": "2026-11-09",
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_08112026.csv"
+    },
+    {
+      "ticker": "GOLDBEES.NS",
+      "date": "2026-12-09",
+      "price": 105.57,
+      "official_close": 105.57,
+      "adjustment_factor": 1.0,
+      "factor_date": "2026-12-08",
+      "factor_check_date": null,
+      "method": "official_equity_close_times_verified_provider_factor",
+      "source_path": "data/reference/sec_bhavdata_full_09122026.csv"
+    }
+  ],
+  "policy": "Retrospective source reconciliation. Raw snapshots remain unchanged."
+}

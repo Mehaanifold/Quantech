@@ -11,6 +11,7 @@ from pydantic import BaseModel
 from quantech.config import ROOT
 from quantech.api.risk import export_risk_contracts, router
 from quantech.api.tools import export_tool_contracts, router as tools_router
+from quantech.api.classifier import router as classifier_router
 
 
 class Health(BaseModel):
@@ -26,6 +27,7 @@ class AuditStatus(BaseModel):
 app = FastAPI(title="QUANTECH", version="0.1.0")
 app.include_router(router)
 app.include_router(tools_router)
+app.include_router(classifier_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -63,6 +65,14 @@ def export_contracts() -> None:
     (folder / "audit.json").write_text(AuditStatus(available=False).model_dump_json(indent=2))
     export_risk_contracts(folder)
     export_tool_contracts(folder)
+    from quantech.api.classifier import Classification, ClassifierStatus, GlobalShap
+    source = ROOT / "artifacts/classifier"
+    (folder / "classifier_status.json").write_text(ClassifierStatus.model_validate_json(
+        (source / "metadata.json").read_text()).model_dump_json(indent=2))
+    (folder / "classify.json").write_text(Classification.model_validate_json(
+        (source / "example.json").read_text()).model_dump_json(indent=2))
+    (folder / "shap_global.json").write_text(GlobalShap.model_validate_json(
+        (source / "shap_global.json").read_text()).model_dump_json(indent=2))
 
 
 if __name__ == "__main__":

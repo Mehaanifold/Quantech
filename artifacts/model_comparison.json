@@ -1,27 +1,27 @@
 [
   {
     "model":"Persistence",
-    "macro_f1_mean":0.451187811027729,
-    "macro_f1_std":0.074176180880422
+    "macro_f1_mean":0.455727301082922,
+    "macro_f1_std":0.063387943278632
   },
   {
     "model":"HAR-RV",
-    "macro_f1_mean":0.416149688236482,
-    "macro_f1_std":0.087161102521891
+    "macro_f1_mean":0.419172571514917,
+    "macro_f1_std":0.075103300770074
   },
   {
     "model":"EWMA",
-    "macro_f1_mean":0.432682154734904,
-    "macro_f1_std":0.065350413710244
+    "macro_f1_mean":0.430449546959952,
+    "macro_f1_std":0.061833165275536
   },
   {
     "model":"Logistic regression",
-    "macro_f1_mean":0.478069515552253,
-    "macro_f1_std":0.057292263940203
+    "macro_f1_mean":0.481893844323439,
+    "macro_f1_std":0.05576415717148
   },
   {
     "model":"LightGBM",
-    "macro_f1_mean":0.457487964857959,
-    "macro_f1_std":0.06940652327951
+    "macro_f1_mean":0.449040162811563,
+    "macro_f1_std":0.077654225346952
   }
 ]

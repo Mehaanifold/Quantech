@@ -28,7 +28,7 @@ def predict_portfolio(weights: Mapping[str, float], as_of: str | None = None) ->
     benchmark = "^NSEI"
     prices = load_research_panel(bundle["assets"] + [benchmark, "^INDIAVIX"])
     cutoff = pd.Timestamp(as_of) if as_of is not None else prices.index[-1]
-    if cutoff <= pd.Timestamp(bundle["available_after"]):
+    if cutoff < pd.Timestamp(bundle["available_after"]):
         raise ValueError("This final model was unavailable at the requested historical date.")
     if cutoff not in prices.index:
         raise ValueError("Requested date is outside the research session calendar.")

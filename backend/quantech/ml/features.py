@@ -1,6 +1,7 @@
 """Shared causal features for dataset generation and portfolio inference."""
 
 from collections.abc import Mapping, Sequence
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -16,7 +17,7 @@ MODEL_FEATURES = ACTIONABLE_FEATURES + MARKET_STATE_FEATURES
 class FeatureEngine:
     """Cache trailing asset statistics; no fitted transformations or future windows."""
 
-    def __init__(self, returns: pd.DataFrame, benchmark: pd.Series, vix: pd.Series):
+    def __init__(self, returns: pd.DataFrame, benchmark: pd.Series, vix: pd.Series) -> None:
         if returns.empty or returns.columns.has_duplicates or returns.index.has_duplicates:
             raise ValueError("Returns require nonempty unique assets and sessions.")
         if not returns.index.is_monotonic_increasing:
@@ -50,7 +51,7 @@ class FeatureEngine:
         return w
 
     def compute_features(
-        self, weights: Mapping[str, float], as_of_dates: Sequence | None = None,
+        self, weights: Mapping[str, float], as_of_dates: Sequence[Any] | None = None,
     ) -> pd.DataFrame:
         w = self._weights(weights)
         active = np.flatnonzero(w > 0)

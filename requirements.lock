@@ -32,6 +32,7 @@ numpy==2.5.5
 opentelemetry-api==1.46.1
 packaging==26.4
 pandas==3.1.2
+pandas-stubs==3.1.2.261202
 pathspec==1.1.1
 peewee==4.5.3
 pip-tools==7.7.0
@@ -54,11 +55,14 @@ ruff==0.17.6
 scikit-learn==1.10.0
 scipy==1.18.1
 setuptools==84.2.1
+shap==0.54.1
+slicer==0.0.8
 sortedcontainers==2.4.0
 soupsieve==4.1.4
 starlette==1.10.0
 threadpoolctl==3.8.0
 toolz==1.2.0
+tqdm==4.70.1
 types-PyYAML==6.0.12.20261206
 typing-inspection==0.4.5
 typing_extensions==4.16.0

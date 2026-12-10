@@ -8,6 +8,7 @@ import yaml
 
 from quantech.config import ROOT
 from quantech.data.cache import load_prices
+from quantech.fingerprints import text_sha256
 
 
 def load_research_prices(ticker: str) -> pd.Series:
@@ -34,4 +35,13 @@ def load_research_prices(ticker: str) -> pd.Series:
         date = pd.Timestamp(session)
         if date in prices.index:
             prices.loc[date] = float(value)
+    repair_path = ROOT / "data/price_repairs.json"
+    if repair_path.exists():
+        repairs = json.loads(repair_path.read_text())
+        if repairs["manifest_sha256"] != text_sha256(ROOT / "data/manifest.json"):
+            raise ValueError("Reviewed repairs belong to a different snapshot.")
+        for repair in repairs["repairs"]:
+            if repair["ticker"] == ticker:
+                prices.loc[pd.Timestamp(repair["date"])] = float(repair["price"])
+        prices = prices.sort_index()
     return prices.rename(ticker)

@@ -1,7 +1,8 @@
 {
   "input_hashes": {
     "data/manifest.json": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
-    "config/data_quality.yaml": "e83a54bd11b762c76f08cbb8ca5b84f088a03771aa113fd11bae6116115032b2",
+    "data/price_repairs.json": "256e60849ce1cd0228dc81310fe26c09d11191c79932fd86536b6367c72f97e1",
+    "config/data_quality.yaml": "1acb38786966ea8e797af5e5d0ffc6077e5421860bcffb27d23b2f11106b78d3",
     "config/calendar_2026.yaml": "ab91f2ac2a0904bc1edaa1478e34d841d6b81e8ef54e2496324e639049d59fa1",
     "config/risk.yaml": "42480a3ebc23e90712f984a13e1bccb8197f579d1b3975a86c5226fde80fabd6",
     "config/universe.yaml": "16e1c91d3ffdfafd94ff73a36a7ec192b7a7a0c158b1544705d92b237f9c2636",
@@ -9,7 +10,7 @@
   },
   "purpose": "Descriptive buy-and-hold equal-weight example over longest complete window",
   "manifest_sha256": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
-  "quality_policy_sha256": "e83a54bd11b762c76f08cbb8ca5b84f088a03771aa113fd11bae6116115032b2",
+  "quality_policy_sha256": "1acb38786966ea8e797af5e5d0ffc6077e5421860bcffb27d23b2f11106b78d3",
   "start": "2020-11-18",
   "end": "2024-01-19",
   "omitted_return_sessions": 3398,
@@ -824,80 +825,28 @@
     },
     {
       "start": "2025-10-28",
-      "end": "2026-01-30",
-      "observations": 65,
+      "end": "2026-12-09",
+      "observations": 277,
       "portfolio": {
-        "observations": 65,
-        "annualized_return": 0.01759998102613003,
-        "annualized_volatility": 0.08578369497275978,
-        "sharpe": 0.24563392526423403,
-        "sortino": 0.3554665393685797,
-        "max_drawdown": 0.04094762728046364,
-        "calmar": 0.42981687084289466,
-        "historical_var": 0.007664826424840183,
-        "historical_cvar": 0.011470479550772796,
-        "normal_var": 0.008804950077980293,
-        "normal_cvar": 0.011063004613471017
+        "observations": 277,
+        "annualized_return": -0.010022371438124567,
+        "annualized_volatility": 0.1382960372542809,
+        "sharpe": -0.003946232857808593,
+        "sortino": -0.00560168178076183,
+        "max_drawdown": 0.1787188220150452,
+        "calmar": -0.056078992269101055,
+        "historical_var": 0.013099765782816571,
+        "historical_cvar": 0.01892019420625295,
+        "normal_var": 0.01433185326444421,
+        "normal_cvar": 0.017972172025038355
       },
       "benchmark_comparison": {
-        "beta": 0.828528086888255,
-        "jensen_alpha": 0.09920537919759055,
-        "tracking_error": 0.054895256502203386,
-        "information_ratio": 2.101747461321022,
-        "up_capture": 0.9271764653782651,
-        "down_capture": 0.7373673384124493
-      }
-    },
-    {
-      "start": "2026-02-03",
-      "end": "2026-11-06",
-      "observations": 188,
-      "portfolio": {
-        "observations": 188,
-        "annualized_return": -0.04927160654282281,
-        "annualized_volatility": 0.15015182071702182,
-        "sharpe": -0.2618180405652886,
-        "sortino": -0.36923533033103506,
-        "max_drawdown": 0.1631738158054935,
-        "calmar": -0.3019578006409776,
-        "historical_var": 0.014173473254371865,
-        "historical_cvar": 0.020279831009103307,
-        "normal_var": 0.015714138726033798,
-        "normal_cvar": 0.01966653317453506
-      },
-      "benchmark_comparison": {
-        "beta": 0.9099773957809638,
-        "jensen_alpha": -0.047679453506626265,
-        "tracking_error": 0.0475547892864567,
-        "information_ratio": -1.0200273816447927,
-        "up_capture": 0.8956872511078307,
-        "down_capture": 0.9463847225350308
-      }
-    },
-    {
-      "start": "2026-11-11",
-      "end": "2026-12-08",
-      "observations": 19,
-      "portfolio": {
-        "observations": 19,
-        "annualized_return": 0.614432309247668,
-        "annualized_volatility": 0.15422456275634044,
-        "sharpe": 3.181472777848159,
-        "sortino": 5.9803082548267446,
-        "max_drawdown": 0.02608739004608518,
-        "calmar": 23.552847109742707,
-        "historical_var": 0.01063194908496402,
-        "historical_cvar": 0.012320243531029118,
-        "normal_var": 0.014033069871941362,
-        "normal_cvar": 0.018092669700633897
-      },
-      "benchmark_comparison": {
-        "beta": 0.8865691522383584,
-        "jensen_alpha": 0.06846123778709588,
-        "tracking_error": 0.06070345531195911,
-        "information_ratio": 0.2379345468648531,
-        "up_capture": 0.9426689835758588,
-        "down_capture": 0.8901227752178029
+        "beta": 0.8987901543148853,
+        "jensen_alpha": -0.009646526872034938,
+        "tracking_error": 0.052525804074771414,
+        "information_ratio": -0.20316368736666685,
+        "up_capture": 0.895470524895473,
+        "down_capture": 0.9068525781438409
       }
     }
   ],

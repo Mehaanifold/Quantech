@@ -1,0 +1,92 @@
+{
+  "version": "volatility-tree-v1",
+  "model_name": "Experimental LightGBM",
+  "experimental": true,
+  "production_approved": false,
+  "as_of": "2026-12-09",
+  "label_data_through": "2026-12-04",
+  "training_feature_end": "2026-11-05",
+  "training_feature_start": "2011-01-10",
+  "assets": [
+    "GOLDBEES.NS",
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "MARUTI.NS"
+  ],
+  "features": [
+    "beta_60",
+    "correlation_60",
+    "hhi",
+    "top3",
+    "vol_20",
+    "vol_60",
+    "drawdown_252",
+    "skew_60",
+    "kurtosis_60",
+    "vix",
+    "vix_change_20"
+  ],
+  "classes": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "annualized_volatility_cutoffs": [
+    0.10958247108409148,
+    0.15425074508686734
+  ],
+  "input_hashes": {
+    "data/manifest.json": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
+    "data/reference_manifest.json": "a999dce2ec7fa5b4e22b3830454bbf046c169d370a67ad268015eb79d6723a91",
+    "data/price_repairs.json": "256e60849ce1cd0228dc81310fe26c09d11191c79932fd86536b6367c72f97e1",
+    "config/universe.yaml": "16e1c91d3ffdfafd94ff73a36a7ec192b7a7a0c158b1544705d92b237f9c2636",
+    "config/data_quality.yaml": "1acb38786966ea8e797af5e5d0ffc6077e5421860bcffb27d23b2f11106b78d3",
+    "config/calendar_2026.yaml": "ab91f2ac2a0904bc1edaa1478e34d841d6b81e8ef54e2496324e639049d59fa1",
+    "config/ml.yaml": "ae2f9e8adc807d0eed9c5b385937d8b9088e0fbd97e581eb6f355ffcde49fbe4"
+  },
+  "model_sha256": "63283ff22b02c7c7c77c10c29cd254a39ffecf059079ef3f6be994f90687e4c6",
+  "panel_sha256": "6efefe2da966895e4b6cf59234b734d16fc78fed03658e358acc394a351150ce",
+  "global_shap_sha256": "22121b14857d4a8ac57bb848a879f585856eb256ba241d4ea9b9d3bc09b9103c",
+  "probability_calibration": "uncalibrated",
+  "example_weights": {
+    "GOLDBEES.NS": 0.09090909090909091,
+    "RELIANCE.NS": 0.09090909090909091,
+    "TCS.NS": 0.09090909090909091,
+    "INFY.NS": 0.09090909090909091,
+    "HDFCBANK.NS": 0.09090909090909091,
+    "ICICIBANK.NS": 0.09090909090909091,
+    "SBIN.NS": 0.09090909090909091,
+    "ITC.NS": 0.09090909090909091,
+    "LT.NS": 0.09090909090909091,
+    "SUNPHARMA.NS": 0.09090909090909091,
+    "MARUTI.NS": 0.09090909090909091
+  },
+  "feature_labels": {
+    "beta_60": "Benchmark beta",
+    "correlation_60": "Pairwise correlation",
+    "hhi": "Concentration",
+    "top3": "Top-three weight",
+    "vol_20": "Trailing 20-session volatility",
+    "vol_60": "Trailing 60-session volatility",
+    "drawdown_252": "Trailing drawdown",
+    "skew_60": "Return skew",
+    "kurtosis_60": "Return excess kurtosis",
+    "vix": "India VIX",
+    "vix_change_20": "India VIX change"
+  },
+  "limitations": [
+    "Experimental equity/gold model with synthetic portfolios and retrospective source corrections.",
+    "LightGBM supports this Tree SHAP prototype; production model selection remains open.",
+    "Uncalibrated tier probabilities concern relative forward volatility.",
+    "Multiclass SHAP explains raw class margins. Probabilities use softmax across all class scores.",
+    "The explanatory contributions are model associations.",
+    "Later-date holdout macro-F1 was 0.468 for persistence and 0.434 for LightGBM."
+  ]
+}
