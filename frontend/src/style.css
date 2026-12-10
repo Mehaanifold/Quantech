@@ -83,3 +83,13 @@ dt { font-size: 12px; color: #4b645b; line-height: 1.5; } dd { margin: 6px 0 0; 
 .research-subheading { margin-top: 32px; }
 .phase8-research input[type=range] { width: 100%; }
 @media(max-width: 600px) { .phase8-research .control-grid { grid-template-columns: 1fr; } }
+.governance-panel .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.governance-panel label, .governance-panel select { min-width: 0; width: 100%; }
+.governance-toggle { display: flex; align-items: center; gap: 10px; }
+.governance-toggle input { width: auto; }
+.governance-findings { line-height: 1.6; padding-left: 22px; }
+.governance-findings small { max-width: none; }
+.governance-error { border-left: 3px solid #ad4b35; padding-left: 10px; }
+.governance-panel .table-scroll table { min-width: 620px; }
+.governance-panel th, .governance-panel td { padding: 12px 8px; }
+@media(max-width: 600px) { .governance-panel .control-grid { grid-template-columns: 1fr; } }

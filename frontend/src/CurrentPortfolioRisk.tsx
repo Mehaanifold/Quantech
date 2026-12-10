@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { components } from './api';
 import type { PortfolioSnapshot } from './PortfolioEntry';
+import { useGovernance } from './GovernanceContext';
 
 type Risk = components['schemas']['CurrentPortfolioRisk'];
 const fmt = (v: number | null | undefined, percent = false) => v == null ? 'Unavailable' :
   new Intl.NumberFormat('en-IN', { style: percent ? 'percent' : 'decimal', maximumFractionDigits: 2 }).format(v);
 
 export default function CurrentPortfolioRisk({ portfolio }: { portfolio: PortfolioSnapshot }) {
+  const { headers } = useGovernance();
   const [risk, setRisk] = useState<Risk>();
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -14,7 +16,7 @@ export default function CurrentPortfolioRisk({ portfolio }: { portfolio: Portfol
   useEffect(() => {
     if (!compatible) return;
     const controller = new AbortController();
-    fetch('/api/portfolio/current-risk', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    fetch('/api/portfolio/current-risk', { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers },
       body: JSON.stringify({ positions_inr: portfolio.positions_inr, as_of: portfolio.as_of }), signal: controller.signal,
     }).then(async response => {
       const body = await response.json();
@@ -22,7 +24,7 @@ export default function CurrentPortfolioRisk({ portfolio }: { portfolio: Portfol
       setRisk(body); setError('');
     }).catch(e => { if (!controller.signal.aborted) setError(String(e)); });
     return () => controller.abort();
-  }, [portfolio, compatible, attempt]);
+  }, [portfolio, compatible, attempt, headers]);
   return <section data-testid="current-portfolio-risk"><h2>Applied portfolio risk</h2>
     {!compatible ? <p>Risk metrics are unavailable for this complete portfolio at its valuation date.
       Your holdings are retained in full. Review the coverage warnings in the portfolio entry panel.</p> :

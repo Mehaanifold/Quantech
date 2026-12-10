@@ -1,0 +1,175 @@
+{
+  "checked_on": "2026-12-10",
+  "as_of": "2026-12-09",
+  "mode": "advisory",
+  "profile": "standard",
+  "require_production_model": false,
+  "policy_version": "governance-research-v1",
+  "policy_sha256": "46e14058b0f5fedb9e28aa66ac342278a8084fab8a3349c2fce0b2cacdf88430",
+  "assessment_id": "199116928ec41b1f07a0507df47d76e39c55fd020acd9f74738206e21a18cacd",
+  "portfolio_fingerprint": "60030374aab73b383483fe2462d9f0d1bb45c5740d8175d4da45432341d6d2c2",
+  "portfolio_value_inr": 100000.0,
+  "weights": {
+    "HDFCBANK.NS": 0.4,
+    "TCS.NS": 0.6
+  },
+  "sector_weights": {
+    "banking": 0.4,
+    "it": 0.6
+  },
+  "unmapped_weight": 0.0,
+  "exposure_status": "breached",
+  "exposure_checks": [
+    {
+      "name": "maximum_asset_weight",
+      "actual": 0.6,
+      "limit": 0.4,
+      "passed": false
+    },
+    {
+      "name": "maximum_sector_weight",
+      "actual": 0.6,
+      "limit": 0.6,
+      "passed": true
+    },
+    {
+      "name": "hhi",
+      "actual": 0.52,
+      "limit": 0.3,
+      "passed": false
+    }
+  ],
+  "findings": [
+    {
+      "code": "unresolved_data_review",
+      "category": "coverage",
+      "severity": "warning",
+      "message": "The full return universe has unresolved reviewed data findings. Held-asset coverage is checked separately.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "experimental_model",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "The classifier is experimental; production model selection and approval remain open.",
+      "affects": [
+        "classify",
+        "counterfactual"
+      ],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "uncalibrated_probabilities",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Classifier probabilities are uncalibrated relative forward-volatility tiers, not probabilities of portfolio loss.",
+      "affects": [
+        "classify",
+        "counterfactual"
+      ],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "baseline_outperforms_prototype",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Persistence later-holdout macro-F1 0.468 exceeds the LightGBM prototype's 0.434.",
+      "affects": [
+        "classify",
+        "counterfactual"
+      ],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "dependent_training_samples",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Synthetic portfolios share market episodes; row counts overstate independent evidence.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "limited_backtest_evidence",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Strategy evidence covers 3 separate windows and 227 test returns, with retrospective survivor selection and no untouched final strategy holdout.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "static_sector_mapping",
+      "category": "coverage",
+      "severity": "warning",
+      "message": "Sector exposures use the dated scenario map, including Reliance's simplified oil/gas assignment; historical look-through is not reconstructed.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "conditional_research_models",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Simulation distributions and filtered HMM regimes are conditional research diagnostics; they do not approve trades or establish strategy superiority.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "limit_maximum_asset_weight",
+      "category": "exposure",
+      "severity": "warning",
+      "message": "Largest holding weight: 60.00% exceeds 40.00%.",
+      "affects": [
+        "recommend",
+        "counterfactual"
+      ],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "limit_hhi",
+      "category": "exposure",
+      "severity": "warning",
+      "message": "Concentration (HHI): 0.5200 exceeds 0.3000.",
+      "affects": [
+        "recommend",
+        "counterfactual"
+      ],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "unverified_user_valuation",
+      "category": "valuation",
+      "severity": "warning",
+      "message": "Portfolio amounts and quantity marks are supplied inputs; valuation prices and transaction history are not independently verified.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "liquidity_coverage_unknown",
+      "category": "coverage",
+      "severity": "error",
+      "message": "Twenty verified turnover sessions ending on the valuation date do not cover the entire portfolio.",
+      "affects": [
+        "liquidity"
+      ],
+      "blocks_in_enforce": true
+    }
+  ],
+  "operation_allowed": {
+    "risk": true,
+    "classify": true,
+    "recommend": true,
+    "counterfactual": true,
+    "liquidity": true,
+    "stress": true,
+    "simulate": true,
+    "replay": true
+  },
+  "status": "review_required",
+  "assumptions": [
+    "Research controls are per-request diagnostics, not regulatory compliance, personal suitability or trade authorization.",
+    "Advisory mode preserves analysis and reports findings. Enforce mode blocks affected calculations on required evidence/coverage failures and checks proposed allocations against the selected exposure limits.",
+    "Current exposure breaches remain diagnosable. Strict optimizer caps can tighten asset/sector limits; HHI is independently checked on returned candidates.",
+    "Age limits use Asia/Kolkata server dates and calendar days. Current source age and historical portfolio valuation dates are distinct.",
+    "Optional dynamic-allocation and news extensions remain disabled. Core functions require no external API key."
+  ]
+}

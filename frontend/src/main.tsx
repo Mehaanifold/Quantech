@@ -8,6 +8,8 @@ import BacktestDashboard from './BacktestDashboard';
 import PortfolioEntry, { type PortfolioSnapshot } from './PortfolioEntry';
 import CurrentPortfolioRisk from './CurrentPortfolioRisk';
 import Phase8Research from './Phase8Research';
+import GovernanceDashboard from './GovernanceDashboard';
+import { GovernanceProvider, useGovernance } from './GovernanceContext';
 
 type Report = components['schemas']['RiskReport'];
 type Validation = components['schemas']['ValidationReport'];
@@ -100,18 +102,26 @@ function RiskDashboard({ report }: { report: Report }) {
   </>;
 }
 
-function App() {
+function AnalysisWorkspace({ portfolio }: { portfolio?: PortfolioSnapshot }) {
   const risk = useReport<Report>('/risk/report');
-  const validation = useReport<Validation>('/data/validation');
-  const [portfolio, setPortfolio] = useState<PortfolioSnapshot>();
-  return <main>
-    <header><a href="/">QUANTECH</a><span>Portfolio research · INR</span></header>
-    <PortfolioEntry active={portfolio} onApply={setPortfolio}/>
+  const governance = useGovernance();
+  return <div key={governance.key}>
     {portfolio ? <CurrentPortfolioRisk key={'risk-' + portfolio.portfolio_id} portfolio={portfolio}/> : risk.error ? <section role="alert"><h1>Risk report unavailable</h1><p>{risk.error}</p><button onClick={risk.retry}>Try again</button></section> :
       risk.data ? <RiskDashboard report={risk.data}/> : <p role="status">Loading reviewed risk metrics…</p>}
     <PortfolioTools key={'tools-' + (portfolio?.portfolio_id ?? 'example')} portfolio={portfolio}/>
     <VolatilityClassifier key={'classifier-' + (portfolio?.portfolio_id ?? 'example')} portfolio={portfolio}/>
     <Phase8Research key={'research-' + (portfolio?.portfolio_id ?? 'example')} portfolio={portfolio}/>
+  </div>;
+}
+
+function App() {
+  const validation = useReport<Validation>('/data/validation');
+  const [portfolio, setPortfolio] = useState<PortfolioSnapshot>();
+  return <GovernanceProvider portfolio={portfolio}><main>
+    <header><a href="/">QUANTECH</a><span>Portfolio research · INR</span></header>
+    <PortfolioEntry active={portfolio} onApply={setPortfolio}/>
+    <GovernanceDashboard portfolio={portfolio}/>
+    <AnalysisWorkspace portfolio={portfolio}/>
     <BacktestDashboard/>
     <section aria-labelledby="quality-title"><h2 id="quality-title">Data validation</h2>
       {validation.error ? <div role="alert"><p>{validation.error}</p><button onClick={validation.retry}>Retry validation</button></div> :
@@ -132,6 +142,6 @@ function App() {
         </> : <p role="status">Loading validation checks…</p>}
     </section>
     <footer>Decision-support research. Historical portfolio analysis.</footer>
-  </main>;
+  </main></GovernanceProvider>;
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);

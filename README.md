@@ -6,6 +6,8 @@ Enter manual INR values, quantities with dated INR marks, or CSV holdings under 
 
 Phase 8 adds seeded simulations, exact historical event replays and past-filtered market regimes for the applied portfolio. Read [the Phase 8 research guide](docs/PHASE8_RESEARCH.md). Reproduce its offline evidence with `python scripts/build_phase8.py`.
 
+Phase 9 adds shared exposure policies, selective enforcement, source-quality checks and model-trust evidence. Read [the governance guide](docs/GOVERNANCE.md). The model remains experimental; these controls do not imply production approval.
+
 ## Run locally
 
 Use Python 3.12 and Node 22. On Windows, run these commands in PowerShell from the repository root.

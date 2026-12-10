@@ -108,3 +108,11 @@ Added exact cached historical event replays with buy-and-hold drift, per-holding
 Added a three-state diagonal Gaussian HMM, segmented past-only fitting, calendar-anchored refits and forward-filtered market probabilities, with explicit rule fallback and unavailable-feature states. Future-data tests verify unchanged earlier filtered outputs. The frozen two-year artifact contains 502 HMM-filtered points and two unavailable observations. Numerical versions and input/code fingerprints support reproduction.
 
 Integrated all three views into typed API routes and the shared applied-portfolio dashboard, with controls, charts, coverage, stale-result clearing and independent regime recovery. Two major phases remain: Phase 9 governance/optional extensions and Phase 10 reproduction/deployment/presentation. Optional combined price/volume execution and earlier model/data/final-evaluation gates remain open.
+
+## Phase 9 governance and model trust
+
+Added versioned research policies with asset/sector/HHI limits, live evidence fingerprints, server-date freshness, held-asset coverage, applied-manifest checks and structured model/data warnings. Added per-request advisory/enforce controls and explicit production-model requirements across analytical API routes. Existing exposure breaches remain diagnosable. Enforced optimizers tighten asset/sector caps and independently reject HHI-violating outputs; counterfactual output rejection is explicit.
+
+The dashboard shares controls with analytical requests, clears stale results on changes, displays exposure findings and per-operation eligibility, and surfaces actual baseline comparisons, prototype/calibration status and limited backtest evidence. Current turnover coverage ends one session before the classifier snapshot and is flagged without fabricating capacity. Optional dynamic/news features remain disabled; core calculations require no API key.
+
+Phase 10 reproduction/deployment/presentation is the remaining major numbered phase. This research governance layer does not resolve model selection/calibration, untouched final evaluation, historical universe/source gaps or production execution requirements.

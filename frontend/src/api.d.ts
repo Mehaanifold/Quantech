@@ -344,6 +344,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/governance/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Governance Status */
+        get: operations["governance_status_governance_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/governance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Portfolio Governance */
+        post: operations["portfolio_governance_portfolio_governance_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -922,6 +956,22 @@ export interface components {
             /** Endpoints Covered */
             endpoints_covered: boolean;
         };
+        /** Evidence */
+        Evidence: {
+            /** Name */
+            name: string;
+            /** Path */
+            path: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "verified" | "missing" | "invalid" | "stale";
+            /** Sha256 */
+            sha256: string | null;
+            /** Message */
+            message: string;
+        };
         /** Explanation */
         Explanation: {
             /**
@@ -945,6 +995,28 @@ export interface components {
             /** Narrative */
             narrative: string;
         };
+        /** ExposureCheck */
+        ExposureCheck: {
+            /** Name */
+            name: string;
+            /** Actual */
+            actual: number | null;
+            /** Limit */
+            limit: number;
+            /** Passed */
+            passed: boolean | null;
+        };
+        /** ExposureLimits */
+        ExposureLimits: {
+            /** Label */
+            label: string;
+            /** Max Asset */
+            max_asset: number;
+            /** Max Sector */
+            max_sector: number;
+            /** Max Hhi */
+            max_hhi: number;
+        };
         /** FanPoint */
         FanPoint: {
             /** Session */
@@ -955,6 +1027,27 @@ export interface components {
             median: number;
             /** P95 */
             p95: number;
+        };
+        /** Finding */
+        Finding: {
+            /** Code */
+            code: string;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "exposure" | "coverage" | "integrity" | "freshness" | "model_trust" | "valuation";
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "warning" | "error";
+            /** Message */
+            message: string;
+            /** Affects */
+            affects: string[];
+            /** Blocks In Enforce */
+            blocks_in_enforce: boolean;
         };
         /** GlobalContribution */
         GlobalContribution: {
@@ -977,6 +1070,175 @@ export interface components {
             classes: {
                 [key: string]: components["schemas"]["GlobalContribution"][];
             };
+        };
+        /** GovernanceAssessment */
+        GovernanceAssessment: {
+            /**
+             * Checked On
+             * Format: date
+             */
+            checked_on: string;
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Mode */
+            mode: string;
+            /** Profile */
+            profile: string;
+            /** Require Production Model */
+            require_production_model: boolean;
+            /** Policy Version */
+            policy_version: string;
+            /** Policy Sha256 */
+            policy_sha256: string;
+            /** Assessment Id */
+            assessment_id: string;
+            /** Portfolio Fingerprint */
+            portfolio_fingerprint: string;
+            /** Portfolio Value Inr */
+            portfolio_value_inr: number | null;
+            /** Weights */
+            weights: {
+                [key: string]: number;
+            };
+            /** Sector Weights */
+            sector_weights: {
+                [key: string]: number;
+            };
+            /** Unmapped Weight */
+            unmapped_weight: number;
+            /**
+             * Exposure Status
+             * @enum {string}
+             */
+            exposure_status: "within_limits" | "breached" | "unknown";
+            /** Exposure Checks */
+            exposure_checks: components["schemas"]["ExposureCheck"][];
+            /** Findings */
+            findings: components["schemas"]["Finding"][];
+            /** Operation Allowed */
+            operation_allowed: {
+                [key: string]: boolean;
+            };
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "review_required" | "blocked";
+            /** Assumptions */
+            assumptions: string[];
+        };
+        /** GovernancePolicy */
+        GovernancePolicy: {
+            /** Version */
+            version: string;
+            /**
+             * Default Mode
+             * @enum {string}
+             */
+            default_mode: "advisory" | "enforce";
+            /**
+             * Default Profile
+             * @enum {string}
+             */
+            default_profile: "standard" | "conservative";
+            /** Max Source Age Calendar Days */
+            max_source_age_calendar_days: number;
+            /** Profiles */
+            profiles: {
+                [key: string]: components["schemas"]["ExposureLimits"];
+            };
+            /** Optional Extensions */
+            optional_extensions: {
+                [key: string]: boolean;
+            };
+        };
+        /** GovernanceRequest */
+        GovernanceRequest: {
+            /** Positions Inr */
+            positions_inr: {
+                [key: string]: number;
+            };
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            selection?: components["schemas"]["GovernanceSelection"];
+            /**
+             * Estimation Sessions
+             * @default 252
+             */
+            estimation_sessions: number;
+        };
+        /** GovernanceSelection */
+        GovernanceSelection: {
+            /**
+             * Mode
+             * @default advisory
+             * @enum {string}
+             */
+            mode: "advisory" | "enforce";
+            /**
+             * Profile
+             * @default standard
+             * @enum {string}
+             */
+            profile: "standard" | "conservative";
+            /**
+             * Require Production Model
+             * @default false
+             */
+            require_production_model: boolean;
+            /** Portfolio As Of */
+            portfolio_as_of?: string | null;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+        };
+        /** GovernanceStatus */
+        GovernanceStatus: {
+            /**
+             * Checked On
+             * Format: date
+             */
+            checked_on: string;
+            /**
+             * Timezone
+             * @default Asia/Kolkata
+             */
+            timezone: string;
+            /**
+             * Status
+             * @default research_only
+             * @constant
+             */
+            status: "research_only";
+            policy: components["schemas"]["GovernancePolicy"];
+            /** Policy Sha256 */
+            policy_sha256: string;
+            /** Source As Of */
+            source_as_of: string | null;
+            /** Source Age Calendar Days */
+            source_age_calendar_days: number | null;
+            /** Evidence */
+            evidence: components["schemas"]["Evidence"][];
+            /** Findings */
+            findings: components["schemas"]["Finding"][];
+            model_trust: components["schemas"]["ModelTrust"];
+            /** Data Checks */
+            data_checks: {
+                [key: string]: unknown;
+            }[];
+            /** Unresolved Data Findings */
+            unresolved_data_findings: string[];
+            /** Example Positions Inr */
+            example_positions_inr: {
+                [key: string]: number;
+            };
+            /** Assumptions */
+            assumptions: string[];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1153,6 +1415,48 @@ export interface components {
             normal_var: number | null;
             /** Normal Cvar */
             normal_cvar: number | null;
+        };
+        /** ModelScore */
+        ModelScore: {
+            /** Model */
+            model: string;
+            /** Purged Macro F1 */
+            purged_macro_f1: number;
+            /** Fold Std */
+            fold_std: number;
+            /** Holdout Macro F1 */
+            holdout_macro_f1: number;
+        };
+        /** ModelTrust */
+        ModelTrust: {
+            /** Model Name */
+            model_name: string | null;
+            /** Version */
+            version: string | null;
+            /** Experimental */
+            experimental: boolean;
+            /** Production Approved */
+            production_approved: boolean;
+            /** Calibration */
+            calibration: string;
+            /** Training Start */
+            training_start: string | null;
+            /** Training End */
+            training_end: string | null;
+            /** Labels Through */
+            labels_through: string | null;
+            /** Volatility Cutoffs */
+            volatility_cutoffs: number[];
+            /** Distinct Training Dates */
+            distinct_training_dates: number | null;
+            /** Approximate Label Episodes */
+            approximate_label_episodes: number | null;
+            /** Comparisons */
+            comparisons: components["schemas"]["ModelScore"][];
+            /** Backtest Windows */
+            backtest_windows: number | null;
+            /** Backtest Observations */
+            backtest_observations: number | null;
         };
         /** NetTrade */
         NetTrade: {
@@ -1947,7 +2251,13 @@ export interface operations {
     liquidity_portfolio_liquidity_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Quantech-Governance-Mode"?: ("advisory" | "enforce") | null;
+                "X-Quantech-Governance-Profile"?: ("standard" | "conservative") | null;
+                "X-Quantech-Require-Production-Model"?: boolean;
+                "X-Quantech-Portfolio-Date"?: string | null;
+                "X-Quantech-Portfolio-Snapshot"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -1980,7 +2290,13 @@ export interface operations {
     stress_stress_sectors_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Quantech-Governance-Mode"?: ("advisory" | "enforce") | null;
+                "X-Quantech-Governance-Profile"?: ("standard" | "conservative") | null;
+                "X-Quantech-Require-Production-Model"?: boolean;
+                "X-Quantech-Portfolio-Date"?: string | null;
+                "X-Quantech-Portfolio-Snapshot"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2053,7 +2369,13 @@ export interface operations {
     classify_portfolio_classify_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Quantech-Governance-Mode"?: ("advisory" | "enforce") | null;
+                "X-Quantech-Governance-Profile"?: ("standard" | "conservative") | null;
+                "X-Quantech-Require-Production-Model"?: boolean;
+                "X-Quantech-Portfolio-Date"?: string | null;
+                "X-Quantech-Portfolio-Snapshot"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2106,7 +2428,13 @@ export interface operations {
     recommend_portfolio_recommend_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Quantech-Governance-Mode"?: ("advisory" | "enforce") | null;
+                "X-Quantech-Governance-Profile"?: ("standard" | "conservative") | null;
+                "X-Quantech-Require-Production-Model"?: boolean;
+                "X-Quantech-Portfolio-Date"?: string | null;
+                "X-Quantech-Portfolio-Snapshot"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2139,7 +2467,13 @@ export interface operations {
     counterfactual_portfolio_counterfactual_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Quantech-Governance-Mode"?: ("advisory" | "enforce") | null;
+                "X-Quantech-Governance-Profile"?: ("standard" | "conservative") | null;
+                "X-Quantech-Require-Production-Model"?: boolean;
+                "X-Quantech-Portfolio-Date"?: string | null;
+                "X-Quantech-Portfolio-Snapshot"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2278,7 +2612,13 @@ export interface operations {
     current_risk_portfolio_current_risk_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Quantech-Governance-Mode"?: ("advisory" | "enforce") | null;
+                "X-Quantech-Governance-Profile"?: ("standard" | "conservative") | null;
+                "X-Quantech-Require-Production-Model"?: boolean;
+                "X-Quantech-Portfolio-Date"?: string | null;
+                "X-Quantech-Portfolio-Snapshot"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2331,7 +2671,13 @@ export interface operations {
     simulate_portfolio_portfolio_simulate_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Quantech-Governance-Mode"?: ("advisory" | "enforce") | null;
+                "X-Quantech-Governance-Profile"?: ("standard" | "conservative") | null;
+                "X-Quantech-Require-Production-Model"?: boolean;
+                "X-Quantech-Portfolio-Date"?: string | null;
+                "X-Quantech-Portfolio-Snapshot"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2364,7 +2710,13 @@ export interface operations {
     replay_portfolio_portfolio_replay_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Quantech-Governance-Mode"?: ("advisory" | "enforce") | null;
+                "X-Quantech-Governance-Profile"?: ("standard" | "conservative") | null;
+                "X-Quantech-Require-Production-Model"?: boolean;
+                "X-Quantech-Portfolio-Date"?: string | null;
+                "X-Quantech-Portfolio-Snapshot"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2413,6 +2765,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RegimeReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    governance_status_governance_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GovernanceStatus"];
+                };
+            };
+        };
+    };
+    portfolio_governance_portfolio_governance_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GovernanceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GovernanceAssessment"];
                 };
             };
             /** @description Validation Error */

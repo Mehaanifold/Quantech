@@ -10,7 +10,7 @@ from typing import Annotated, Any, Literal
 
 import pandas as pd
 import yaml
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from quantech.api.classifier import _metadata, _runtime
@@ -20,6 +20,7 @@ from quantech.api.tools import Positions
 from quantech.config import ROOT
 from quantech.fingerprints import text_sha256
 from quantech.risk.metrics import risk_metrics, benchmark_metrics
+from quantech.api.governance import governance_guard
 
 router = APIRouter()
 Mode = Literal["value", "quantity", "weight"]
@@ -258,7 +259,7 @@ class CurrentPortfolioRisk(BaseModel):
     assumptions: list[str]
 
 
-@router.post("/portfolio/current-risk", response_model=CurrentPortfolioRisk)
+@router.post("/portfolio/current-risk", response_model=CurrentPortfolioRisk, dependencies=[Depends(governance_guard)])
 def current_risk(request: CurrentRiskRequest) -> CurrentPortfolioRisk:
     metadata = _metadata()
     active = {ticker: value for ticker, value in request.positions_inr.items() if value > 0}

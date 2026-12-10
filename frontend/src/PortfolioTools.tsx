@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { components } from './api';
 import type { PortfolioSnapshot } from './PortfolioEntry';
+import { useGovernance } from './GovernanceContext';
 
 type Options = components['schemas']['ToolOptions'];
 type Liquidity = components['schemas']['LiquidityResponse'];
@@ -11,9 +12,9 @@ const money = (value: number | null | undefined) => value == null ? 'Unknown' :
 const percent = (value: number | null) => value == null ? 'Unknown' :
   new Intl.NumberFormat('en-IN', { style: 'percent', maximumFractionDigits: 2 }).format(value);
 
-async function post<T>(path: string, body: unknown, signal: AbortSignal): Promise<T> {
+async function post<T>(path: string, body: unknown, signal: AbortSignal, headers: Record<string, string>): Promise<T> {
   const response = await fetch('/api' + path, { method: 'POST',
-    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
+    headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body), signal });
   const data = await response.json();
   if (!response.ok) {
     const detail = data.detail;
@@ -24,6 +25,7 @@ async function post<T>(path: string, body: unknown, signal: AbortSignal): Promis
 }
 
 export default function PortfolioTools({ portfolio }: { portfolio?: PortfolioSnapshot }) {
+  const { headers } = useGovernance();
   const [options, setOptions] = useState<Options>();
   const [optionsError, setOptionsError] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -96,7 +98,7 @@ export default function PortfolioTools({ portfolio }: { portfolio?: PortfolioSna
       const result = await post<Liquidity>('/portfolio/liquidity', {
         positions_inr: readPositions(), as_of: asOf, participation: Number(participation) / 100,
         volume_multiplier: Number(volume) / 100, horizon_days: Number(horizon),
-      }, controller.signal);
+      }, controller.signal, headers);
       if (!controller.signal.aborted) setLiquidity(result);
     } catch (error) {
       if (!controller.signal.aborted) setLiquidityError(error instanceof Error ? error.message : String(error));
@@ -113,7 +115,7 @@ export default function PortfolioTools({ portfolio }: { portfolio?: PortfolioSna
       const result = await post<Stress>('/stress/sectors', {
         positions_inr: readPositions(),
         shocks: Object.fromEntries(Object.entries(shocks).map(([key, value]) => [key, Number(value) / 100])),
-      }, controller.signal);
+      }, controller.signal, headers);
       if (!controller.signal.aborted) setStress(result);
     } catch (error) {
       if (!controller.signal.aborted) setStressError(error instanceof Error ? error.message : String(error));

@@ -6,13 +6,14 @@ from pathlib import Path
 from typing import Annotated, Any, Literal, cast
 
 import yaml
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from quantech.fingerprints import text_sha256
 from quantech.config import ROOT
 from quantech.risk.liquidity import analyze_liquidity
 from quantech.stress.sectors import SCENARIOS, sector_crash
+from quantech.api.governance import governance_guard
 
 router = APIRouter()
 Nonnegative = Annotated[float, Field(ge=0)]
@@ -164,7 +165,7 @@ def tool_options() -> ToolOptions:
     )
 
 
-@router.post("/portfolio/liquidity", response_model=LiquidityResponse)
+@router.post("/portfolio/liquidity", response_model=LiquidityResponse, dependencies=[Depends(governance_guard)])
 def liquidity(request: LiquidityRequest) -> LiquidityResponse:
     _validate_tickers(request.positions_inr)
     data = _turnover()
@@ -206,7 +207,7 @@ def liquidity(request: LiquidityRequest) -> LiquidityResponse:
     )
 
 
-@router.post("/stress/sectors", response_model=StressResponse)
+@router.post("/stress/sectors", response_model=StressResponse, dependencies=[Depends(governance_guard)])
 def stress(request: StressRequest) -> StressResponse:
     _validate_tickers(request.positions_inr)
     config = _config()

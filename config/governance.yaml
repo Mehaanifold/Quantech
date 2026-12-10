@@ -1,0 +1,19 @@
+# Research controls, not regulatory or personal investment-suitability limits.
+version: governance-research-v1
+default_mode: advisory
+default_profile: standard
+max_source_age_calendar_days: 7
+profiles:
+  standard:
+    label: Standard research limits
+    max_asset: 0.40
+    max_sector: 0.60
+    max_hhi: 0.30
+  conservative:
+    label: Conservative research limits
+    max_asset: 0.25
+    max_sector: 0.40
+    max_hhi: 0.20
+optional_extensions:
+  dynamic_allocation: false
+  news: false

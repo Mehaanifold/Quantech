@@ -10,13 +10,14 @@ from typing import Annotated, Any, Literal
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from quantech.config import ROOT
 from quantech.explain.shap_values import local_explanation, tree_explanations
 from quantech.fingerprints import text_sha256
 from quantech.ml.features import FeatureEngine
+from quantech.api.governance import governance_guard
 
 router = APIRouter()
 Tier = Literal["Low", "Medium", "High"]
@@ -166,7 +167,7 @@ def shap_global() -> GlobalShap:
     return GlobalShap.model_validate_json((ROOT / "artifacts/classifier/shap_global.json").read_text())
 
 
-@router.post("/portfolio/classify", response_model=Classification)
+@router.post("/portfolio/classify", response_model=Classification, dependencies=[Depends(governance_guard)])
 def classify(request: ClassifyRequest) -> Classification:
     metadata = _metadata()
     unknown = sorted(set(request.weights).difference(metadata["assets"]))

@@ -1,9 +1,9 @@
 """Allocation and bounded model-based rebalancing over the reviewed snapshot."""
 
-from typing import Any
+from typing import Annotated, Any
 
 import numpy as np
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from quantech.allocation.optimizers import Constraints, feasible, optimize, risk_tier_to_constraints
@@ -11,6 +11,9 @@ from quantech.allocation.service import BatchPredictor, context, portfolio_summa
 from quantech.api.classifier import Classification, ClassifyRequest, Tier, classify
 from quantech.counterfactual.search import find_counterfactual, turnover
 from quantech.ml.features import FeatureEngine
+from quantech.api.governance import governance_guard
+from quantech.governance.models import GovernanceSelection
+from quantech.governance.service import exposure_review, policy
 
 router = APIRouter()
 
@@ -127,7 +130,7 @@ def allocation_options() -> AllocationOptions:
         sector_groups=yaml.safe_load((ROOT / "config/scenarios.yaml").read_text())["holdings"])
 
 
-def _setup(request: LimitsRequest, profile: Tier = "Medium") -> tuple[dict[str, Any], Any, FeatureEngine, np.ndarray,
+def _setup(request: LimitsRequest, profile: Tier = "Medium", governance: GovernanceSelection | None = None) -> tuple[dict[str, Any], Any, FeatureEngine, np.ndarray,
                                              np.ndarray, np.ndarray, tuple[int, ...], Constraints]:
     metadata, model, engine, covariance, sectors, names = context()
     if request.as_of is not None and request.as_of.isoformat() != metadata["as_of"]:
@@ -143,12 +146,22 @@ def _setup(request: LimitsRequest, profile: Tier = "Medium") -> tuple[dict[str, 
     limits = Constraints(request.max_asset if request.max_asset is not None else base.max_asset,
                          request.max_sector if request.max_sector is not None else base.max_sector,
                          request.max_volatility if request.max_volatility is not None else base.max_volatility)
+    if governance is not None and governance.mode == "enforce":
+        selected = policy()[0].profiles[governance.profile]
+        limits = Constraints(min(limits.max_asset, selected.max_asset), min(limits.max_sector, selected.max_sector), limits.max_volatility)
     return metadata, model, engine, covariance, sectors, original, locked, limits
 
 
+def _candidate_violations(weights: np.ndarray, assets: list[str], governance: GovernanceSelection | None) -> list[str]:
+    if governance is None or governance.mode != "enforce":
+        return []
+    checks, _, _ = exposure_review(dict(zip(assets, map(float, weights), strict=True)), governance)
+    return [f"{check.name} is outside the selected governance limit" for check in checks if check.passed is not True]
+
+
 @router.post("/portfolio/recommend", response_model=RecommendResponse)
-def recommend(request: RebalanceRequest) -> RecommendResponse:
-    metadata, _, engine, covariance, sectors, original, locked, limits = _setup(request, request.profile)
+def recommend(request: RebalanceRequest, governance: Annotated[GovernanceSelection | None, Depends(governance_guard)] = None) -> RecommendResponse:
+    metadata, _, engine, covariance, sectors, original, locked, limits = _setup(request, request.profile, governance)
     results = []
     for method in ("equal_weight", "hrp", "minimum_variance"):
         weights, status = optimize(covariance, sectors, limits, method, original, locked, request.max_turnover)
@@ -156,6 +169,11 @@ def recommend(request: RebalanceRequest) -> RecommendResponse:
             results.append(AllocationResult(method=method, status=status, weights=None, metrics=None,
                                             turnover=None, cost_inr=None,
                                             message="No verified allocation satisfies these constraints."))
+            continue
+        violations = _candidate_violations(weights, metadata["assets"], governance)
+        if violations:
+            results.append(AllocationResult(method=method, status="governance_rejected", weights=None, metrics=None,
+                                            turnover=None, cost_inr=None, message="; ".join(violations)))
             continue
         moved = turnover(weights, original)
         results.append(AllocationResult(
@@ -183,11 +201,11 @@ def recommend(request: RebalanceRequest) -> RecommendResponse:
 
 
 @router.post("/portfolio/counterfactual", response_model=CounterfactualResponse)
-def counterfactual(request: CounterfactualRequest) -> CounterfactualResponse:
+def counterfactual(request: CounterfactualRequest, governance: Annotated[GovernanceSelection | None, Depends(governance_guard)] = None) -> CounterfactualResponse:
     before = classify(ClassifyRequest(weights=request.weights, as_of=request.as_of))
     tiers: list[Tier] = ["Low", "Medium", "High"]
     target = tiers.index(request.target_tier) if request.target_tier else max(0, tiers.index(before.tier) - 1)
-    metadata, model, engine, covariance, sectors, original, locked, limits = _setup(request, tiers[target])
+    metadata, model, engine, covariance, sectors, original, locked, limits = _setup(request, tiers[target], governance)
     predictor = BatchPredictor(metadata, model, engine)
     seed, _ = optimize(covariance, sectors, limits, "minimum_variance",
                                         original, locked, request.max_turnover)
@@ -209,6 +227,11 @@ def counterfactual(request: CounterfactualRequest) -> CounterfactualResponse:
                    and feasible(weights, covariance, sectors, limits, original, locked, request.max_turnover))
     if outcome["found"] and not success:
         raise HTTPException(500, detail={"code": "rescore_failed", "message": "Independent counterfactual verification failed."})
+    violations = _candidate_violations(weights, metadata["assets"], governance) if success else []
+    if violations:
+        raise HTTPException(409, detail={"code": "governance_output_rejected", "message": "Counterfactual rejected by governance: " + "; ".join(violations),
+                                         "candidate_weights": mapping, "violations": violations},
+                            headers={**(governance._audit_headers if governance else {}), "X-Quantech-Governance-Status": "blocked"})
     moved = turnover(weights, original)
     before_metrics = portfolio_summary(original, engine, metadata["assets"], covariance)
     after_metrics = portfolio_summary(weights, engine, metadata["assets"], covariance)

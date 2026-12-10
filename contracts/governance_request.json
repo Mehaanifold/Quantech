@@ -1,0 +1,15 @@
+{
+  "positions_inr": {
+    "TCS.NS": 60000.0,
+    "HDFCBANK.NS": 40000.0
+  },
+  "as_of": "2026-12-09",
+  "selection": {
+    "mode": "advisory",
+    "profile": "standard",
+    "require_production_model": false,
+    "portfolio_as_of": null,
+    "snapshot_id": null
+  },
+  "estimation_sessions": 252
+}

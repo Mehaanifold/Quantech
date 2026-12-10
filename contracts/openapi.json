@@ -63,15 +63,102 @@
       "post": {
         "summary": "Liquidity",
         "operationId": "liquidity_portfolio_liquidity_post",
+        "parameters": [
+          {
+            "name": "X-Quantech-Governance-Mode",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "advisory",
+                    "enforce"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Mode"
+            }
+          },
+          {
+            "name": "X-Quantech-Governance-Profile",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standard",
+                    "conservative"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Profile"
+            }
+          },
+          {
+            "name": "X-Quantech-Require-Production-Model",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "X-Quantech-Require-Production-Model"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Date",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Date"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Snapshot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Snapshot"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/LiquidityRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -101,15 +188,102 @@
       "post": {
         "summary": "Stress",
         "operationId": "stress_stress_sectors_post",
+        "parameters": [
+          {
+            "name": "X-Quantech-Governance-Mode",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "advisory",
+                    "enforce"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Mode"
+            }
+          },
+          {
+            "name": "X-Quantech-Governance-Profile",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standard",
+                    "conservative"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Profile"
+            }
+          },
+          {
+            "name": "X-Quantech-Require-Production-Model",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "X-Quantech-Require-Production-Model"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Date",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Date"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Snapshot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Snapshot"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/StressRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -175,15 +349,102 @@
       "post": {
         "summary": "Classify",
         "operationId": "classify_portfolio_classify_post",
+        "parameters": [
+          {
+            "name": "X-Quantech-Governance-Mode",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "advisory",
+                    "enforce"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Mode"
+            }
+          },
+          {
+            "name": "X-Quantech-Governance-Profile",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standard",
+                    "conservative"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Profile"
+            }
+          },
+          {
+            "name": "X-Quantech-Require-Production-Model",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "X-Quantech-Require-Production-Model"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Date",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Date"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Snapshot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Snapshot"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ClassifyRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -231,15 +492,102 @@
       "post": {
         "summary": "Recommend",
         "operationId": "recommend_portfolio_recommend_post",
+        "parameters": [
+          {
+            "name": "X-Quantech-Governance-Mode",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "advisory",
+                    "enforce"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Mode"
+            }
+          },
+          {
+            "name": "X-Quantech-Governance-Profile",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standard",
+                    "conservative"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Profile"
+            }
+          },
+          {
+            "name": "X-Quantech-Require-Production-Model",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "X-Quantech-Require-Production-Model"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Date",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Date"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Snapshot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Snapshot"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RebalanceRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -269,15 +617,102 @@
       "post": {
         "summary": "Counterfactual",
         "operationId": "counterfactual_portfolio_counterfactual_post",
+        "parameters": [
+          {
+            "name": "X-Quantech-Governance-Mode",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "advisory",
+                    "enforce"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Mode"
+            }
+          },
+          {
+            "name": "X-Quantech-Governance-Profile",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standard",
+                    "conservative"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Profile"
+            }
+          },
+          {
+            "name": "X-Quantech-Require-Production-Model",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "X-Quantech-Require-Production-Model"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Date",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Date"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Snapshot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Snapshot"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CounterfactualRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -419,15 +854,102 @@
       "post": {
         "summary": "Current Risk",
         "operationId": "current_risk_portfolio_current_risk_post",
+        "parameters": [
+          {
+            "name": "X-Quantech-Governance-Mode",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "advisory",
+                    "enforce"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Mode"
+            }
+          },
+          {
+            "name": "X-Quantech-Governance-Profile",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standard",
+                    "conservative"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Profile"
+            }
+          },
+          {
+            "name": "X-Quantech-Require-Production-Model",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "X-Quantech-Require-Production-Model"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Date",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Date"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Snapshot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Snapshot"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CurrentRiskRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -475,15 +997,102 @@
       "post": {
         "summary": "Simulate Portfolio",
         "operationId": "simulate_portfolio_portfolio_simulate_post",
+        "parameters": [
+          {
+            "name": "X-Quantech-Governance-Mode",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "advisory",
+                    "enforce"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Mode"
+            }
+          },
+          {
+            "name": "X-Quantech-Governance-Profile",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standard",
+                    "conservative"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Profile"
+            }
+          },
+          {
+            "name": "X-Quantech-Require-Production-Model",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "X-Quantech-Require-Production-Model"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Date",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Date"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Snapshot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Snapshot"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SimulationRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -513,15 +1122,102 @@
       "post": {
         "summary": "Replay Portfolio",
         "operationId": "replay_portfolio_portfolio_replay_post",
+        "parameters": [
+          {
+            "name": "X-Quantech-Governance-Mode",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "advisory",
+                    "enforce"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Mode"
+            }
+          },
+          {
+            "name": "X-Quantech-Governance-Profile",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standard",
+                    "conservative"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Profile"
+            }
+          },
+          {
+            "name": "X-Quantech-Require-Production-Model",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "X-Quantech-Require-Production-Model"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Date",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Date"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Snapshot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Snapshot"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ReplayRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -589,6 +1285,62 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RegimeReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/governance/status": {
+      "get": {
+        "summary": "Governance Status",
+        "operationId": "governance_status_governance_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GovernanceStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/governance": {
+      "post": {
+        "summary": "Portfolio Governance",
+        "operationId": "portfolio_governance_portfolio_governance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GovernanceAssessment"
                 }
               }
             }
@@ -2057,6 +2809,52 @@
         ],
         "title": "EventOption"
       },
+      "Evidence": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "missing",
+              "invalid",
+              "stale"
+            ],
+            "title": "Status"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sha256"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "status",
+          "sha256",
+          "message"
+        ],
+        "title": "Evidence"
+      },
       "Explanation": {
         "properties": {
           "class_name": {
@@ -2109,6 +2907,82 @@
         ],
         "title": "Explanation"
       },
+      "ExposureCheck": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "actual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "limit": {
+            "type": "number",
+            "title": "Limit"
+          },
+          "passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Passed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "actual",
+          "limit",
+          "passed"
+        ],
+        "title": "ExposureCheck"
+      },
+      "ExposureLimits": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "max_asset": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Max Asset"
+          },
+          "max_sector": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Max Sector"
+          },
+          "max_hhi": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Max Hhi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "max_asset",
+          "max_sector",
+          "max_hhi"
+        ],
+        "title": "ExposureLimits"
+      },
       "FanPoint": {
         "properties": {
           "session": {
@@ -2136,6 +3010,59 @@
           "p95"
         ],
         "title": "FanPoint"
+      },
+      "Finding": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "exposure",
+              "coverage",
+              "integrity",
+              "freshness",
+              "model_trust",
+              "valuation"
+            ],
+            "title": "Category"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "warning",
+              "error"
+            ],
+            "title": "Severity"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "affects": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Affects"
+          },
+          "blocks_in_enforce": {
+            "type": "boolean",
+            "title": "Blocks In Enforce"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "category",
+          "severity",
+          "message",
+          "affects",
+          "blocks_in_enforce"
+        ],
+        "title": "Finding"
       },
       "GlobalContribution": {
         "properties": {
@@ -2193,6 +3120,401 @@
           "classes"
         ],
         "title": "GlobalShap"
+      },
+      "GovernanceAssessment": {
+        "properties": {
+          "checked_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Checked On"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "profile": {
+            "type": "string",
+            "title": "Profile"
+          },
+          "require_production_model": {
+            "type": "boolean",
+            "title": "Require Production Model"
+          },
+          "policy_version": {
+            "type": "string",
+            "title": "Policy Version"
+          },
+          "policy_sha256": {
+            "type": "string",
+            "title": "Policy Sha256"
+          },
+          "assessment_id": {
+            "type": "string",
+            "title": "Assessment Id"
+          },
+          "portfolio_fingerprint": {
+            "type": "string",
+            "title": "Portfolio Fingerprint"
+          },
+          "portfolio_value_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio Value Inr"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "sector_weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Sector Weights"
+          },
+          "unmapped_weight": {
+            "type": "number",
+            "title": "Unmapped Weight"
+          },
+          "exposure_status": {
+            "type": "string",
+            "enum": [
+              "within_limits",
+              "breached",
+              "unknown"
+            ],
+            "title": "Exposure Status"
+          },
+          "exposure_checks": {
+            "items": {
+              "$ref": "#/components/schemas/ExposureCheck"
+            },
+            "type": "array",
+            "title": "Exposure Checks"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "operation_allowed": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Operation Allowed"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "review_required",
+              "blocked"
+            ],
+            "title": "Status"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checked_on",
+          "as_of",
+          "mode",
+          "profile",
+          "require_production_model",
+          "policy_version",
+          "policy_sha256",
+          "assessment_id",
+          "portfolio_fingerprint",
+          "portfolio_value_inr",
+          "weights",
+          "sector_weights",
+          "unmapped_weight",
+          "exposure_status",
+          "exposure_checks",
+          "findings",
+          "operation_allowed",
+          "status",
+          "assumptions"
+        ],
+        "title": "GovernanceAssessment"
+      },
+      "GovernancePolicy": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "default_mode": {
+            "type": "string",
+            "enum": [
+              "advisory",
+              "enforce"
+            ],
+            "title": "Default Mode"
+          },
+          "default_profile": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "conservative"
+            ],
+            "title": "Default Profile"
+          },
+          "max_source_age_calendar_days": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Max Source Age Calendar Days"
+          },
+          "profiles": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ExposureLimits"
+            },
+            "type": "object",
+            "title": "Profiles"
+          },
+          "optional_extensions": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Optional Extensions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "default_mode",
+          "default_profile",
+          "max_source_age_calendar_days",
+          "profiles",
+          "optional_extensions"
+        ],
+        "title": "GovernancePolicy"
+      },
+      "GovernanceRequest": {
+        "properties": {
+          "positions_inr": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "type": "object",
+            "maxProperties": 25,
+            "minProperties": 1,
+            "title": "Positions Inr"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/GovernanceSelection"
+          },
+          "estimation_sessions": {
+            "type": "integer",
+            "maximum": 756.0,
+            "minimum": 60.0,
+            "title": "Estimation Sessions",
+            "default": 252
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "positions_inr",
+          "as_of"
+        ],
+        "title": "GovernanceRequest"
+      },
+      "GovernanceSelection": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "advisory",
+              "enforce"
+            ],
+            "title": "Mode",
+            "default": "advisory"
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "conservative"
+            ],
+            "title": "Profile",
+            "default": "standard"
+          },
+          "require_production_model": {
+            "type": "boolean",
+            "title": "Require Production Model",
+            "default": false
+          },
+          "portfolio_as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio As Of"
+          },
+          "snapshot_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "GovernanceSelection"
+      },
+      "GovernanceStatus": {
+        "properties": {
+          "checked_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Checked On"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone",
+            "default": "Asia/Kolkata"
+          },
+          "status": {
+            "type": "string",
+            "const": "research_only",
+            "title": "Status",
+            "default": "research_only"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/GovernancePolicy"
+          },
+          "policy_sha256": {
+            "type": "string",
+            "title": "Policy Sha256"
+          },
+          "source_as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source As Of"
+          },
+          "source_age_calendar_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Age Calendar Days"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "model_trust": {
+            "$ref": "#/components/schemas/ModelTrust"
+          },
+          "data_checks": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Data Checks"
+          },
+          "unresolved_data_findings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unresolved Data Findings"
+          },
+          "example_positions_inr": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Example Positions Inr"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checked_on",
+          "policy",
+          "policy_sha256",
+          "source_as_of",
+          "source_age_calendar_days",
+          "evidence",
+          "findings",
+          "model_trust",
+          "data_checks",
+          "unresolved_data_findings",
+          "example_positions_inr",
+          "assumptions"
+        ],
+        "title": "GovernanceStatus"
       },
       "HTTPValidationError": {
         "properties": {
@@ -2750,6 +4072,184 @@
           "normal_cvar"
         ],
         "title": "Metrics"
+      },
+      "ModelScore": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "purged_macro_f1": {
+            "type": "number",
+            "title": "Purged Macro F1"
+          },
+          "fold_std": {
+            "type": "number",
+            "title": "Fold Std"
+          },
+          "holdout_macro_f1": {
+            "type": "number",
+            "title": "Holdout Macro F1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "purged_macro_f1",
+          "fold_std",
+          "holdout_macro_f1"
+        ],
+        "title": "ModelScore"
+      },
+      "ModelTrust": {
+        "properties": {
+          "model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Name"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental"
+          },
+          "production_approved": {
+            "type": "boolean",
+            "title": "Production Approved"
+          },
+          "calibration": {
+            "type": "string",
+            "title": "Calibration"
+          },
+          "training_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training Start"
+          },
+          "training_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training End"
+          },
+          "labels_through": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Labels Through"
+          },
+          "volatility_cutoffs": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Volatility Cutoffs"
+          },
+          "distinct_training_dates": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distinct Training Dates"
+          },
+          "approximate_label_episodes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approximate Label Episodes"
+          },
+          "comparisons": {
+            "items": {
+              "$ref": "#/components/schemas/ModelScore"
+            },
+            "type": "array",
+            "title": "Comparisons"
+          },
+          "backtest_windows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backtest Windows"
+          },
+          "backtest_observations": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backtest Observations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_name",
+          "version",
+          "experimental",
+          "production_approved",
+          "calibration",
+          "training_start",
+          "training_end",
+          "labels_through",
+          "volatility_cutoffs",
+          "distinct_training_dates",
+          "approximate_label_episodes",
+          "comparisons",
+          "backtest_windows",
+          "backtest_observations"
+        ],
+        "title": "ModelTrust"
       },
       "NetTrade": {
         "properties": {

@@ -7,7 +7,7 @@ from typing import Any, Literal, cast
 import numpy as np
 import pandas as pd
 import yaml
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from quantech.api.risk import Metrics
@@ -17,6 +17,7 @@ from quantech.data.frozen import frozen_panel
 from quantech.fingerprints import text_sha256
 from quantech.simulation.engine import simulate
 from quantech.stress.replay import replay
+from quantech.api.governance import governance_guard
 
 router = APIRouter()
 
@@ -138,7 +139,7 @@ class SimulationResponse(BaseModel):
     assumptions: list[str]
 
 
-@router.post("/portfolio/simulate", response_model=SimulationResponse)
+@router.post("/portfolio/simulate", response_model=SimulationResponse, dependencies=[Depends(governance_guard)])
 def simulate_portfolio(request: SimulationRequest) -> SimulationResponse:
     _validate_tickers(request.positions_inr)
     prices, digest = _panel()
@@ -208,7 +209,7 @@ class ReplayResponse(BaseModel):
     assumptions: list[str]
 
 
-@router.post("/portfolio/replay", response_model=ReplayResponse)
+@router.post("/portfolio/replay", response_model=ReplayResponse, dependencies=[Depends(governance_guard)])
 def replay_portfolio(request: ReplayRequest) -> ReplayResponse:
     _validate_tickers(request.positions_inr)
     event = next((e for e in _config()["events"] if e["id"] == request.event_id), None)

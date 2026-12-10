@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { components } from './api';
 import type { PortfolioSnapshot } from './PortfolioEntry';
+import { useGovernance } from './GovernanceContext';
 
 type Options = components['schemas']['Phase8Options'];
 type Simulations = components['schemas']['SimulationResponse'];
@@ -86,6 +87,7 @@ function MarketRegimes({ data }: { data: Regimes }) {
 }
 
 export default function Phase8Research({ portfolio }: { portfolio?: PortfolioSnapshot }) {
+  const { headers } = useGovernance();
   const [options, setOptions] = useState<Options>();
   const [optionsError, setOptionsError] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -145,7 +147,7 @@ export default function Phase8Research({ portfolio }: { portfolio?: PortfolioSna
         seed: Number(seed), drift, target_return: Number(target) / 100,
       } : { event_id: event }) };
       const response = await fetch('/api/portfolio/' + (kind === 'simulation' ? 'simulate' : 'replay'), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal,
+        method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body), signal: controller.signal,
       });
       const data = await response.json();
       if (!response.ok) throw new Error(Array.isArray(data.detail) ? data.detail.map((e: { msg: string }) => e.msg).join(' ') : data.detail?.message ?? 'Research calculation failed.');

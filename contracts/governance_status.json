@@ -1,0 +1,270 @@
+{
+  "checked_on": "2026-12-10",
+  "timezone": "Asia/Kolkata",
+  "status": "research_only",
+  "policy": {
+    "version": "governance-research-v1",
+    "default_mode": "advisory",
+    "default_profile": "standard",
+    "max_source_age_calendar_days": 7,
+    "profiles": {
+      "standard": {
+        "label": "Standard research limits",
+        "max_asset": 0.4,
+        "max_sector": 0.6,
+        "max_hhi": 0.3
+      },
+      "conservative": {
+        "label": "Conservative research limits",
+        "max_asset": 0.25,
+        "max_sector": 0.4,
+        "max_hhi": 0.2
+      }
+    },
+    "optional_extensions": {
+      "dynamic_allocation": false,
+      "news": false
+    }
+  },
+  "policy_sha256": "46e14058b0f5fedb9e28aa66ac342278a8084fab8a3349c2fce0b2cacdf88430",
+  "source_as_of": "2026-12-09",
+  "source_age_calendar_days": 1,
+  "evidence": [
+    {
+      "name": "quality",
+      "path": "artifacts/data_quality.json",
+      "status": "verified",
+      "sha256": "720bffa959e3102fb2df2db6a5982e2cdcf3816a6a80ad63091d0052e0c19ef2",
+      "message": "Evidence structure and recorded input fingerprints verified."
+    },
+    {
+      "name": "classifier",
+      "path": "artifacts/classifier/metadata.json",
+      "status": "verified",
+      "sha256": "2e41b8d14b55b028cc1c2c92eee250622d87d2891fd60a863c07f4c24d33b3fb",
+      "message": "Evidence structure and recorded input fingerprints verified."
+    },
+    {
+      "name": "validation",
+      "path": "artifacts/validation_report.json",
+      "status": "verified",
+      "sha256": "a7558e5b3224fa20938c5d58cece90959a53fe3e218c7c87b486ed43f052d458",
+      "message": "Evidence structure and recorded input fingerprints verified."
+    },
+    {
+      "name": "history",
+      "path": "artifacts/backtest/snapshot.json",
+      "status": "verified",
+      "sha256": "ce3fe2bcac65a975081a5c53a8c2bbcca0e923d515cd7c6bee9091f5efb3e9ca",
+      "message": "Evidence structure and recorded input fingerprints verified."
+    },
+    {
+      "name": "turnover",
+      "path": "artifacts/turnover.json",
+      "status": "verified",
+      "sha256": "321bd23c9ca0e5b6039228ad86984dbf38b93f0a90066ef60a532b99860c0c35",
+      "message": "Evidence structure and recorded input fingerprints verified."
+    },
+    {
+      "name": "backtest",
+      "path": "artifacts/backtest/report.json",
+      "status": "verified",
+      "sha256": "a5561814fcfd02412a7d917dae6040aca64e8d973fbce0e470839ec7b7d2013a",
+      "message": "Evidence structure and recorded input fingerprints verified."
+    },
+    {
+      "name": "regimes",
+      "path": "artifacts/phase8/regimes.json",
+      "status": "verified",
+      "sha256": "b205b7c7ac5b6dadb1697d76d7eff754580350b4e942b46f397ac1fd58e52c08",
+      "message": "Evidence structure and recorded input fingerprints verified."
+    }
+  ],
+  "findings": [
+    {
+      "code": "unresolved_data_review",
+      "category": "coverage",
+      "severity": "warning",
+      "message": "The full return universe has unresolved reviewed data findings. Held-asset coverage is checked separately.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "experimental_model",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "The classifier is experimental; production model selection and approval remain open.",
+      "affects": [
+        "classify",
+        "counterfactual"
+      ],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "uncalibrated_probabilities",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Classifier probabilities are uncalibrated relative forward-volatility tiers, not probabilities of portfolio loss.",
+      "affects": [
+        "classify",
+        "counterfactual"
+      ],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "baseline_outperforms_prototype",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Persistence later-holdout macro-F1 0.468 exceeds the LightGBM prototype's 0.434.",
+      "affects": [
+        "classify",
+        "counterfactual"
+      ],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "dependent_training_samples",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Synthetic portfolios share market episodes; row counts overstate independent evidence.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "limited_backtest_evidence",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Strategy evidence covers 3 separate windows and 227 test returns, with retrospective survivor selection and no untouched final strategy holdout.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "static_sector_mapping",
+      "category": "coverage",
+      "severity": "warning",
+      "message": "Sector exposures use the dated scenario map, including Reliance's simplified oil/gas assignment; historical look-through is not reconstructed.",
+      "affects": [],
+      "blocks_in_enforce": false
+    },
+    {
+      "code": "conditional_research_models",
+      "category": "model_trust",
+      "severity": "warning",
+      "message": "Simulation distributions and filtered HMM regimes are conditional research diagnostics; they do not approve trades or establish strategy superiority.",
+      "affects": [],
+      "blocks_in_enforce": false
+    }
+  ],
+  "model_trust": {
+    "model_name": "Experimental LightGBM",
+    "version": "volatility-tree-v1",
+    "experimental": true,
+    "production_approved": false,
+    "calibration": "uncalibrated",
+    "training_start": "2011-01-10",
+    "training_end": "2026-11-05",
+    "labels_through": "2026-12-04",
+    "volatility_cutoffs": [
+      0.10958247108409148,
+      0.15425074508686734
+    ],
+    "distinct_training_dates": 395,
+    "approximate_label_episodes": 98.75,
+    "comparisons": [
+      {
+        "model": "Persistence",
+        "purged_macro_f1": 0.45572730108292164,
+        "fold_std": 0.06338794327863238,
+        "holdout_macro_f1": 0.46808048523395723
+      },
+      {
+        "model": "HAR-RV",
+        "purged_macro_f1": 0.4191725715149173,
+        "fold_std": 0.07510330077007375,
+        "holdout_macro_f1": 0.3705184456386872
+      },
+      {
+        "model": "EWMA",
+        "purged_macro_f1": 0.4304495469599517,
+        "fold_std": 0.06183316527553597,
+        "holdout_macro_f1": 0.46236222623119466
+      },
+      {
+        "model": "Logistic regression",
+        "purged_macro_f1": 0.48189384432343857,
+        "fold_std": 0.05576415717148042,
+        "holdout_macro_f1": 0.4248884938917361
+      },
+      {
+        "model": "LightGBM",
+        "purged_macro_f1": 0.4490401628115627,
+        "fold_std": 0.07765422534695217,
+        "holdout_macro_f1": 0.43434216708145695
+      }
+    ],
+    "backtest_windows": 3,
+    "backtest_observations": 227
+  },
+  "data_checks": [
+    {
+      "name": "Snapshot hashes",
+      "status": "passed",
+      "detail": "All cached instrument hashes match the manifest."
+    },
+    {
+      "name": "Price and volume structure",
+      "status": "flagged",
+      "detail": "Row-level OHLC, missing/nonpositive prices, duplicate dates and nonfinite/negative/fractional volumes checked. See instrument_checks."
+    },
+    {
+      "name": "NSE 2026 sessions",
+      "status": "flagged",
+      "detail": "Benchmark misses 2 circular-based sessions and has 0 unexpected sessions. Includes election amendment, Budget Sunday and Muhurat session."
+    },
+    {
+      "name": "Historical calendar cross-check",
+      "status": "flagged",
+      "detail": "XBOM secondary reference differs from benchmark on 24 missing and 7 extra sessions. Historical NSE-specific adjudication remains open."
+    },
+    {
+      "name": "Corporate actions",
+      "status": "flagged",
+      "detail": "Gold split-window closes corrected from four official NSE daily files. Daily Liquid BeES distributions remain unresolved; the instrument is excluded from return analysis."
+    },
+    {
+      "name": "Executable liquidity turnover",
+      "status": "passed",
+      "detail": "Official INR turnover available over the latest 20-session reference window for 12 instruments. Earlier split-adjusted provider volume remains unsuitable for raw INR turnover."
+    },
+    {
+      "name": "Latest reviewed feature prices",
+      "status": "passed",
+      "detail": "28 source-reconciled recent prices. Latest 253-session price window through 2026-12-09 is complete."
+    }
+  ],
+  "unresolved_data_findings": [
+    "Verified debt/liquid total returns",
+    "Historical NSE session discrepancy adjudication",
+    "Historical turnover outside the verified reference window"
+  ],
+  "example_positions_inr": {
+    "GOLDBEES.NS": 100000.0,
+    "RELIANCE.NS": 100000.0,
+    "TCS.NS": 100000.0,
+    "INFY.NS": 100000.0,
+    "HDFCBANK.NS": 100000.0,
+    "ICICIBANK.NS": 100000.0,
+    "SBIN.NS": 100000.0,
+    "ITC.NS": 100000.0,
+    "LT.NS": 100000.0,
+    "SUNPHARMA.NS": 100000.0,
+    "MARUTI.NS": 100000.0
+  },
+  "assumptions": [
+    "Research controls are per-request diagnostics, not regulatory compliance, personal suitability or trade authorization.",
+    "Advisory mode preserves analysis and reports findings. Enforce mode blocks affected calculations on required evidence/coverage failures and checks proposed allocations against the selected exposure limits.",
+    "Current exposure breaches remain diagnosable. Strict optimizer caps can tighten asset/sector limits; HHI is independently checked on returned candidates.",
+    "Age limits use Asia/Kolkata server dates and calendar days. Current source age and historical portfolio valuation dates are distinct.",
+    "Optional dynamic-allocation and news extensions remain disabled. Core functions require no external API key."
+  ]
+}

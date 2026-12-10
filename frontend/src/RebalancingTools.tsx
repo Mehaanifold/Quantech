@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { components } from './api';
+import { useGovernance } from './GovernanceContext';
 
 type Options = components['schemas']['AllocationOptions'];
 type Recommendation = components['schemas']['RecommendResponse'];
@@ -15,6 +16,7 @@ const targetProbability = (probabilities: Record<string, number>, target: string
 export default function RebalancingTools({ weights, asOf, portfolioValue }: {
   weights: Record<string, string>; asOf: string; portfolioValue?: number;
 }) {
+  const { headers } = useGovernance();
   const [options, setOptions] = useState<Options>();
   const [optionsError, setOptionsError] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -66,7 +68,7 @@ export default function RebalancingTools({ weights, asOf, portfolioValue }: {
         ...(kind === 'recommend' ? { profile } : { target_tier: target || null }),
       };
       const response = await fetch('/api/portfolio/' + kind, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: request.signal,
+        method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, signal: request.signal,
         body: JSON.stringify(body),
       });
       const data = await response.json();

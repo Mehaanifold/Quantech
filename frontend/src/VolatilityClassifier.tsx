@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { components } from './api';
 import RebalancingTools from './RebalancingTools';
 import type { PortfolioSnapshot } from './PortfolioEntry';
+import { useGovernance } from './GovernanceContext';
 
 type Status = components['schemas']['ClassifierStatus'];
 type Classification = components['schemas']['Classification'];
@@ -45,6 +46,7 @@ function Waterfall({ explanation }: { explanation: Explanation }) {
 }
 
 export default function VolatilityClassifier({ portfolio }: { portfolio?: PortfolioSnapshot }) {
+  const { headers } = useGovernance();
   const [status, setStatus] = useState<Status>();
   const [global, setGlobal] = useState<Global>();
   const [weights, setWeights] = useState<Record<string, string>>({});
@@ -97,7 +99,7 @@ export default function VolatilityClassifier({ portfolio }: { portfolio?: Portfo
         throw new Error('Enter nonnegative weights totaling 100%.');
       }
       const response = await fetch('/api/portfolio/classify', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json', ...headers },
         body: JSON.stringify({ weights: body, as_of: status!.as_of }), signal: controller.signal,
       });
       const data = await response.json();
