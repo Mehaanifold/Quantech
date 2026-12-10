@@ -140,6 +140,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/allocation/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Allocation Options */
+        get: operations["allocation_options_allocation_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/recommend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recommend */
+        post: operations["recommend_portfolio_recommend_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/counterfactual": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Counterfactual */
+        post: operations["counterfactual_portfolio_counterfactual_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -178,6 +229,52 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AllocationOptions */
+        AllocationOptions: {
+            /** As Of */
+            as_of: string;
+            /** Assets */
+            assets: string[];
+            /** Profiles */
+            profiles: {
+                [key: string]: {
+                    [key: string]: number | null;
+                };
+            };
+            /** Examples */
+            examples: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            /** Sector Groups */
+            sector_groups: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+        };
+        /** AllocationResult */
+        AllocationResult: {
+            /** Method */
+            method: string;
+            /** Status */
+            status: string;
+            /** Weights */
+            weights: {
+                [key: string]: number;
+            } | null;
+            /** Metrics */
+            metrics: {
+                [key: string]: number;
+            } | null;
+            /** Turnover */
+            turnover: number | null;
+            /** Cost Inr */
+            cost_inr: number | null;
+            /** Message */
+            message: string;
+        };
         /** AuditStatus */
         AuditStatus: {
             /** Available */
@@ -299,6 +396,115 @@ export interface components {
             value: number;
             /** Contribution */
             contribution: number;
+        };
+        /** CounterfactualRequest */
+        CounterfactualRequest: {
+            /** Weights */
+            weights: {
+                [key: string]: number;
+            };
+            /** As Of */
+            as_of?: string | null;
+            /** Max Asset */
+            max_asset?: number | null;
+            /** Max Sector */
+            max_sector?: number | null;
+            /** Max Volatility */
+            max_volatility?: number | null;
+            /** Locked Assets */
+            locked_assets?: string[];
+            /**
+             * Max Turnover
+             * @default 0.3
+             */
+            max_turnover: number;
+            /**
+             * Portfolio Value Inr
+             * @default 1000000
+             */
+            portfolio_value_inr: number;
+            /**
+             * Cost Bps
+             * @default 15
+             */
+            cost_bps: number;
+            /** Target Tier */
+            target_tier?: ("Low" | "Medium" | "High") | null;
+            /**
+             * Step
+             * @default 0.01
+             */
+            step: number;
+        };
+        /** CounterfactualResponse */
+        CounterfactualResponse: {
+            /** Found */
+            found: boolean;
+            /**
+             * Target Tier
+             * @enum {string}
+             */
+            target_tier: "Low" | "Medium" | "High";
+            /** As Of */
+            as_of: string;
+            /** New Weights */
+            new_weights: {
+                [key: string]: number;
+            };
+            /** Original Weights */
+            original_weights: {
+                [key: string]: number;
+            };
+            /** Constraints */
+            constraints: {
+                [key: string]: number | null;
+            };
+            /** Max Turnover */
+            max_turnover: number;
+            /** Search Step */
+            search_step: number;
+            /** Portfolio Value Inr */
+            portfolio_value_inr: number;
+            /** Cost Bps */
+            cost_bps: number;
+            /** Net Trades */
+            net_trades: components["schemas"]["NetTrade"][];
+            /** Turnover */
+            turnover: number;
+            /** Cost Inr */
+            cost_inr: number;
+            before: components["schemas"]["Classification"];
+            after: components["schemas"]["Classification"];
+            /** Before Metrics */
+            before_metrics: {
+                [key: string]: number;
+            };
+            /** After Metrics */
+            after_metrics: {
+                [key: string]: number;
+            };
+            /** Shap High Diff */
+            shap_high_diff: {
+                [key: string]: number;
+            };
+            /** Pareto */
+            pareto: components["schemas"]["ParetoPoint"][];
+            /** Evaluated */
+            evaluated: number;
+            /** Depth Reached */
+            depth_reached: number;
+            /** Timed Out */
+            timed_out: boolean;
+            /** Constraints Satisfied */
+            constraints_satisfied: boolean;
+            /** Warning */
+            warning: string | null;
+            /** Narrative */
+            narrative: string;
+            /** Assumptions */
+            assumptions: string[];
+            /** Failure Reason */
+            failure_reason?: string | null;
         };
         /** Explanation */
         Explanation: {
@@ -494,6 +700,86 @@ export interface components {
             normal_var: number | null;
             /** Normal Cvar */
             normal_cvar: number | null;
+        };
+        /** NetTrade */
+        NetTrade: {
+            /** Asset */
+            asset: string;
+            /** Weight Change */
+            weight_change: number;
+            /** Amount Inr */
+            amount_inr: number;
+        };
+        /** ParetoPoint */
+        ParetoPoint: {
+            /** Turnover */
+            turnover: number;
+            /** Probability */
+            probability: number;
+        };
+        /** RebalanceRequest */
+        RebalanceRequest: {
+            /** Weights */
+            weights: {
+                [key: string]: number;
+            };
+            /** As Of */
+            as_of?: string | null;
+            /** Max Asset */
+            max_asset?: number | null;
+            /** Max Sector */
+            max_sector?: number | null;
+            /** Max Volatility */
+            max_volatility?: number | null;
+            /** Locked Assets */
+            locked_assets?: string[];
+            /**
+             * Max Turnover
+             * @default 0.3
+             */
+            max_turnover: number;
+            /**
+             * Portfolio Value Inr
+             * @default 1000000
+             */
+            portfolio_value_inr: number;
+            /**
+             * Cost Bps
+             * @default 15
+             */
+            cost_bps: number;
+            /**
+             * Profile
+             * @default Medium
+             * @enum {string}
+             */
+            profile: "Low" | "Medium" | "High";
+        };
+        /** RecommendResponse */
+        RecommendResponse: {
+            /** As Of */
+            as_of: string;
+            /**
+             * Profile
+             * @enum {string}
+             */
+            profile: "Low" | "Medium" | "High";
+            /** Constraints */
+            constraints: {
+                [key: string]: number | null;
+            };
+            /** Covariance Estimator */
+            covariance_estimator: string;
+            /** Estimation Sessions */
+            estimation_sessions: number;
+            /** Original */
+            original: {
+                [key: string]: number;
+            };
+            /** Allocations */
+            allocations: components["schemas"]["AllocationResult"][];
+            /** Assumptions */
+            assumptions: string[];
         };
         /** RiskConfig */
         RiskConfig: {
@@ -910,6 +1196,92 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Classification"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    allocation_options_allocation_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllocationOptions"];
+                };
+            };
+        };
+    };
+    recommend_portfolio_recommend_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RebalanceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    counterfactual_portfolio_counterfactual_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CounterfactualRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CounterfactualResponse"];
                 };
             };
             /** @description Validation Error */

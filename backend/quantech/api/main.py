@@ -12,6 +12,7 @@ from quantech.config import ROOT
 from quantech.api.risk import export_risk_contracts, router
 from quantech.api.tools import export_tool_contracts, router as tools_router
 from quantech.api.classifier import router as classifier_router
+from quantech.api.rebalancing import router as rebalancing_router
 
 
 class Health(BaseModel):
@@ -28,6 +29,7 @@ app = FastAPI(title="QUANTECH", version="0.1.0")
 app.include_router(router)
 app.include_router(tools_router)
 app.include_router(classifier_router)
+app.include_router(rebalancing_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],

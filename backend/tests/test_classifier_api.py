@@ -1,5 +1,6 @@
 import json
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -77,7 +78,7 @@ def test_latest_features_match_full_repaired_history():
 
 def test_missing_stale_and_incomplete_classifier(tmp_path, monkeypatch):
     monkeypatch.setattr(classifier, "ROOT", tmp_path)
-    classifier._runtime.cache_clear()
+    classifier._cached_runtime.cache_clear()
     assert client.get("/model/status").status_code == 503
     shutil.copytree(ROOT / "artifacts/classifier", tmp_path / "artifacts/classifier")
     assert client.get("/model/status").status_code == 409
@@ -99,3 +100,15 @@ def test_missing_stale_and_incomplete_classifier(tmp_path, monkeypatch):
     assert response.json()["detail"]["code"] == "incomplete_features"
     metadata_path.write_text("{}")
     assert client.get("/model/status").status_code == 503
+
+
+def test_concurrent_cold_requests_share_one_model_initialization():
+    metadata = classifier._metadata()
+    classifier._cached_runtime.cache_clear()
+    arguments = (str(ROOT / "artifacts/classifier"), metadata["model_sha256"], metadata["panel_sha256"],
+                 tuple(metadata["assets"]), tuple(metadata["features"]))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        runtimes = list(pool.map(lambda _: classifier._runtime(*arguments), range(4)))
+    assert len({id(model) for model, _ in runtimes}) == 1
+    assert len({id(engine) for _, engine in runtimes}) == 1
+    assert classifier._cached_runtime.cache_info().misses == 1

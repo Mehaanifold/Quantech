@@ -55,3 +55,5 @@ Docker Compose starts the same two services with `docker compose up --build`. Sn
 The product is a decision-support research tool. Forecasting, backtesting and integrated portfolio pages are delivered in later phases. See [progress](docs/PROGRESS.md) for verified status.
 
 The experimental classifier now serves the completed 9 December 2026 snapshot. Use POST /portfolio/classify, GET /model/status and GET /model/shap-global, or the dashboard weight editor and SHAP waterfall. See [classification and repair details](docs/CLASSIFIER_API.md).
+
+The classifier editor also drives HRP/minimum-variance allocation comparisons and bounded counterfactual rebalancing. Use POST /portfolio/recommend and POST /portfolio/counterfactual. The dashboard exposes constraints, locks, turnover, costs and before/after evidence. Read [the allocation and search conventions](docs/ALLOCATION_AND_COUNTERFACTUALS.md). Rebuild examples with `python scripts/build_rebalancing_fixtures.py`.

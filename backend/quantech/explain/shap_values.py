@@ -1,6 +1,8 @@
 """Normalize multiclass SHAP and check every class against its raw model score."""
 
 from typing import Any
+from functools import lru_cache
+from threading import RLock
 
 import numpy as np
 import pandas as pd
@@ -27,8 +29,21 @@ def normalize_shap(values: Any, samples: int, features: int, classes: int = 3) -
     return result
 
 
+_explainer_lock = RLock()
+
+
+def _tree_explainer(model: Any) -> Any:
+    with _explainer_lock:
+        return _cached_explainer(model)
+
+
+@lru_cache(maxsize=2)
+def _cached_explainer(model: Any) -> Any:
+    return shap.TreeExplainer(model, model_output="raw", feature_perturbation="tree_path_dependent")
+
+
 def tree_explanations(model: Any, features: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    explainer = shap.TreeExplainer(model, model_output="raw", feature_perturbation="tree_path_dependent")
+    explainer = _tree_explainer(model)
     values = normalize_shap(explainer.shap_values(features), len(features), features.shape[1])
     bases = np.asarray(explainer.expected_value, dtype=float)
     raw = np.asarray(model.predict(features, raw_score=True)).reshape(len(features), 3)

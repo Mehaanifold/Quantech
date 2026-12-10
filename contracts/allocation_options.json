@@ -1,0 +1,112 @@
+{
+  "as_of": "2026-12-09",
+  "assets": [
+    "GOLDBEES.NS",
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "MARUTI.NS"
+  ],
+  "profiles": {
+    "Low": {
+      "max_asset": 0.25,
+      "max_sector": 0.4,
+      "max_volatility": 0.1
+    },
+    "Medium": {
+      "max_asset": 0.35,
+      "max_sector": 0.5,
+      "max_volatility": 0.18
+    },
+    "High": {
+      "max_asset": 0.4,
+      "max_sector": 0.6,
+      "max_volatility": 0.3
+    }
+  },
+  "examples": {
+    "Diversified": {
+      "GOLDBEES.NS": 0.09090909090909091,
+      "RELIANCE.NS": 0.09090909090909091,
+      "TCS.NS": 0.09090909090909091,
+      "INFY.NS": 0.09090909090909091,
+      "HDFCBANK.NS": 0.09090909090909091,
+      "ICICIBANK.NS": 0.09090909090909091,
+      "SBIN.NS": 0.09090909090909091,
+      "ITC.NS": 0.09090909090909091,
+      "LT.NS": 0.09090909090909091,
+      "SUNPHARMA.NS": 0.09090909090909091,
+      "MARUTI.NS": 0.09090909090909091
+    },
+    "Tech-heavy": {
+      "GOLDBEES.NS": 0.2,
+      "RELIANCE.NS": 0.0,
+      "TCS.NS": 0.4,
+      "INFY.NS": 0.4,
+      "HDFCBANK.NS": 0.0,
+      "ICICIBANK.NS": 0.0,
+      "SBIN.NS": 0.0,
+      "ITC.NS": 0.0,
+      "LT.NS": 0.0,
+      "SUNPHARMA.NS": 0.0,
+      "MARUTI.NS": 0.0
+    },
+    "Gold-heavy": {
+      "GOLDBEES.NS": 0.4,
+      "RELIANCE.NS": 0.06,
+      "TCS.NS": 0.06,
+      "INFY.NS": 0.06,
+      "HDFCBANK.NS": 0.06,
+      "ICICIBANK.NS": 0.06,
+      "SBIN.NS": 0.06,
+      "ITC.NS": 0.06,
+      "LT.NS": 0.06,
+      "SUNPHARMA.NS": 0.06,
+      "MARUTI.NS": 0.06
+    }
+  },
+  "sector_groups": {
+    "HDFCBANK.NS": {
+      "banking": 1.0
+    },
+    "ICICIBANK.NS": {
+      "banking": 1.0
+    },
+    "SBIN.NS": {
+      "banking": 1.0
+    },
+    "TCS.NS": {
+      "it": 1.0
+    },
+    "INFY.NS": {
+      "it": 1.0
+    },
+    "RELIANCE.NS": {
+      "oil_and_gas": 1.0
+    },
+    "ITC.NS": {
+      "consumer_staples": 1.0
+    },
+    "LT.NS": {
+      "industrials": 1.0
+    },
+    "SUNPHARMA.NS": {
+      "healthcare": 1.0
+    },
+    "MARUTI.NS": {
+      "auto": 1.0
+    },
+    "GOLDBEES.NS": {
+      "gold": 1.0
+    },
+    "LIQUIDBEES.NS": {
+      "liquid": 1.0
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "as_of": "2026-12-09",
+  "profile": "Medium",
+  "constraints": {
+    "max_asset": 0.35,
+    "max_sector": 0.5,
+    "max_volatility": 0.18
+  },
+  "covariance_estimator": "Ledoit-Wolf daily covariance",
+  "estimation_sessions": 252,
+  "original": {
+    "trailing_annualized_return": -0.018180119057705335,
+    "trailing_realized_volatility": 0.14437662524740658,
+    "estimated_volatility": 0.1399543976935761,
+    "historical_cvar": 0.019293802830402475
+  },
+  "allocations": [
+    {
+      "method": "equal_weight",
+      "status": "equal_weight",
+      "weights": {
+        "GOLDBEES.NS": 0.09090909093715714,
+        "RELIANCE.NS": 0.09090909092460227,
+        "TCS.NS": 0.09090909090358332,
+        "INFY.NS": 0.09090909090283524,
+        "HDFCBANK.NS": 0.09090909088785727,
+        "ICICIBANK.NS": 0.09090909089394189,
+        "SBIN.NS": 0.09090909089135807,
+        "ITC.NS": 0.09090909092407186,
+        "LT.NS": 0.09090909089902162,
+        "SUNPHARMA.NS": 0.09090909092688294,
+        "MARUTI.NS": 0.09090909090868823
+      },
+      "metrics": {
+        "trailing_annualized_return": -0.018180119063605726,
+        "trailing_realized_volatility": 0.1443766252434197,
+        "estimated_volatility": 0.13995439768981363,
+        "historical_cvar": 0.019293802829945837
+      },
+      "turnover": 7.635065496502946e-11,
+      "cost_inr": 1.145259824475442e-7,
+      "message": "Verified feasible allocation."
+    },
+    {
+      "method": "hrp",
+      "status": "hrp",
+      "weights": {
+        "GOLDBEES.NS": 0.10284696901016532,
+        "RELIANCE.NS": 0.09064603253621392,
+        "TCS.NS": 0.06138806292067152,
+        "INFY.NS": 0.05773991192035842,
+        "HDFCBANK.NS": 0.06377418253814221,
+        "ICICIBANK.NS": 0.07156718726658819,
+        "SBIN.NS": 0.059898122130805226,
+        "ITC.NS": 0.1550557292291698,
+        "LT.NS": 0.05531533297663031,
+        "SUNPHARMA.NS": 0.20129509082574013,
+        "MARUTI.NS": 0.08047337864551485
+      },
+      "metrics": {
+        "trailing_annualized_return": -0.02197560427836076,
+        "trailing_realized_volatility": 0.13536243206167586,
+        "estimated_volatility": 0.1319283955611297,
+        "historical_cvar": 0.018446235248387902
+      },
+      "turnover": 0.1864705163378026,
+      "cost_inr": 279.7057745067039,
+      "message": "Verified feasible allocation."
+    },
+    {
+      "method": "minimum_variance",
+      "status": "minimum_variance",
+      "weights": {
+        "GOLDBEES.NS": 0.13680595616280894,
+        "RELIANCE.NS": 0.11240629241206357,
+        "TCS.NS": 0.037900241379784136,
+        "INFY.NS": 0.07738309677508338,
+        "HDFCBANK.NS": 0.010426254026452756,
+        "ICICIBANK.NS": 0.11558612835012747,
+        "SBIN.NS": 0.0807236584545633,
+        "ITC.NS": 0.14269234277495946,
+        "LT.NS": 1.489536862903638e-8,
+        "SUNPHARMA.NS": 0.24705165566840562,
+        "MARUTI.NS": 0.039024359100382135
+      },
+      "metrics": {
+        "trailing_annualized_return": 0.004779082464783091,
+        "trailing_realized_volatility": 0.13061300582645013,
+        "estimated_volatility": 0.12811844969562655,
+        "historical_cvar": 0.017678278631487687
+      },
+      "turnover": 0.29999692082291085,
+      "cost_inr": 449.9953812343663,
+      "message": "Verified feasible allocation."
+    }
+  ],
+  "assumptions": [
+    "Optimizer weights use the latest complete 252-session window and carry estimation uncertainty.",
+    "HRP uses single linkage and recursive bisection, followed by a labeled feasibility projection when needed.",
+    "Volatility ceilings describe the covariance estimate; ML tier predictions require separate scoring.",
+    "One-way turnover is half the sum of absolute weight changes. Costs use that turnover times the stated basis-point rate.",
+    "Return figures are backward-looking.",
+    "INR trades reference the input capital before fees; the separate cost estimate requires cash funding.",
+    "Sector caps use the dated scenario groups, including Reliance's simplified whole-share oil/gas assignment."
+  ]
+}

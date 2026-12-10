@@ -1,7 +1,7 @@
 """Shared causal features for dataset generation and portfolio inference."""
 
 from collections.abc import Mapping, Sequence
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import pandas as pd
@@ -54,6 +54,10 @@ class FeatureEngine:
         self, weights: Mapping[str, float], as_of_dates: Sequence[Any] | None = None,
     ) -> pd.DataFrame:
         w = self._weights(weights)
+        if as_of_dates is not None and len(as_of_dates) == 1 and as_of_dates[0] == self.returns.index[-1]:
+            latest = self.compute_latest_features_batch(w[None, :])
+            latest.index = pd.DatetimeIndex([self.returns.index[-1]])
+            return latest
         active = np.flatnonzero(w > 0)
         positive = w[active]
         returns = self.portfolio_returns(weights)
@@ -76,7 +80,15 @@ class FeatureEngine:
             wealth = np.cumprod(1 + window)
             return float(wealth[-1] / max(1.0, float(wealth.max())) - 1)
 
-        result["drawdown_252"] = returns.rolling(252, min_periods=252).apply(drawdown, raw=True)
+        if as_of_dates is None:
+            result["drawdown_252"] = returns.rolling(252, min_periods=252).apply(drawdown, raw=True)
+        else:
+            result["drawdown_252"] = np.nan
+            for date in as_of_dates:
+                position = cast(int, returns.index.get_loc(date))
+                window = returns.iloc[max(0, position - 251):position + 1]
+                if len(window) == 252 and window.notna().all():
+                    result.loc[date, "drawdown_252"] = drawdown(window.to_numpy())
         result["skew_60"] = returns.rolling(60, min_periods=60).skew()
         result["kurtosis_60"] = returns.rolling(60, min_periods=60).kurt()
         result["vix"] = self.vix
@@ -86,3 +98,43 @@ class FeatureEngine:
         result.loc[returns.rolling(60).count() < 60, "ewma_vol"] = np.nan
         result = result.replace([np.inf, -np.inf], np.nan)
         return result if as_of_dates is None else result.loc[list(as_of_dates)]
+
+    def compute_latest_features_batch(self, weights: np.ndarray) -> pd.DataFrame:
+        """Vectorize the same trailing feature definitions across candidate weights."""
+        if weights.ndim != 2 or weights.shape[1] != len(self.returns.columns):
+            raise ValueError("Candidate matrix must match the feature universe.")
+        if not np.isfinite(weights).all() or (weights < 0).any() or not np.allclose(weights.sum(axis=1), 1, atol=1e-8, rtol=0):
+            raise ValueError("Candidate weights must be finite, long-only and sum to one.")
+        raw = self.returns.to_numpy(dtype=float)
+        paths = np.nan_to_num(raw, nan=0) @ weights.T
+        paths[(np.isnan(raw).astype(int) @ (weights > 0).T.astype(int)) > 0] = np.nan
+        frame = pd.DataFrame(paths)
+        result = pd.DataFrame(index=np.arange(len(weights)))
+        beta = self.betas.iloc[-1].to_numpy()
+        result["beta_60"] = weights @ np.nan_to_num(beta, nan=0)
+        result.loc[(weights[:, ~np.isfinite(beta)] > 0).any(axis=1), "beta_60"] = np.nan
+        i, j = np.triu_indices(len(self.returns.columns), k=1)
+        pair_weights = weights[:, i] * weights[:, j]
+        correlation = self.correlations[-1, i, j]
+        denominator = pair_weights.sum(axis=1)
+        result["correlation_60"] = np.divide(
+            pair_weights @ np.nan_to_num(correlation, nan=0), denominator,
+            out=np.zeros(len(weights)), where=denominator > 0)
+        result.loc[(pair_weights[:, ~np.isfinite(correlation)] > 0).any(axis=1), "correlation_60"] = np.nan
+        result["hhi"] = (weights ** 2).sum(axis=1)
+        result["top3"] = np.sort(weights, axis=1)[:, -3:].sum(axis=1)
+        for days in (5, 20, 22, 60):
+            result[f"vol_{days}"] = frame.tail(days).std().to_numpy() * np.sqrt(252)
+            result.loc[frame.tail(days).notna().sum().to_numpy() < days, f"vol_{days}"] = np.nan
+        result["vol_1"] = np.abs(paths[-1]) * np.sqrt(252)
+        wealth = np.cumprod(1 + paths[-252:], axis=0)
+        result["drawdown_252"] = wealth[-1] / np.maximum(1, np.max(wealth, axis=0)) - 1
+        if len(paths) < 252:
+            result["drawdown_252"] = np.nan
+        result["skew_60"] = frame.tail(60).rolling(60).skew().iloc[-1].to_numpy()
+        result["kurtosis_60"] = frame.tail(60).rolling(60).kurt().iloc[-1].to_numpy()
+        result["vix"] = self.vix.iloc[-1]
+        result["vix_change_20"] = self.vix.iloc[-1] / self.vix.iloc[-21] - 1 if len(self.vix) > 20 else np.nan
+        result["ewma_vol"] = frame.ewm(span=60, adjust=False, min_periods=60).std().iloc[-1].to_numpy() * np.sqrt(252)
+        result.loc[frame.tail(60).notna().sum().to_numpy() < 60, "ewma_vol"] = np.nan
+        return result.replace([np.inf, -np.inf], np.nan)

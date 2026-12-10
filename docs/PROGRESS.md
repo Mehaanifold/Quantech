@@ -70,3 +70,13 @@ Added a native deployment model, reviewed price panel, local/global SHAP artifac
 Eighty local Python tests pass. Browser coverage includes classification, SHAP class selection, mobile width, invalid weights and missing-artifact recovery alongside the existing tools. Raw-margin and softmax language, uncalibrated probabilities, the snapshot date, training period and experimental status are visible.
 
 The revised data rerun retains the original fixed protocol. Logistic regression leads the purged means at 0.481894 macro-F1, while persistence leads the later block at 0.468080. Calibration, production model selection, the debt sleeve and older source gaps remain pending.
+
+## Allocation optimizers and counterfactual rebalancing
+
+Implemented Ledoit-Wolf covariance, HRP recursive bisection and CVXPY constrained minimum variance. Independent post-solve checks cover caps, locked holdings, turnover and estimated-volatility ceilings. Projected variants have explicit labels, and infeasible solves return null weights.
+
+Implemented sparse-transfer beam search, budget-derived depth, batched shared features, backward pruning, target confidence and independent public-classifier rescoring. Results include trades, INR cost, before/after metrics and probabilities, SHAP differences and examined probability/turnover points. The default Low ceiling is infeasible in this universe; a separately labeled eighteen-percent override finds a three-percent model-tier change.
+
+Integrated the tools into the classifier's weight editor with constraint/profile controls, locks, costs and stale-result clearing. Added real-snapshot fixtures and small-grid, numerical and property tests. Serialized cold model/explainer initialization and cached allocation inputs to handle parallel dashboard traffic.
+
+The search remains a bounded heuristic and the classifier remains experimental. Out-of-sample strategy backtesting is the next substantial validation deliverable.

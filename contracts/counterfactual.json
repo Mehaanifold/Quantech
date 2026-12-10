@@ -1,0 +1,505 @@
+{
+  "found": true,
+  "target_tier": "Low",
+  "as_of": "2026-12-09",
+  "new_weights": {
+    "GOLDBEES.NS": 0.1209090909090909,
+    "RELIANCE.NS": 0.09090909090909091,
+    "TCS.NS": 0.09090909090909091,
+    "INFY.NS": 0.09090909090909091,
+    "HDFCBANK.NS": 0.08090909090909092,
+    "ICICIBANK.NS": 0.09090909090909091,
+    "SBIN.NS": 0.09090909090909091,
+    "ITC.NS": 0.09090909090909091,
+    "LT.NS": 0.08090909090909092,
+    "SUNPHARMA.NS": 0.09090909090909091,
+    "MARUTI.NS": 0.08090909090909092
+  },
+  "original_weights": {
+    "GOLDBEES.NS": 0.09090909090909091,
+    "RELIANCE.NS": 0.09090909090909091,
+    "TCS.NS": 0.09090909090909091,
+    "INFY.NS": 0.09090909090909091,
+    "HDFCBANK.NS": 0.09090909090909091,
+    "ICICIBANK.NS": 0.09090909090909091,
+    "SBIN.NS": 0.09090909090909091,
+    "ITC.NS": 0.09090909090909091,
+    "LT.NS": 0.09090909090909091,
+    "SUNPHARMA.NS": 0.09090909090909091,
+    "MARUTI.NS": 0.09090909090909091
+  },
+  "constraints": {
+    "max_asset": 0.25,
+    "max_sector": 0.4,
+    "max_volatility": 0.18
+  },
+  "max_turnover": 0.3,
+  "search_step": 0.01,
+  "portfolio_value_inr": 1000000.0,
+  "cost_bps": 15.0,
+  "net_trades": [
+    {
+      "asset": "GOLDBEES.NS",
+      "weight_change": 0.029999999999999985,
+      "amount_inr": 29999.999999999985
+    },
+    {
+      "asset": "HDFCBANK.NS",
+      "weight_change": -0.009999999999999995,
+      "amount_inr": -9999.999999999995
+    },
+    {
+      "asset": "LT.NS",
+      "weight_change": -0.009999999999999995,
+      "amount_inr": -9999.999999999995
+    },
+    {
+      "asset": "MARUTI.NS",
+      "weight_change": -0.009999999999999995,
+      "amount_inr": -9999.999999999995
+    }
+  ],
+  "turnover": 0.029999999999999985,
+  "cost_inr": 44.99999999999998,
+  "before": {
+    "as_of": "2026-12-09",
+    "model_version": "volatility-tree-v1",
+    "model_name": "Experimental LightGBM",
+    "experimental": true,
+    "production_approved": false,
+    "tier": "Medium",
+    "probabilities": {
+      "Low": 0.4745086431139993,
+      "Medium": 0.4919712344947668,
+      "High": 0.0335201223912338
+    },
+    "annualized_volatility_cutoffs": [
+      0.10958247108409148,
+      0.15425074508686734
+    ],
+    "features": {
+      "beta_60": 0.8606223410698779,
+      "correlation_60": 0.23272755782866028,
+      "hhi": 0.09090909090909091,
+      "top3": 0.2727272727272727,
+      "vol_20": 0.1476951190574149,
+      "vol_60": 0.14592937026390385,
+      "drawdown_252": -0.039224985272847235,
+      "skew_60": 0.4507170586628058,
+      "kurtosis_60": -0.029720087316184838,
+      "vix": 14.449999809265137,
+      "vix_change_20": -0.17049370000121533
+    },
+    "probability_calibration": "uncalibrated",
+    "predicted_explanation": {
+      "class_name": "Medium",
+      "base_value": -1.1212176335501387,
+      "raw_score": -0.3638279244726819,
+      "additivity_error": 1.1657341758564144e-15,
+      "units": "raw_margin",
+      "contributions": [
+        {
+          "feature": "beta_60",
+          "label": "Benchmark beta",
+          "value": 0.8606223410698779,
+          "contribution": 0.00010530798636362501
+        },
+        {
+          "feature": "correlation_60",
+          "label": "Pairwise correlation",
+          "value": 0.23272755782866028,
+          "contribution": 0.16740828135682273
+        },
+        {
+          "feature": "hhi",
+          "label": "Concentration",
+          "value": 0.09090909090909091,
+          "contribution": -0.0005148319627155153
+        },
+        {
+          "feature": "top3",
+          "label": "Top-three weight",
+          "value": 0.2727272727272727,
+          "contribution": 0.004436380552757316
+        },
+        {
+          "feature": "vol_20",
+          "label": "Trailing 20-session volatility",
+          "value": 0.1476951190574149,
+          "contribution": 0.054289990265772976
+        },
+        {
+          "feature": "vol_60",
+          "label": "Trailing 60-session volatility",
+          "value": 0.14592937026390385,
+          "contribution": 0.1781171624117213
+        },
+        {
+          "feature": "drawdown_252",
+          "label": "Trailing drawdown",
+          "value": -0.039224985272847235,
+          "contribution": 0.008598982637717193
+        },
+        {
+          "feature": "skew_60",
+          "label": "Return skew",
+          "value": 0.4507170586628058,
+          "contribution": -0.03153006374425278
+        },
+        {
+          "feature": "kurtosis_60",
+          "label": "Return excess kurtosis",
+          "value": -0.029720087316184838,
+          "contribution": 0.0031975307247067443
+        },
+        {
+          "feature": "vix",
+          "label": "India VIX",
+          "value": 14.449999809265137,
+          "contribution": 0.18052804084234897
+        },
+        {
+          "feature": "vix_change_20",
+          "label": "India VIX change",
+          "value": -0.17049370000121533,
+          "contribution": 0.1927529280062131
+        }
+      ],
+      "narrative": "India VIX change (+0.193), India VIX (+0.181), Trailing 60-session volatility (+0.178), Return skew (-0.032) contribute to the Medium raw score."
+    },
+    "high_explanation": {
+      "class_name": "High",
+      "base_value": -1.7792811590336748,
+      "raw_score": -3.0501022458847005,
+      "additivity_error": 3.552713678800501e-15,
+      "units": "raw_margin",
+      "contributions": [
+        {
+          "feature": "beta_60",
+          "label": "Benchmark beta",
+          "value": 0.8606223410698779,
+          "contribution": -0.010119533595308216
+        },
+        {
+          "feature": "correlation_60",
+          "label": "Pairwise correlation",
+          "value": 0.23272755782866028,
+          "contribution": -0.11347406186997809
+        },
+        {
+          "feature": "hhi",
+          "label": "Concentration",
+          "value": 0.09090909090909091,
+          "contribution": -0.23608980851984737
+        },
+        {
+          "feature": "top3",
+          "label": "Top-three weight",
+          "value": 0.2727272727272727,
+          "contribution": 0.0031578691185585573
+        },
+        {
+          "feature": "vol_20",
+          "label": "Trailing 20-session volatility",
+          "value": 0.1476951190574149,
+          "contribution": 0.43096894110512196
+        },
+        {
+          "feature": "vol_60",
+          "label": "Trailing 60-session volatility",
+          "value": 0.14592937026390385,
+          "contribution": 0.04065114351931987
+        },
+        {
+          "feature": "drawdown_252",
+          "label": "Trailing drawdown",
+          "value": -0.039224985272847235,
+          "contribution": 0.04565585751488747
+        },
+        {
+          "feature": "skew_60",
+          "label": "Return skew",
+          "value": 0.4507170586628058,
+          "contribution": -0.31773382662948235
+        },
+        {
+          "feature": "kurtosis_60",
+          "label": "Return excess kurtosis",
+          "value": -0.029720087316184838,
+          "contribution": 0.08582415472462145
+        },
+        {
+          "feature": "vix",
+          "label": "India VIX",
+          "value": 14.449999809265137,
+          "contribution": -0.7435587987842434
+        },
+        {
+          "feature": "vix_change_20",
+          "label": "India VIX change",
+          "value": -0.17049370000121533,
+          "contribution": -0.4561030234346719
+        }
+      ],
+      "narrative": "Trailing 20-session volatility (+0.431), Return excess kurtosis (+0.086), Trailing drawdown (+0.046), India VIX (-0.744) contribute to the High raw score."
+    },
+    "limitations": [
+      "Experimental equity/gold model with synthetic portfolios and retrospective source corrections.",
+      "LightGBM supports this Tree SHAP prototype; production model selection remains open.",
+      "Uncalibrated tier probabilities concern relative forward volatility.",
+      "Multiclass SHAP explains raw class margins. Probabilities use softmax across all class scores.",
+      "The explanatory contributions are model associations.",
+      "Later-date holdout macro-F1 was 0.468 for persistence and 0.434 for LightGBM."
+    ]
+  },
+  "after": {
+    "as_of": "2026-12-09",
+    "model_version": "volatility-tree-v1",
+    "model_name": "Experimental LightGBM",
+    "experimental": true,
+    "production_approved": false,
+    "tier": "Low",
+    "probabilities": {
+      "Low": 0.5587832465715509,
+      "Medium": 0.4146705649003619,
+      "High": 0.026546188528087183
+    },
+    "annualized_volatility_cutoffs": [
+      0.10958247108409148,
+      0.15425074508686734
+    ],
+    "features": {
+      "beta_60": 0.8272854155154471,
+      "correlation_60": 0.21324979852412826,
+      "hhi": 0.09210909090909092,
+      "top3": 0.30272727272727273,
+      "vol_20": 0.14138735300988847,
+      "vol_60": 0.14171684413188926,
+      "drawdown_252": -0.03724860731778035,
+      "skew_60": 0.463507401055398,
+      "kurtosis_60": 0.030293709750430275,
+      "vix": 14.449999809265137,
+      "vix_change_20": -0.17049370000121533
+    },
+    "probability_calibration": "uncalibrated",
+    "predicted_explanation": {
+      "class_name": "Low",
+      "base_value": -1.8833580795009064,
+      "raw_score": -0.1722603454816423,
+      "additivity_error": 2.0261570199409107e-15,
+      "units": "raw_margin",
+      "contributions": [
+        {
+          "feature": "beta_60",
+          "label": "Benchmark beta",
+          "value": 0.8272854155154471,
+          "contribution": 0.26449790224019065
+        },
+        {
+          "feature": "correlation_60",
+          "label": "Pairwise correlation",
+          "value": 0.21324979852412826,
+          "contribution": 0.0022017003318389704
+        },
+        {
+          "feature": "hhi",
+          "label": "Concentration",
+          "value": 0.09210909090909092,
+          "contribution": 0.16752288502053703
+        },
+        {
+          "feature": "top3",
+          "label": "Top-three weight",
+          "value": 0.30272727272727273,
+          "contribution": 0.2861836138468256
+        },
+        {
+          "feature": "vol_20",
+          "label": "Trailing 20-session volatility",
+          "value": 0.14138735300988847,
+          "contribution": -0.3041152415485995
+        },
+        {
+          "feature": "vol_60",
+          "label": "Trailing 60-session volatility",
+          "value": 0.14171684413188926,
+          "contribution": 0.3578297595764473
+        },
+        {
+          "feature": "drawdown_252",
+          "label": "Trailing drawdown",
+          "value": -0.03724860731778035,
+          "contribution": 0.07101911046769575
+        },
+        {
+          "feature": "skew_60",
+          "label": "Return skew",
+          "value": 0.463507401055398,
+          "contribution": 0.3087556524840073
+        },
+        {
+          "feature": "kurtosis_60",
+          "label": "Return excess kurtosis",
+          "value": 0.030293709750430275,
+          "contribution": -0.08985185098015455
+        },
+        {
+          "feature": "vix",
+          "label": "India VIX",
+          "value": 14.449999809265137,
+          "contribution": 0.4697202493297553
+        },
+        {
+          "feature": "vix_change_20",
+          "label": "India VIX change",
+          "value": -0.17049370000121533,
+          "contribution": 0.17733395325072202
+        }
+      ],
+      "narrative": "India VIX (+0.470), Trailing 60-session volatility (+0.358), Return skew (+0.309), Trailing 20-session volatility (-0.304) contribute to the Low raw score."
+    },
+    "high_explanation": {
+      "class_name": "High",
+      "base_value": -1.7792811590336748,
+      "raw_score": -3.2191358122149785,
+      "additivity_error": 4.440892098500626e-15,
+      "units": "raw_margin",
+      "contributions": [
+        {
+          "feature": "beta_60",
+          "label": "Benchmark beta",
+          "value": 0.8272854155154471,
+          "contribution": -0.03122758451071104
+        },
+        {
+          "feature": "correlation_60",
+          "label": "Pairwise correlation",
+          "value": 0.21324979852412826,
+          "contribution": -0.11899149367146634
+        },
+        {
+          "feature": "hhi",
+          "label": "Concentration",
+          "value": 0.09210909090909092,
+          "contribution": -0.2356859534595839
+        },
+        {
+          "feature": "top3",
+          "label": "Top-three weight",
+          "value": 0.30272727272727273,
+          "contribution": 0.003134991080402109
+        },
+        {
+          "feature": "vol_20",
+          "label": "Trailing 20-session volatility",
+          "value": 0.14138735300988847,
+          "contribution": 0.310461183732977
+        },
+        {
+          "feature": "vol_60",
+          "label": "Trailing 60-session volatility",
+          "value": 0.14171684413188926,
+          "contribution": 0.04478787152387324
+        },
+        {
+          "feature": "drawdown_252",
+          "label": "Trailing drawdown",
+          "value": -0.03724860731778035,
+          "contribution": 0.027432798897710962
+        },
+        {
+          "feature": "skew_60",
+          "label": "Return skew",
+          "value": 0.463507401055398,
+          "contribution": -0.3166789000696553
+        },
+        {
+          "feature": "kurtosis_60",
+          "label": "Return excess kurtosis",
+          "value": 0.030293709750430275,
+          "contribution": 0.06957719420001536
+        },
+        {
+          "feature": "vix",
+          "label": "India VIX",
+          "value": 14.449999809265137,
+          "contribution": -0.7281170287652379
+        },
+        {
+          "feature": "vix_change_20",
+          "label": "India VIX change",
+          "value": -0.17049370000121533,
+          "contribution": -0.4645477321396236
+        }
+      ],
+      "narrative": "Trailing 20-session volatility (+0.310), Return excess kurtosis (+0.070), Trailing 60-session volatility (+0.045), India VIX (-0.728) contribute to the High raw score."
+    },
+    "limitations": [
+      "Experimental equity/gold model with synthetic portfolios and retrospective source corrections.",
+      "LightGBM supports this Tree SHAP prototype; production model selection remains open.",
+      "Uncalibrated tier probabilities concern relative forward volatility.",
+      "Multiclass SHAP explains raw class margins. Probabilities use softmax across all class scores.",
+      "The explanatory contributions are model associations.",
+      "Later-date holdout macro-F1 was 0.468 for persistence and 0.434 for LightGBM."
+    ]
+  },
+  "before_metrics": {
+    "trailing_annualized_return": -0.018180119057705335,
+    "trailing_realized_volatility": 0.14437662524740658,
+    "estimated_volatility": 0.1399543976935761,
+    "historical_cvar": 0.019293802830402475
+  },
+  "after_metrics": {
+    "trailing_annualized_return": -0.01491862043120007,
+    "trailing_realized_volatility": 0.14268467523215198,
+    "estimated_volatility": 0.1383826583457662,
+    "historical_cvar": 0.01915842212546618
+  },
+  "shap_high_diff": {
+    "beta_60": -0.021108050915402823,
+    "correlation_60": -0.005517431801488254,
+    "hhi": 0.0004038550602634694,
+    "top3": -0.0000228780381564481,
+    "vol_20": -0.12050775737214497,
+    "vol_60": 0.004136728004553371,
+    "drawdown_252": -0.018223058617176505,
+    "skew_60": 0.0010549265598270297,
+    "kurtosis_60": -0.016246960524606086,
+    "vix": 0.015441770019005485,
+    "vix_change_20": -0.008444708704951676
+  },
+  "pareto": [
+    {
+      "turnover": 0.0,
+      "probability": 0.4745086431139993
+    },
+    {
+      "turnover": 0.01,
+      "probability": 0.5069545437785197
+    },
+    {
+      "turnover": 0.02,
+      "probability": 0.5310375194314472
+    },
+    {
+      "turnover": 0.03,
+      "probability": 0.5587832465715509
+    }
+  ],
+  "evaluated": 175,
+  "depth_reached": 3,
+  "timed_out": false,
+  "constraints_satisfied": true,
+  "warning": null,
+  "narrative": "Lowest-turnover qualifying change found in this bounded search.",
+  "assumptions": [
+    "Model-based associations; a lower predicted tier provides no causal risk guarantee.",
+    "India VIX and its change remain fixed across candidate portfolios.",
+    "The search uses sparse transfers, a five-state beam, a 0.55 target-or-lower probability threshold and a four-second search budget.",
+    "Pareto points describe examined states and can include states outside final risk constraints.",
+    "The displayed return change is backward-looking.",
+    "INR trade amounts are gross of fees; costs are reported separately.",
+    "Default caps and the volatility ceiling follow the target tier; explicit overrides replace those defaults."
+  ],
+  "failure_reason": null
+}

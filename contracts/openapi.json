@@ -209,6 +209,100 @@
         }
       }
     },
+    "/allocation/options": {
+      "get": {
+        "summary": "Allocation Options",
+        "operationId": "allocation_options_allocation_options_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationOptions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/recommend": {
+      "post": {
+        "summary": "Recommend",
+        "operationId": "recommend_portfolio_recommend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RebalanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/counterfactual": {
+      "post": {
+        "summary": "Counterfactual",
+        "operationId": "counterfactual_portfolio_counterfactual_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CounterfactualRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CounterfactualResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -248,6 +342,144 @@
   },
   "components": {
     "schemas": {
+      "AllocationOptions": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "assets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assets"
+          },
+          "profiles": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Profiles"
+          },
+          "examples": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Examples"
+          },
+          "sector_groups": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Sector Groups"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "assets",
+          "profiles",
+          "examples",
+          "sector_groups"
+        ],
+        "title": "AllocationOptions"
+      },
+      "AllocationResult": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "weights": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weights"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics"
+          },
+          "turnover": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turnover"
+          },
+          "cost_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Inr"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "status",
+          "weights",
+          "metrics",
+          "turnover",
+          "cost_inr",
+          "message"
+        ],
+        "title": "AllocationResult"
+      },
       "AuditStatus": {
         "properties": {
           "available": {
@@ -582,6 +814,320 @@
           "contribution"
         ],
         "title": "Contribution"
+      },
+      "CounterfactualRequest": {
+        "properties": {
+          "weights": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "type": "object",
+            "maxProperties": 25,
+            "minProperties": 1,
+            "title": "Weights"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "max_asset": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Asset"
+          },
+          "max_sector": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Sector"
+          },
+          "max_volatility": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 2.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Volatility"
+          },
+          "locked_assets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Locked Assets"
+          },
+          "max_turnover": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Max Turnover",
+            "default": 0.3
+          },
+          "portfolio_value_inr": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Portfolio Value Inr",
+            "default": 1000000
+          },
+          "cost_bps": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Cost Bps",
+            "default": 15
+          },
+          "target_tier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Low",
+                  "Medium",
+                  "High"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Tier"
+          },
+          "step": {
+            "type": "number",
+            "maximum": 0.1,
+            "minimum": 0.005,
+            "title": "Step",
+            "default": 0.01
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weights"
+        ],
+        "title": "CounterfactualRequest"
+      },
+      "CounterfactualResponse": {
+        "properties": {
+          "found": {
+            "type": "boolean",
+            "title": "Found"
+          },
+          "target_tier": {
+            "type": "string",
+            "enum": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "title": "Target Tier"
+          },
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "new_weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "New Weights"
+          },
+          "original_weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Original Weights"
+          },
+          "constraints": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Constraints"
+          },
+          "max_turnover": {
+            "type": "number",
+            "title": "Max Turnover"
+          },
+          "search_step": {
+            "type": "number",
+            "title": "Search Step"
+          },
+          "portfolio_value_inr": {
+            "type": "number",
+            "title": "Portfolio Value Inr"
+          },
+          "cost_bps": {
+            "type": "number",
+            "title": "Cost Bps"
+          },
+          "net_trades": {
+            "items": {
+              "$ref": "#/components/schemas/NetTrade"
+            },
+            "type": "array",
+            "title": "Net Trades"
+          },
+          "turnover": {
+            "type": "number",
+            "title": "Turnover"
+          },
+          "cost_inr": {
+            "type": "number",
+            "title": "Cost Inr"
+          },
+          "before": {
+            "$ref": "#/components/schemas/Classification"
+          },
+          "after": {
+            "$ref": "#/components/schemas/Classification"
+          },
+          "before_metrics": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Before Metrics"
+          },
+          "after_metrics": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "After Metrics"
+          },
+          "shap_high_diff": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Shap High Diff"
+          },
+          "pareto": {
+            "items": {
+              "$ref": "#/components/schemas/ParetoPoint"
+            },
+            "type": "array",
+            "title": "Pareto"
+          },
+          "evaluated": {
+            "type": "integer",
+            "title": "Evaluated"
+          },
+          "depth_reached": {
+            "type": "integer",
+            "title": "Depth Reached"
+          },
+          "timed_out": {
+            "type": "boolean",
+            "title": "Timed Out"
+          },
+          "constraints_satisfied": {
+            "type": "boolean",
+            "title": "Constraints Satisfied"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          },
+          "narrative": {
+            "type": "string",
+            "title": "Narrative"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "failure_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "found",
+          "target_tier",
+          "as_of",
+          "new_weights",
+          "original_weights",
+          "constraints",
+          "max_turnover",
+          "search_step",
+          "portfolio_value_inr",
+          "cost_bps",
+          "net_trades",
+          "turnover",
+          "cost_inr",
+          "before",
+          "after",
+          "before_metrics",
+          "after_metrics",
+          "shap_high_diff",
+          "pareto",
+          "evaluated",
+          "depth_reached",
+          "timed_out",
+          "constraints_satisfied",
+          "warning",
+          "narrative",
+          "assumptions"
+        ],
+        "title": "CounterfactualResponse"
       },
       "Explanation": {
         "properties": {
@@ -1121,6 +1667,227 @@
           "normal_cvar"
         ],
         "title": "Metrics"
+      },
+      "NetTrade": {
+        "properties": {
+          "asset": {
+            "type": "string",
+            "title": "Asset"
+          },
+          "weight_change": {
+            "type": "number",
+            "title": "Weight Change"
+          },
+          "amount_inr": {
+            "type": "number",
+            "title": "Amount Inr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asset",
+          "weight_change",
+          "amount_inr"
+        ],
+        "title": "NetTrade"
+      },
+      "ParetoPoint": {
+        "properties": {
+          "turnover": {
+            "type": "number",
+            "title": "Turnover"
+          },
+          "probability": {
+            "type": "number",
+            "title": "Probability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "turnover",
+          "probability"
+        ],
+        "title": "ParetoPoint"
+      },
+      "RebalanceRequest": {
+        "properties": {
+          "weights": {
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "type": "object",
+            "maxProperties": 25,
+            "minProperties": 1,
+            "title": "Weights"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "max_asset": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Asset"
+          },
+          "max_sector": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Sector"
+          },
+          "max_volatility": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 2.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Volatility"
+          },
+          "locked_assets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Locked Assets"
+          },
+          "max_turnover": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Max Turnover",
+            "default": 0.3
+          },
+          "portfolio_value_inr": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Portfolio Value Inr",
+            "default": 1000000
+          },
+          "cost_bps": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Cost Bps",
+            "default": 15
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "title": "Profile",
+            "default": "Medium"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weights"
+        ],
+        "title": "RebalanceRequest"
+      },
+      "RecommendResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "title": "Profile"
+          },
+          "constraints": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Constraints"
+          },
+          "covariance_estimator": {
+            "type": "string",
+            "title": "Covariance Estimator"
+          },
+          "estimation_sessions": {
+            "type": "integer",
+            "title": "Estimation Sessions"
+          },
+          "original": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Original"
+          },
+          "allocations": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationResult"
+            },
+            "type": "array",
+            "title": "Allocations"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "profile",
+          "constraints",
+          "covariance_estimator",
+          "estimation_sessions",
+          "original",
+          "allocations",
+          "assumptions"
+        ],
+        "title": "RecommendResponse"
       },
       "RiskConfig": {
         "properties": {

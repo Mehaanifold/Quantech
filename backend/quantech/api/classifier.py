@@ -4,6 +4,7 @@ import json
 import hashlib
 from datetime import date
 from functools import lru_cache
+from threading import RLock
 from typing import Annotated, Any, Literal
 
 import lightgbm as lgb
@@ -121,9 +122,20 @@ def _metadata() -> dict[str, Any]:
     return metadata
 
 
-@lru_cache(maxsize=2)
+_runtime_lock = RLock()
+
+
 def _runtime(folder: str, model_hash: str, panel_hash: str,
              assets: tuple[str, ...], features: tuple[str, ...]) -> tuple[Any, FeatureEngine]:
+    # Serialize cold cache lookup and construction, preventing duplicate model
+    # parsing when several dashboard requests arrive together.
+    with _runtime_lock:
+        return _cached_runtime(folder, model_hash, panel_hash, assets, features)
+
+
+@lru_cache(maxsize=2)
+def _cached_runtime(folder: str, model_hash: str, panel_hash: str,
+                    assets: tuple[str, ...], features: tuple[str, ...]) -> tuple[Any, FeatureEngine]:
     # Cache identity includes both artifact hashes, so a rebuild replaces runtime state.
     from pathlib import Path
 

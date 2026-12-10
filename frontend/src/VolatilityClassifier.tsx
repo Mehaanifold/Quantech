@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { components } from './api';
+import RebalancingTools from './RebalancingTools';
 
 type Status = components['schemas']['ClassifierStatus'];
 type Classification = components['schemas']['Classification'];
@@ -145,6 +146,7 @@ export default function VolatilityClassifier() {
           <tr key={row.feature}><th scope="row">{row.label}</th><td>{row.mean_absolute_shap.toFixed(4)}</td></tr>)}</tbody></table>
       </details>}
     </div>}
+    <RebalancingTools weights={weights} asOf={status.as_of}/>
     <details><summary>Model limitations and provenance</summary><ul>{status.limitations.map(text => <li key={text}>{text}</li>)}</ul>
       <p className="note">Version {status.version}. Training labels realized through {status.label_data_through}.</p></details>
   </section>;

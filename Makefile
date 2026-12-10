@@ -1,5 +1,5 @@
 PYTHON ?= python
-.PHONY: setup data reference repair review risk tools classifier test lint api web all contracts train
+.PHONY: setup data reference repair review risk tools classifier rebalancing test lint api web all contracts train
 setup:
 	$(PYTHON) -m pip install -r requirements.lock
 	cd frontend && npm ci
@@ -20,6 +20,8 @@ tools:
 	$(PYTHON) scripts/build_tool_artifacts.py
 classifier:
 	$(PYTHON) scripts/build_classifier_artifacts.py
+rebalancing:
+	$(PYTHON) scripts/build_rebalancing_fixtures.py
 test:
 	cd backend && $(PYTHON) -m pytest
 lint:

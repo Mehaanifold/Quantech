@@ -8,6 +8,7 @@ return. VaR/CVaR are signed losses, so a profitable tail can have negative loss.
 from dataclasses import dataclass
 from math import erfc, exp, isfinite, log, sqrt
 from statistics import NormalDist
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -30,7 +31,7 @@ class MetricConfig:
 
     @property
     def risk_free_daily(self) -> float:
-        return (1 + self.risk_free_annual) ** (1 / self.annualization) - 1
+        return float((1 + self.risk_free_annual) ** (1 / self.annualization) - 1)
 
 
 def _values(returns: pd.Series) -> NDArray[np.float64]:
@@ -92,7 +93,7 @@ def _one(returns: pd.Series, config: MetricConfig) -> dict[str, float | int | No
 
 def risk_metrics(
     returns: pd.Series | pd.DataFrame, config: MetricConfig = MetricConfig(),
-) -> dict:
+) -> dict[str, Any]:
     """Return metrics for a Series or independently for each DataFrame column.
 
     Volatility uses sample standard deviation. Sharpe uses arithmetic daily excess

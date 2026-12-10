@@ -45,6 +45,10 @@ dt { font-size: 12px; color: #4b645b; line-height: 1.5; } dd { margin: 6px 0 0; 
 .classification-result { display: flex; align-items: center; gap: 40px; margin: 24px 0; padding: 20px; background: #f4f6f0; border-radius: 6px; }
 .classification-result > strong { font-size: 36px; font-weight: 500; } .classification-result p { margin: 5px 0; } .classification-result b { margin-left: 12px; }
 .shap-heading { margin-top: 24px; } .shap-chart { overflow-x: auto; } .shap-chart svg { display: block; min-width: 600px; width: 100%; max-width: 850px; font-family: inherit; font-size: 12px; fill: #173d34; }
+.rebalancing { border-top: 1px solid #dce3d8; margin-top: 32px; padding-top: 24px; }
+.lock-inputs { display: flex; flex-wrap: wrap; gap: 16px; } .lock-inputs label { display: flex; align-items: center; gap: 8px; }
+.lock-inputs input { width: auto; } .action-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.pareto-chart { width: 100%; max-width: 700px; font-size: 12px; fill: #173d34; }
 @media(max-width: 960px) { .position-inputs { grid-template-columns: repeat(3, 1fr); } .tool-columns { grid-template-columns: 1fr; } }
 @media(max-width: 600px) { .position-inputs, .control-grid { grid-template-columns: 1fr 1fr; } fieldset { padding: 12px; } .portfolio-tools { padding: 16px; } }
 @media(max-width: 380px) { .position-inputs, .control-grid { grid-template-columns: 1fr; } }
