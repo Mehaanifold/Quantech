@@ -1,0 +1,1 @@
+"""QUANTECH portfolio research platform."""

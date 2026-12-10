@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000", "5173:5173"]
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    command: npm run dev -- --host 0.0.0.0
+    network_mode: service:api

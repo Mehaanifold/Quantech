@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+:root { font-family: Inter, system-ui, sans-serif; color: #173d34; background: #f4f6f0; }
+body { margin: 0; }
+main { max-width: 980px; margin: auto; padding: 48px 24px; }
+header { font-weight: 600; letter-spacing: .12em; border-bottom: 1px solid #bbc9bd; padding-bottom: 24px; }
+header span { float: right; font-size: 12px; letter-spacing: 0; }
+h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 500; letter-spacing: -.04em; margin-top: 80px; }
+p { line-height: 1.7; max-width: 650px; }
+section { margin-top: 40px; padding: 24px; background: white; border: 1px solid #dce3d8; border-radius: 12px; }
+h2 { font-size: 18px; } pre { overflow: auto; max-height: 400px; font-size: 12px; }
+summary { cursor: pointer; padding: 12px 0; }
+@media(max-width: 500px) { header span { display: block; float: none; margin-top: 12px; } }
