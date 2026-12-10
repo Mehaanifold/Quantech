@@ -23,9 +23,9 @@ def main() -> None:
     args = parser.parse_args()
     folder = ROOT / "artifacts/backtest"
     folder.mkdir(exist_ok=True)
-    config = yaml.safe_load((ROOT / "config/backtest.yaml").read_text())
-    ml = yaml.safe_load((ROOT / "config/ml.yaml").read_text())
-    metadata = json.loads((ROOT / "artifacts/classifier/metadata.json").read_text())
+    config = yaml.safe_load((ROOT / "config/backtest.yaml").read_text(encoding="utf-8"))
+    ml = yaml.safe_load((ROOT / "config/ml.yaml").read_text(encoding="utf-8"))
+    metadata = json.loads((ROOT / "artifacts/classifier/metadata.json").read_text(encoding="utf-8"))
     assets = metadata["assets"]
     panel_path = folder / "prices.json"
     provenance_path = folder / "snapshot.json"
@@ -34,23 +34,23 @@ def main() -> None:
         panel_path.write_text(json.dumps({"sessions": prices.index.strftime("%Y-%m-%d").tolist(),
                                          "columns": list(prices.columns),
                                          "values": prices.astype(object).where(prices.notna(), None).values.tolist()},
-                                        indent=2, allow_nan=False))
+                                        indent=2, allow_nan=False), encoding="utf-8")
         provenance_path.write_text(json.dumps({"input_hashes": metadata["input_hashes"],
-                                               "panel_sha256": text_sha256(panel_path)}, indent=2))
-    provenance = json.loads(provenance_path.read_text())
+                                               "panel_sha256": text_sha256(panel_path)}, indent=2), encoding="utf-8")
+    provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
     for source, digest in provenance["input_hashes"].items():
         if text_sha256(ROOT / source) != digest:
             raise ValueError("Historical snapshot provenance is stale: " + source)
     if text_sha256(panel_path) != provenance["panel_sha256"]:
         raise ValueError("Historical panel checksum failed.")
-    panel = json.loads(panel_path.read_text())
+    panel = json.loads(panel_path.read_text(encoding="utf-8"))
     prices = pd.DataFrame(panel["values"], columns=panel["columns"], index=pd.to_datetime(panel["sessions"]))
     cache = ROOT / "data/ml/backtest_dataset.parquet"
     cache_hash = cache.with_suffix(".json")
     identity = {"panel": text_sha256(panel_path), "config": text_sha256(ROOT / "config/ml.yaml"),
                 "features": text_sha256(ROOT / "backend/quantech/ml/features.py"),
                 "dataset": text_sha256(ROOT / "backend/quantech/ml/dataset.py")}
-    if cache.exists() and cache_hash.exists() and json.loads(cache_hash.read_text()) == identity:
+    if cache.exists() and cache_hash.exists() and json.loads(cache_hash.read_text(encoding="utf-8")) == identity:
         data = pd.read_parquet(cache)
     else:
         engine = FeatureEngine(prices[assets].pct_change(fill_method=None),
@@ -58,8 +58,8 @@ def main() -> None:
         data = build_dataset(engine, generate_portfolios(assets, ml["portfolios"], ml["seed"]), ml["horizon"], ml["stride"])
         cache.parent.mkdir(exist_ok=True)
         data.to_parquet(cache, index=False)
-        cache_hash.write_text(json.dumps(identity))
-    grouping = yaml.safe_load((ROOT / "config/scenarios.yaml").read_text())["holdings"]
+        cache_hash.write_text(json.dumps(identity), encoding="utf-8")
+    grouping = yaml.safe_load((ROOT / "config/scenarios.yaml").read_text(encoding="utf-8"))["holdings"]
     sectors = sorted({sector for asset in assets for sector in grouping[asset]})
     import numpy as np
     sector_matrix = np.array([[grouping[asset].get(sector, 0) for asset in assets] for sector in sectors])
@@ -75,7 +75,7 @@ def main() -> None:
     report["library_versions"] = {name: version(name) for name in ("numpy", "pandas", "scikit-learn", "lightgbm", "cvxpy", "clarabel")}
     from quantech.api.backtest import BacktestReport
     validated = BacktestReport.model_validate(report)
-    (folder / "report.json").write_text(validated.model_dump_json(indent=2))
+    (folder / "report.json").write_text(validated.model_dump_json(indent=2), encoding="utf-8")
     print("Built", len(report["episodes"]), "independent backtest windows", flush=True)
 
 

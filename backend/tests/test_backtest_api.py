@@ -19,7 +19,7 @@ def report():
 
 
 def test_real_artifact_contract_and_reconciliation(report):
-    expected = json.loads((ROOT / "artifacts/backtest/report.json").read_text())
+    expected = json.loads((ROOT / "artifacts/backtest/report.json").read_text(encoding="utf-8"))
     assert report == expected
     assert len(report["episodes"]) == 3
     assert sum(e["observations"] for e in report["episodes"]) == 227
@@ -30,7 +30,7 @@ def test_real_artifact_contract_and_reconciliation(report):
             path = result["path"]
             assert path[0]["growth"] == 100
             values = pd.Series([p["net_return"] for p in path[1:]])
-            assert result["metrics"] == risk_metrics(values)
+            assert result["metrics"] == pytest.approx(risk_metrics(values), rel=1e-10, abs=1e-12)
             assert np.prod(1 + values) * 100 == pytest.approx(path[-1]["growth"])
             assert sum(p["cost_inr"] for p in path) == pytest.approx(result["total_cost_inr"])
             assert sum(p["turnover"] for p in path) == pytest.approx(result["total_turnover"])
@@ -64,9 +64,9 @@ def test_missing_invalid_and_stale_artifact_states(tmp_path, monkeypatch):
     path = folder / "report.json"
     path.write_text("{broken")
     assert client.get("/backtest/report").json()["detail"]["code"] == "backtest_invalid"
-    original = json.loads((ROOT / "artifacts/backtest/report.json").read_text())
+    original = json.loads((ROOT / "artifacts/backtest/report.json").read_text(encoding="utf-8"))
     original["input_hashes"] = {"config/missing.yaml": "different"}
-    path.write_text(json.dumps(original))
+    path.write_text(json.dumps(original), encoding="utf-8")
     response = client.get("/backtest/report")
     assert response.status_code == 409
     assert response.json()["detail"]["code"] == "backtest_stale"

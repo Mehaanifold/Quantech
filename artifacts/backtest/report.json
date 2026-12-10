@@ -385,7 +385,7 @@
       "results": [
         {
           "strategy": "original",
-          "label": "Original equal-weight holdings · buy and hold",
+          "label": "Original equal-weight holdings Â· buy and hold",
           "path": [
             {
               "date": "2017-08-23",
@@ -2650,7 +2650,7 @@
         },
         {
           "strategy": "equal_weight",
-          "label": "Equal weight · periodic",
+          "label": "Equal weight Â· periodic",
           "path": [
             {
               "date": "2017-08-23",
@@ -4915,7 +4915,7 @@
         },
         {
           "strategy": "hrp",
-          "label": "HRP · constrained/projected when needed",
+          "label": "HRP Â· constrained/projected when needed",
           "path": [
             {
               "date": "2017-08-23",
@@ -7195,7 +7195,7 @@
         },
         {
           "strategy": "minimum_variance",
-          "label": "Minimum variance · constrained",
+          "label": "Minimum variance Â· constrained",
           "path": [
             {
               "date": "2017-08-23",
@@ -9475,7 +9475,7 @@
         },
         {
           "strategy": "counterfactual",
-          "label": "Counterfactual · purged historical models",
+          "label": "Counterfactual Â· purged historical models",
           "path": [
             {
               "date": "2017-08-23",
@@ -11905,7 +11905,7 @@
         },
         {
           "strategy": "benchmark",
-          "label": "NIFTY 50 · price index",
+          "label": "NIFTY 50 Â· price index",
           "path": [
             {
               "date": "2017-08-23",
@@ -13190,7 +13190,7 @@
       "results": [
         {
           "strategy": "original",
-          "label": "Original equal-weight holdings · buy and hold",
+          "label": "Original equal-weight holdings Â· buy and hold",
           "path": [
             {
               "date": "2022-07-08",
@@ -16087,7 +16087,7 @@
         },
         {
           "strategy": "equal_weight",
-          "label": "Equal weight · periodic",
+          "label": "Equal weight Â· periodic",
           "path": [
             {
               "date": "2022-07-08",
@@ -18984,7 +18984,7 @@
         },
         {
           "strategy": "hrp",
-          "label": "HRP · constrained/projected when needed",
+          "label": "HRP Â· constrained/projected when needed",
           "path": [
             {
               "date": "2022-07-08",
@@ -21899,7 +21899,7 @@
         },
         {
           "strategy": "minimum_variance",
-          "label": "Minimum variance · constrained",
+          "label": "Minimum variance Â· constrained",
           "path": [
             {
               "date": "2022-07-08",
@@ -24814,7 +24814,7 @@
         },
         {
           "strategy": "counterfactual",
-          "label": "Counterfactual · purged historical models",
+          "label": "Counterfactual Â· purged historical models",
           "path": [
             {
               "date": "2022-07-08",
@@ -27885,7 +27885,7 @@
         },
         {
           "strategy": "benchmark",
-          "label": "NIFTY 50 · price index",
+          "label": "NIFTY 50 Â· price index",
           "path": [
             {
               "date": "2022-07-08",
@@ -29522,7 +29522,7 @@
       "results": [
         {
           "strategy": "original",
-          "label": "Original equal-weight holdings · buy and hold",
+          "label": "Original equal-weight holdings Â· buy and hold",
           "path": [
             {
               "date": "2026-11-03",
@@ -30236,7 +30236,7 @@
         },
         {
           "strategy": "equal_weight",
-          "label": "Equal weight · periodic",
+          "label": "Equal weight Â· periodic",
           "path": [
             {
               "date": "2026-11-03",
@@ -30950,7 +30950,7 @@
         },
         {
           "strategy": "hrp",
-          "label": "HRP · constrained/projected when needed",
+          "label": "HRP Â· constrained/projected when needed",
           "path": [
             {
               "date": "2026-11-03",
@@ -31670,7 +31670,7 @@
         },
         {
           "strategy": "minimum_variance",
-          "label": "Minimum variance · constrained",
+          "label": "Minimum variance Â· constrained",
           "path": [
             {
               "date": "2026-11-03",
@@ -32390,7 +32390,7 @@
         },
         {
           "strategy": "counterfactual",
-          "label": "Counterfactual · purged historical models",
+          "label": "Counterfactual Â· purged historical models",
           "path": [
             {
               "date": "2026-11-03",
@@ -33158,7 +33158,7 @@
         },
         {
           "strategy": "benchmark",
-          "label": "NIFTY 50 · price index",
+          "label": "NIFTY 50 Â· price index",
           "path": [
             {
               "date": "2026-11-03",
@@ -33615,7 +33615,7 @@
     "backend/quantech/ml/evaluation.py": "8466481f2563eba940d5fbd74501443012a46d2a962f3b25b3bb0e77038a6acf",
     "backend/quantech/ml/thresholds.py": "10912d8a5dec02076d42d7c7d9180bfebc3f3443eca843497e61c4648d801f82",
     "backend/quantech/risk/metrics.py": "7ff4f6fbe7c60367df9d84500b660a6a3c1b7e8a9ddb64b590aa77ff5e5f6da1",
-    "scripts/build_backtest.py": "2383d7863b2fa833378d7aa954833b8d3f5d099476b12cd8d20161fed6ae4b4a"
+    "scripts/build_backtest.py": "e1dca5b4af6ca3a3a6ca9d6caee82bdc2b4c8daf36f2172e86a6a2282158ef88"
   },
   "library_versions": {
     "numpy": "2.5.5",

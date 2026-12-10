@@ -122,7 +122,7 @@ def backtest_report() -> BacktestReport:
         raise HTTPException(503, detail={"code": "backtest_missing", "message": "Build the offline backtest report first."})
     try:
         with _report_lock:
-            report = _parse_report(path.read_text())
+            report = _parse_report(path.read_text(encoding="utf-8"))
         for source, digest in report.input_hashes.items():
             if not (ROOT / source).exists() or text_sha256(ROOT / source) != digest:
                 raise HTTPException(409, detail={"code": "backtest_stale", "message": "Rebuild backtests for the current inputs and code."})
