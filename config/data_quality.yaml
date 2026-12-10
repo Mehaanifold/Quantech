@@ -1,0 +1,15 @@
+# Reviewed exclusions affect research inputs only. Raw snapshots remain intact.
+excluded_return_series:
+  LIQUIDBEES.NS: "Daily reinvested distributions require a verified total-return series."
+quarantined_prices:
+  GOLDBEES.NS:
+    - "2019-12-19"
+    - "2019-12-20"
+indicator_only:
+  - "^NSEI"
+  - "^NSEBANK"
+  - "^CNXIT"
+  - "^CNXPHARMA"
+  - "^CNXAUTO"
+  - "^CNXENERGY"
+  - "^INDIAVIX"

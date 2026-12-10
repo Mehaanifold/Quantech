@@ -1,0 +1,273 @@
+{
+  "purpose": "Descriptive buy-and-hold equal-weight example over longest complete window",
+  "manifest_sha256": "9939178e3f69675fed0a3ed04f6e4eba56f70ec5ab704e0d92205d5cd090cef6",
+  "quality_policy_sha256": "ba090631e10090e827ac07fbe5db17c9275018bc1fd1fab6ea64e0b0bcecbfae",
+  "start": "2010-01-05",
+  "end": "2019-12-18",
+  "omitted_return_sessions": 1725,
+  "weights": {
+    "GOLDBEES.NS": 0.09090909090909091,
+    "RELIANCE.NS": 0.09090909090909091,
+    "TCS.NS": 0.09090909090909091,
+    "INFY.NS": 0.09090909090909091,
+    "HDFCBANK.NS": 0.09090909090909091,
+    "ICICIBANK.NS": 0.09090909090909091,
+    "SBIN.NS": 0.09090909090909091,
+    "ITC.NS": 0.09090909090909091,
+    "LT.NS": 0.09090909090909091,
+    "SUNPHARMA.NS": 0.09090909090909091,
+    "MARUTI.NS": 0.09090909090909091
+  },
+  "config": {
+    "annualization": 252,
+    "risk_free_annual": 0.0,
+    "confidence": 0.95
+  },
+  "portfolio": {
+    "observations": 2434,
+    "annualized_return": 0.1503381032406088,
+    "annualized_volatility": 0.13877286186563517,
+    "sharpe": 1.078867268711495,
+    "sortino": 1.6009351431169347,
+    "max_drawdown": 0.18224953090152374,
+    "calmar": 0.824902552543974,
+    "historical_var": 0.013947865652281012,
+    "historical_cvar": 0.018491979260687432,
+    "normal_var": 0.013784977216522814,
+    "normal_cvar": 0.01743784726645748
+  },
+  "benchmark_comparison": {
+    "beta": 0.8199186185120972,
+    "jensen_alpha": 0.06786434037096656,
+    "tracking_error": 0.06262722553680326,
+    "information_ratio": 0.7965651639962812,
+    "up_capture": 0.8676421299654942,
+    "down_capture": 0.7955786569145832
+  },
+  "per_asset": {
+    "GOLDBEES.NS": {
+      "observations": 2434,
+      "annualized_return": 0.0760579890413755,
+      "annualized_volatility": 0.1364239510924851,
+      "sharpe": 0.6056715021236048,
+      "sortino": 0.8898858564302448,
+      "max_drawdown": 0.27400085095937254,
+      "calmar": 0.27758303952367286,
+      "historical_var": 0.011877316791738122,
+      "historical_cvar": 0.01835235335483577,
+      "normal_var": 0.013807820160212899,
+      "normal_cvar": 0.01739886064420897
+    },
+    "RELIANCE.NS": {
+      "observations": 2434,
+      "annualized_return": 0.12888490303278566,
+      "annualized_volatility": 0.2626569704834583,
+      "sharpe": 0.5926195310862037,
+      "sortino": 0.8840704246733584,
+      "max_drawdown": 0.3915302091477003,
+      "calmar": 0.32918252543870835,
+      "historical_var": 0.025624358231035455,
+      "historical_cvar": 0.03433639101302581,
+      "normal_var": 0.026597793756335027,
+      "normal_cvar": 0.03351162235356158
+    },
+    "TCS.NS": {
+      "observations": 2434,
+      "annualized_return": 0.22502997647322687,
+      "annualized_volatility": 0.2504115167266709,
+      "sharpe": 0.9356767149805356,
+      "sortino": 1.411754703449722,
+      "max_drawdown": 0.25253523595899574,
+      "calmar": 0.8910834783854285,
+      "historical_var": 0.024202033112181692,
+      "historical_cvar": 0.03329493453092965,
+      "normal_var": 0.025016870823141062,
+      "normal_cvar": 0.03160836657607318
+    },
+    "INFY.NS": {
+      "observations": 2434,
+      "annualized_return": 0.11382813788225454,
+      "annualized_volatility": 0.2693193230109132,
+      "sharpe": 0.5369671407154959,
+      "sortino": 0.7429531486195177,
+      "max_drawdown": 0.3736265019312519,
+      "calmar": 0.30465755853475074,
+      "historical_var": 0.022617283134252614,
+      "historical_cvar": 0.037749161684275175,
+      "normal_var": 0.027331929954494485,
+      "normal_cvar": 0.03442112935320534
+    },
+    "HDFCBANK.NS": {
+      "observations": 2434,
+      "annualized_return": 0.24287250961921458,
+      "annualized_volatility": 0.21103796038050213,
+      "sharpe": 1.1358409524658248,
+      "sortino": 1.7682399873665984,
+      "max_drawdown": 0.2186535319961933,
+      "calmar": 1.1107641728990818,
+      "historical_var": 0.01891369315528461,
+      "historical_cvar": 0.027406307720816835,
+      "normal_var": 0.020915705011948855,
+      "normal_cvar": 0.026470784258059973
+    },
+    "ICICIBANK.NS": {
+      "observations": 2434,
+      "annualized_return": 0.15212984670623242,
+      "annualized_volatility": 0.3207636083140881,
+      "sharpe": 0.6006713403826791,
+      "sortino": 0.9360943607926078,
+      "max_drawdown": 0.5153052930963326,
+      "calmar": 0.2952227519188181,
+      "historical_var": 0.030072146123186764,
+      "historical_cvar": 0.039573902596391694,
+      "normal_var": 0.03247167715729907,
+      "normal_cvar": 0.04091502668664723
+    },
+    "SBIN.NS": {
+      "observations": 2434,
+      "annualized_return": 0.0497788901228049,
+      "annualized_volatility": 0.3331759225905037,
+      "sharpe": 0.30993370457003216,
+      "sortino": 0.47455960681787734,
+      "max_drawdown": 0.5481439196330522,
+      "calmar": 0.09081354064116724,
+      "historical_var": 0.03148192518614813,
+      "historical_cvar": 0.042589816431944316,
+      "normal_var": 0.03411259778609579,
+      "normal_cvar": 0.04288267237148981
+    },
+    "ITC.NS": {
+      "observations": 2434,
+      "annualized_return": 0.14162608784989184,
+      "annualized_volatility": 0.23974522634896148,
+      "sharpe": 0.6728428005128643,
+      "sortino": 0.9717382904353349,
+      "max_drawdown": 0.28449815341373386,
+      "calmar": 0.4978102182755854,
+      "historical_var": 0.022083591779055185,
+      "historical_cvar": 0.03273948221945567,
+      "normal_var": 0.024201328316271246,
+      "normal_cvar": 0.03051205899640141
+    },
+    "LT.NS": {
+      "observations": 2434,
+      "annualized_return": 0.07376922457540736,
+      "annualized_volatility": 0.28579515880018963,
+      "sharpe": 0.39112402061618406,
+      "sortino": 0.593994462797927,
+      "max_drawdown": 0.5459867919465287,
+      "calmar": 0.13511173834884996,
+      "historical_var": 0.026816332316337038,
+      "historical_cvar": 0.03731054332649653,
+      "normal_var": 0.02916938554197686,
+      "normal_cvar": 0.03669227266819572
+    },
+    "SUNPHARMA.NS": {
+      "observations": 2434,
+      "annualized_return": 0.12283835229891293,
+      "annualized_volatility": 0.2942500467882586,
+      "sharpe": 0.5416346707741275,
+      "sortino": 0.7734339689544503,
+      "max_drawdown": 0.6817828689619136,
+      "calmar": 0.1801722482202395,
+      "historical_var": 0.026799600662598885,
+      "historical_cvar": 0.041608654294257856,
+      "normal_var": 0.029856579785439333,
+      "normal_cvar": 0.03760202200414504
+    },
+    "MARUTI.NS": {
+      "observations": 2434,
+      "annualized_return": 0.18186392750281932,
+      "annualized_volatility": 0.2730906610686987,
+      "sharpe": 0.7482528032864006,
+      "sortino": 1.1359801629752795,
+      "max_drawdown": 0.43876507606540005,
+      "calmar": 0.4144904355963637,
+      "historical_var": 0.02464600532959517,
+      "historical_cvar": 0.03602287968009383,
+      "normal_var": 0.027485696201352477,
+      "normal_cvar": 0.03467416722748572
+    }
+  },
+  "contiguous_window_reports": [
+    {
+      "start": "2010-01-05",
+      "end": "2019-12-18",
+      "observations": 2434,
+      "portfolio": {
+        "observations": 2434,
+        "annualized_return": 0.1503381032406088,
+        "annualized_volatility": 0.13877286186563517,
+        "sharpe": 1.078867268711495,
+        "sortino": 1.6009351431169347,
+        "max_drawdown": 0.18224953090152374,
+        "calmar": 0.824902552543974,
+        "historical_var": 0.013947865652281012,
+        "historical_cvar": 0.018491979260687432,
+        "normal_var": 0.013784977216522814,
+        "normal_cvar": 0.01743784726645748
+      },
+      "benchmark_comparison": {
+        "beta": 0.8199186185120972,
+        "jensen_alpha": 0.06786434037096656,
+        "tracking_error": 0.06262722553680326,
+        "information_ratio": 0.7965651639962812,
+        "up_capture": 0.8676421299654942,
+        "down_capture": 0.7955786569145832
+      }
+    },
+    {
+      "start": "2019-12-24",
+      "end": "2025-10-23",
+      "observations": 1444,
+      "portfolio": {
+        "observations": 1444,
+        "annualized_return": 0.18007262330392737,
+        "annualized_volatility": 0.16147493158168086,
+        "sharpe": 1.1072409851354499,
+        "sortino": 1.5229839788909572,
+        "max_drawdown": 0.3445180172354585,
+        "calmar": 0.5226798434197941,
+        "historical_var": 0.013067842756700365,
+        "historical_cvar": 0.023907498633778092,
+        "normal_var": 0.016021902092552543,
+        "normal_cvar": 0.02027235087238013
+      },
+      "benchmark_comparison": {
+        "beta": 0.8440637062413238,
+        "jensen_alpha": 0.054380527387379425,
+        "tracking_error": 0.054821147634547276,
+        "information_ratio": 0.5727028947929255,
+        "up_capture": 0.8788208351677912,
+        "down_capture": 0.8231296931725275
+      }
+    },
+    {
+      "start": "2025-10-28",
+      "end": "2026-12-08",
+      "observations": 274,
+      "portfolio": {
+        "observations": 274,
+        "annualized_return": -0.011953283243425483,
+        "annualized_volatility": 0.13824237592223934,
+        "sharpe": -0.018142491777688355,
+        "sortino": -0.02588856675178544,
+        "max_drawdown": 0.1787188220150444,
+        "calmar": -0.0668831805662823,
+        "historical_var": 0.013135938268925841,
+        "historical_cvar": 0.0185657052139435,
+        "normal_var": 0.014334080045332227,
+        "normal_cvar": 0.017972986297241183
+      },
+      "benchmark_comparison": {
+        "beta": 0.8996990933067286,
+        "jensen_alpha": -0.01064966022002606,
+        "tracking_error": 0.05325718080808653,
+        "information_ratio": -0.2170093815258847,
+        "up_capture": 0.902478861536775,
+        "down_capture": 0.9151470270960058
+      }
+    }
+  ],
+  "normal_tail_caveat": "Gaussian estimates can understate heavy tails"
+}
