@@ -18,111 +18,111 @@
   "timings": [
     {
       "endpoint": "health",
-      "seconds": 0.020843799999965995
+      "seconds": 0.022140099999887752
     },
     {
       "endpoint": "ready",
-      "seconds": 0.07391439999992144
+      "seconds": 0.07123580000006768
     },
     {
       "endpoint": "data/validation",
-      "seconds": 0.00968420000003789
+      "seconds": 0.009300500000108514
     },
     {
       "endpoint": "risk/report",
-      "seconds": 0.005646300000080373
+      "seconds": 0.005905199999915567
     },
     {
       "endpoint": "model/status",
-      "seconds": 0.010211100000105944
+      "seconds": 0.008938300000181698
     },
     {
       "endpoint": "model/shap-global",
-      "seconds": 0.009309499999972104
+      "seconds": 0.0088925999998537
     },
     {
       "endpoint": "allocation/options",
-      "seconds": 0.12693650000005618
+      "seconds": 0.12128950000010263
     },
     {
       "endpoint": "backtest/report",
-      "seconds": 0.023181499999964217
+      "seconds": 0.022538799999892944
     },
     {
       "endpoint": "research/options",
-      "seconds": 0.0435287000000244
+      "seconds": 0.0339496000001418
     },
     {
       "endpoint": "market/regimes",
-      "seconds": 0.030835000000024593
+      "seconds": 0.013996099999985745
     },
     {
       "endpoint": "governance/status",
-      "seconds": 0.07381680000003144
+      "seconds": 0.06866600000012113
     },
     {
       "endpoint": "portfolio/liquidity",
       "call": "first",
-      "seconds": 0.08464969999999994
+      "seconds": 0.07685659999992822
     },
     {
       "endpoint": "portfolio/liquidity",
       "call": "warm",
-      "seconds": 0.06582949999983612
+      "seconds": 0.05609099999992395
     },
     {
       "endpoint": "stress/sectors",
       "call": "first",
-      "seconds": 0.10839009999995142
+      "seconds": 0.11097130000007382
     },
     {
       "endpoint": "stress/sectors",
       "call": "warm",
-      "seconds": 0.11627449999991768
+      "seconds": 0.12626380000006066
     },
     {
       "endpoint": "portfolio/simulate",
       "call": "first",
-      "seconds": 0.10918360000005123
+      "seconds": 0.10576520000017808
     },
     {
       "endpoint": "portfolio/simulate",
       "call": "warm",
-      "seconds": 0.10586570000009488
+      "seconds": 0.10156800000004296
     },
     {
       "endpoint": "portfolio/replay",
       "call": "first",
-      "seconds": 0.07648199999994176
+      "seconds": 0.07491819999995641
     },
     {
       "endpoint": "portfolio/replay",
       "call": "warm",
-      "seconds": 0.08055530000001454
+      "seconds": 0.08483189999992646
     },
     {
       "endpoint": "portfolio/recommend",
       "call": "first",
-      "seconds": 0.15902729999993426
+      "seconds": 0.16187790000003588
     },
     {
       "endpoint": "portfolio/recommend",
       "call": "warm",
-      "seconds": 0.20764770000005228
+      "seconds": 0.19511039999997593
     },
     {
       "endpoint": "portfolio/counterfactual",
       "call": "first",
-      "seconds": 0.5600202000000536
+      "seconds": 0.5669553000000178
     },
     {
       "endpoint": "portfolio/counterfactual",
       "call": "warm",
-      "seconds": 0.28592219999995905
+      "seconds": 0.28232509999998
     },
     {
       "endpoint": "portfolio/classify",
-      "seconds": 0.16017569999985426
+      "seconds": 0.16604149999989204
     }
   ],
   "comparison": "relative 1e-6, absolute 1e-8; exact keys, text and ordering",

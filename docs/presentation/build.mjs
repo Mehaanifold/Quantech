@@ -14,6 +14,7 @@ const { defineLayoutSlot, fillLayoutSlot, addSlideNumber } = await load(path.joi
 const { finalizePresentation, resolvePresentationFont, makeSpeakerNotesParagraphs } = await load(path.join(skill, 'container_tools/artifact_tool_utils.mjs'));
 const read = async p => JSON.parse(await fs.readFile(path.join(root, p), 'utf8'));
 const results = await read('artifacts/release/results.json');
+const validation = await read('artifacts/validation_report.json');
 const report = await read('artifacts/backtest/report.json');
 const p = Presentation.create({ slideSize: { width: 1280, height: 720 } });
 const font = resolvePresentationFont();
@@ -72,9 +73,9 @@ function paragraphs(s,items,x=64,y=220,w=1120,step=100){
 {
  const s=slide('Offline evidence meets live controls','Research is built ahead of time. The serving API does not retrain or download market prices.','docs/ARCHITECTURE.md; backend/quantech; docker-compose.yml',['Explain the distinct build-time and request-time paths.','Readiness checks integrity. Live governance evaluates freshness and trust separately.']);
  const nodes=[['Reviewed inputs','Prices, calendars, turnover\nand source fingerprints'],['Research engines','Risk, ML, allocations,\nbacktests and regimes'],['Typed workspace','FastAPI contracts and\nReact portfolio analysis']];
- nodes.forEach((v,i)=>{let x=64+i*400;box(s,'Node '+i,'',x,250,350,190,17,C.text,false,C.white);box(s,'Panel heading '+i,v[0],x+22,274,308,43,22,C.ink,true);box(s,'Node detail '+i,v[1],x+22,342,308,80,17);if(i<2)box(s,'Flow '+i,'→',x+359,314,36,70,28,C.ink);});
+ nodes.forEach((v,i)=>{let x=64+i*400;box(s,'Node '+i,'',x,250,350,190,17,C.text,false,C.white);box(s,'Panel heading '+i,v[0],x+22,274,308,43,22,C.ink,true);box(s,'Node detail '+i,v[1],x+22,342,308,80,17);if(i<2)box(s,'Flow '+i,'â†’',x+359,314,36,70,28,C.ink);});
  box(s,'Governance band','Governance: exposure limits, coverage, source age and model trust',64,488,1152,70,22,C.ink,true);
- box(s,'Delivery note','Compiled Nginx frontend → private API → frozen, fingerprinted artifacts',64,570,1152,45,17,C.muted);
+ box(s,'Delivery note','Compiled Nginx frontend â†’ private API â†’ frozen, fingerprinted artifacts',64,570,1152,45,17,C.muted);
 }
 {
  const s=slide('Coverage sets the research boundary','Historical gaps are retained. Large synthetic row counts do not create independent market episodes.','docs/MODEL_CARD.md; artifacts/classifier/metadata.json; artifacts/turnover.json',['The classifier dataset contains 300 capped synthetic portfolios over 395 feature dates.','Liquid BeES is excluded pending distribution-aware total returns. Universe selection and retrospective revisions remain limitations.']);
@@ -83,8 +84,7 @@ function paragraphs(s,items,x=64,y=220,w=1120,step=100){
 }
 {
  const s=slide('Baselines challenge the tree classifier','Logistic regression leads purged validation. Persistence leads the later holdout.','artifacts/model_comparison.json; artifacts/validation_report.json; docs/MODEL_CARD.md',['These are macro F1 scores for relative forward-volatility classes, not loss predictions or trading returns.','The shipped LightGBM is an experimental integration prototype. Probabilities are uncalibrated and production approval is false.']);
- const holdout=[0.468080,0.370518,0.462362,0.424888,0.434342];
- table(s,[['Model','Purged mean F1','Later holdout F1'],...results.model_comparison.map((r,i)=>[r.model,r.macro_f1_mean.toFixed(4),holdout[i].toFixed(4)])],[510,321,321],215,355);
+ table(s,[['Model','Purged mean F1','Later holdout F1'],...results.model_comparison.map(r=>[r.model,r.macro_f1_mean.toFixed(4),validation.holdout[r.model].macro_f1.toFixed(4)])],[510,321,321],215,355);
  box(s,'Model caution','Tree SHAP explains raw model margins. It does not establish causal drivers.',64,585,1152,42,17,C.ink);
 }
 {
@@ -94,7 +94,7 @@ function paragraphs(s,items,x=64,y=220,w=1120,step=100){
 {
  const s=slide('Strategy evidence spans three windows','227 daily returns across separate quality windows limit conclusions about optimizer performance.','artifacts/backtest/report.json; artifacts/release/strategy_results.csv',['Use the companion result CSV for all per-strategy metrics, costs and turnover.','Signals use prior information and execute later. Net results include configured 15 bps trading costs.','Do not concatenate gaps or claim a strategy winner. The final 25-return window is particularly short.']);
  table(s,[['Independent window','Start','End','Returns'],...report.episodes.map(e=>[e.id,e.start,e.end,String(e.observations)])],[330,290,290,242],235,260);
- box(s,'Execution detail','Past-only decisions • later execution • turnover costs • uncertainty by window'.replaceAll(' • ','   /   '),64,536,1152,75,20,C.ink);
+ box(s,'Execution detail','Past-only decisions â€¢ later execution â€¢ turnover costs â€¢ uncertainty by window'.replaceAll(' â€¢ ','   /   '),64,536,1152,75,20,C.ink);
 }
 {
  const l=results.portfolio_example.liquidity;
@@ -119,7 +119,7 @@ function paragraphs(s,items,x=64,y=220,w=1120,step=100){
  paragraphs(s,[['Exposure and coverage','Check single-asset, sector and concentration limits and held-asset data availability.'],['Data and model trust','Display snapshot dates, source gaps, uncalibrated probabilities and baseline comparisons.'],['Traceable decisions','Return policy and evidence fingerprints with structured findings and operation eligibility.']],64,220,1120,120);
 }
 {
- const s=slide('Reproduce, deploy and review the limits','Phase 10 packages the research demo. Production model approval remains a separate research gate.','docs/REPRODUCIBILITY.md; docs/DEPLOYMENT.md; docs/PROGRESS.md',['Demonstrate python scripts/verify_release.py, then the Docker Compose production setup.','The clean-checkout historical rebuild and serving checks have different scopes. Original ingestion and initial training refresh still need reviewed source material.','Next research gates: calibration and selection, untouched final evaluation, debt total returns, calendar/universe reconciliation and liquidity impact validation.']);
+ const s=slide('Reproduce, deploy and review the limits','Phase 10 packages the demo. Production approval remains a separate research gate.','docs/REPRODUCIBILITY.md; docs/DEPLOYMENT.md; docs/PROGRESS.md',['Demonstrate python scripts/verify_release.py, then the Docker Compose production setup.','The clean-checkout historical rebuild and serving checks have different scopes. Original ingestion and initial training refresh still need reviewed source material.','Next research gates: calibration and selection, untouched final evaluation, debt total returns, calendar/universe reconciliation and liquidity impact validation.']);
  paragraphs(s,[['Reproduce','Locked dependencies, frozen evidence, integrity checks and deterministic API examples.'],['Deploy the private demo','Compiled Nginx frontend, internal API, read-only roots and integrity readiness.'],['Keep research gates open','Calibration, untouched evaluation, debt returns, historical universe and execution validation.']],64,220,1120,120);
 }
 const out=path.join(root,'docs/presentation'); const stage=path.join(root,'.presentation-build');
@@ -129,10 +129,11 @@ for(const [i,s] of p.slides.items.entries()){
  const img=await p.export({slide:s,format:'png',scale:1});
  await fs.writeFile(path.join(stage,`slide-${String(i+1).padStart(2,'0')}.png`),new Uint8Array(await img.arrayBuffer()));
 }
+const outputName=process.env.PRESENTATION_OUTPUT || 'QUANTECH.pptx';
 const candidate=path.join(stage,'candidate.pptx');await(await PresentationFile.exportPptx(p)).save(candidate);
-const result=await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:path.join(out,'QUANTECH.pptx'),pythonExecutable:process.env.RUNTIME_PYTHON,
+const result=await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:path.join(out,outputName),pythonExecutable:process.env.RUNTIME_PYTHON,
  integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),
  layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),
  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--cover-role','cover',...[4,5,7,8,9,10].flatMap(n=>['--require-native-table-slide',String(n)])],
- requiredNativeTableOwnerSlides:[4,5,7,8,9,10],fontPolicy:{basis:'design',families:[font]},verifyArtifactToolImport:true,receiptPath:path.join(stage,'validation.json')});
+ requiredNativeTableOwnerSlides:[4,5,7,8,9,10],fontPolicy:{basis:'design',families:[font]},verifyArtifactToolImport:true,receiptPath:path.join(stage,outputName+'.validation.json')});
 console.log(JSON.stringify({finalPath:result.finalPath,slides:p.slides.items.length,bytes:result.byteCount}));

@@ -101,7 +101,7 @@
   },
   {
     "title": "Reproduce, deploy and review the limits",
-    "subtitle": "Phase 10 packages the research demo. Production model approval remains a separate research gate.",
+    "subtitle": "Phase 10 packages the demo. Production approval remains a separate research gate.",
     "source": "docs/REPRODUCIBILITY.md; docs/DEPLOYMENT.md; docs/PROGRESS.md",
     "cues": [
       "Demonstrate python scripts/verify_release.py, then the Docker Compose production setup.",

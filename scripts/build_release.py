@@ -22,7 +22,7 @@ def main() -> None:
              "cost_inr": r["total_cost_inr"], "turnover": r["total_turnover"]}
             for e in report["episodes"] for r in e["results"]]
     with (folder / "strategy_results.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     liquidity = read("contracts/liquidity.json")
