@@ -17,3 +17,5 @@ Opening the PPTX requires no authoring runtime. Rebuilding it uses the bundled C
 Run `node docs/presentation/build.mjs` from the repository root using the bundled Node executable. The finalizer will refuse to overwrite an existing deck. Preserve the reviewed output and set `PRESENTATION_OUTPUT` to a new `.pptx` filename, or build in a separate checkout. Private renders and validation receipts go into the ignored `.presentation-build` directory. Recheck the source figures and every rendered slide after any evidence or wording change.
 
 The presentation is a research-project review, not an investor pitch or production approval.
+
+The deck records the Phase 10 prototype release. The subsequent [calibration research](../CALIBRATION_AND_FINAL_EVALUATION.md) introduces a separate candidate and a pending prospective protocol; it does not replace the prototype described in the deck.

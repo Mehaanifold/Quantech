@@ -51,3 +51,7 @@ Classifier probabilities are uncalibrated. Classical point forecasts have no cla
 Latest-session features are complete through 9 December 2026 following 28 official-source price repairs. The API serves that explicitly dated snapshot with Tree SHAP explanations. The final model uses labels realized through 4 December 2026. Its current prediction and SHAP display are excluded from evaluation score tables. Source revisions and retrospective universe choices remain disclosed.
 
 The development bundle and dataset are local generated files. Deployment uses native LightGBM text, a reviewed 320-session price panel and versioned metadata. Rebuild these from the identified cache. The API loads the committed native model and remains offline.
+
+## Calibration research follow-up
+
+A separate calibrated logistic candidate now uses nested chronological base/calibration splits and development-only log-loss selection. It remains experimental, with weaker reused-audit log loss and no untouched final score. The LightGBM prototype described above retains its original model and Tree SHAP behavior. See [calibration and prospective evaluation](CALIBRATION_AND_FINAL_EVALUATION.md) for complete measured evidence and the frozen future protocol.

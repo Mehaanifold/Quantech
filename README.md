@@ -2,7 +2,7 @@
 
 Indian-market portfolio risk research with an offline FastAPI service and React dashboard. Enter INR holdings, quantities and marks, weights/capital, or a CSV portfolio, then inspect risk, liquidity, sector stress, experimental volatility classification, constrained allocation and historical research evidence.
 
-The frozen price snapshot ends **9 December 2026**; turnover ends **8 December 2026**. This is a research demo. The LightGBM classifier is experimental, uncalibrated and **not production approved**. The numbered implementation workflow is complete through Phase 10; scientific and operational approval gates remain open.
+The frozen price snapshot ends **9 December 2026**; turnover ends **8 December 2026**. This is a research demo. The legacy LightGBM classifier is experimental, uncalibrated and **not production approved**. A separate calibrated logistic research candidate is available; its prospective final evaluation remains pending new labels. The numbered implementation workflow is complete through Phase 10; scientific and operational approval gates remain open.
 
 ## Quickstart
 
@@ -49,6 +49,12 @@ Open [the production dashboard](http://127.0.0.1:8080). The frontend is compiled
 [Generated release results](artifacts/release/RESULTS.md) include full per-strategy CSV values, a real-data illustrative liquidity/sector example, model comparisons and simulation/replay results. Logistic regression leads the purged mean macro F1; persistence leads the later holdout. The saved strategy study contains **227 returns in three independent windows**, with substantial historical gaps. It does not establish an optimizer winner or investable outperformance. Saved backtests use their own recorded portfolio, independent of holdings entered in the page.
 
 [Release validation](docs/RELEASE_VALIDATION.md) records the checks performed. [Reproduction instructions](docs/REPRODUCIBILITY.md) distinguish offline serving, full historical report regeneration and source-dependent ingestion/training refresh. Source age uses the real server clock, so frozen evidence will become stale. Integrity readiness is not a model or investment approval.
+
+## Calibration and prospective research
+
+[Calibration results](artifacts/calibration/RESULTS.md) compare identity, temperature and temperature/class-bias methods under chronological purged validation. Development log loss improved for the selected logistic candidate; improvement did not hold reliably on the reused later audit. The dashboard and API expose this separate candidate without replacing the recorded Tree SHAP/counterfactual model.
+
+The [locked final-test protocol](docs/CALIBRATION_AND_FINAL_EVALUATION.md) requires 126 future feature sessions after 11 December 2026 and their twenty-session forward labels. Every existing labeled period had already been used, so an untouched final score cannot be produced from this snapshot. `python scripts/prospective_validation.py evaluate` reports the current pending status.
 
 ## Documentation and presentation
 

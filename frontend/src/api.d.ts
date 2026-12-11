@@ -378,6 +378,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/model/calibration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Calibration Status */
+        get: operations["calibration_status_model_calibration_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portfolio/classify-calibrated": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Classify Calibrated */
+        post: operations["classify_calibrated_portfolio_classify_calibrated_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -696,6 +730,119 @@ export interface components {
             up_capture: number | null;
             /** Down Capture */
             down_capture: number | null;
+        };
+        /** CalibratedClassification */
+        CalibratedClassification: {
+            /** Version */
+            version: string;
+            /** Model Name */
+            model_name: string;
+            /** As Of */
+            as_of: string;
+            /** Tier */
+            tier: string;
+            /** Probabilities */
+            probabilities: {
+                [key: string]: number;
+            };
+            /** Uncalibrated Probabilities */
+            uncalibrated_probabilities: {
+                [key: string]: number;
+            };
+            /** Volatility Cutoffs */
+            volatility_cutoffs: number[];
+            /** Calibration Method */
+            calibration_method: string;
+            /** Features */
+            features: {
+                [key: string]: number;
+            };
+            /**
+             * Experimental
+             * @default true
+             */
+            experimental: boolean;
+            /**
+             * Production Approved
+             * @default false
+             */
+            production_approved: boolean;
+            /** Scope */
+            scope: string;
+        };
+        /** CalibrationComparison */
+        CalibrationComparison: {
+            /** Date Weighted Log Loss */
+            date_weighted_log_loss: number;
+            /** Date Weighted Brier */
+            date_weighted_brier: number;
+            /** Macro F1 */
+            macro_f1: number;
+            /** Classwise Ece */
+            classwise_ece: number;
+            /** Model */
+            model: string;
+            /** Method */
+            method: string;
+        };
+        /** CalibrationMetrics */
+        CalibrationMetrics: {
+            /** Date Weighted Log Loss */
+            date_weighted_log_loss: number;
+            /** Date Weighted Brier */
+            date_weighted_brier: number;
+            /** Macro F1 */
+            macro_f1: number;
+            /** Classwise Ece */
+            classwise_ece: number;
+        };
+        /** CalibrationStatus */
+        CalibrationStatus: {
+            /** Version */
+            version: string;
+            /** As Of */
+            as_of: string;
+            /** Model Name */
+            model_name: string;
+            /** Calibration Method */
+            calibration_method: string;
+            /**
+             * Experimental
+             * @default true
+             */
+            experimental: boolean;
+            /**
+             * Production Approved
+             * @default false
+             */
+            production_approved: boolean;
+            /** Base Training */
+            base_training: {
+                [key: string]: unknown;
+            };
+            /** Calibration Data */
+            calibration_data: {
+                [key: string]: unknown;
+            };
+            /** Volatility Cutoffs */
+            volatility_cutoffs: number[];
+            selection: components["schemas"]["CalibrationComparison"];
+            /** Comparison */
+            comparison: components["schemas"]["CalibrationComparison"][];
+            /** Retrospective Audit Status */
+            retrospective_audit_status: string;
+            audit_identity: components["schemas"]["CalibrationMetrics"];
+            audit_calibrated: components["schemas"]["CalibrationMetrics"];
+            /** Paired Uncertainty */
+            paired_uncertainty: {
+                [key: string]: unknown;
+            };
+            /** Final Evaluation */
+            final_evaluation: {
+                [key: string]: unknown;
+            };
+            /** Limitations */
+            limitations: string[];
         };
         /** Classification */
         Classification: {
@@ -2838,6 +2985,65 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GovernanceAssessment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    calibration_status_model_calibration_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalibrationStatus"];
+                };
+            };
+        };
+    };
+    classify_calibrated_portfolio_classify_calibrated_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Quantech-Governance-Mode"?: ("advisory" | "enforce") | null;
+                "X-Quantech-Governance-Profile"?: ("standard" | "conservative") | null;
+                "X-Quantech-Require-Production-Model"?: boolean;
+                "X-Quantech-Portfolio-Date"?: string | null;
+                "X-Quantech-Portfolio-Snapshot"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassifyRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalibratedClassification"];
                 };
             };
             /** @description Validation Error */

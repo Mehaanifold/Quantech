@@ -28,3 +28,7 @@ The release manifest fingerprints serving artifacts, configuration and scientifi
 Prices, liquidity turnover, scenario mappings and user valuations have separate dates and assumptions. Missing held-asset inputs remain unknown or block whole-portfolio calculations. Numerical risk uses contiguous eligible windows, ML uses date-grouped purged validation and historical strategies apply later execution with costs. The saved strategy portfolio does not inherit manually entered holdings.
 
 Development uses Vite on 5173 with a proxy to FastAPI on 8000. Deployment uses a compiled frontend and Nginx on loopback port 8080, with an internal API service and no database. Root filesystems are read-only; temporary native-library caches use `/tmp`. See [DEPLOYMENT.md](DEPLOYMENT.md) for operations and [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the limits of reproduction.
+
+## Independent calibration research
+
+A separate portable logistic candidate and chronological calibration report live under `artifacts/calibration`. The API validates their source fingerprints and frozen prospective protocol before serving `/model/calibration` and `/portfolio/classify-calibrated`. The dashboard distinguishes that candidate from the original Tree SHAP/counterfactual model. The prospective capture/scoring commands operate on later reviewed panels and pre-outcome Git records; no existing-history split is relabeled as an untouched final test. See [CALIBRATION_AND_FINAL_EVALUATION.md](CALIBRATION_AND_FINAL_EVALUATION.md).

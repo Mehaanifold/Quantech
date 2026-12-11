@@ -18,6 +18,7 @@ from quantech.api.portfolios import router as portfolios_router
 from quantech.api.phase8 import router as phase8_router
 from quantech.api.governance import router as governance_router
 from quantech.release import verify_bundle
+from quantech.api.calibration import router as calibration_router
 
 
 class Health(BaseModel):
@@ -39,6 +40,7 @@ app.include_router(backtest_router)
 app.include_router(portfolios_router)
 app.include_router(phase8_router)
 app.include_router(governance_router)
+app.include_router(calibration_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -96,6 +98,12 @@ def export_contracts() -> None:
     (folder / "portfolio_entry_options.json").write_text(entry_options().model_dump_json(indent=2), encoding="utf-8")
     from quantech.api.phase8 import research_options
     (folder / "research_options.json").write_text(research_options().model_dump_json(indent=2), encoding="utf-8")
+    from quantech.api.calibration import calibration_status, classify_calibrated
+    from quantech.api.classifier import ClassifyRequest
+    metadata = json.loads((source / "metadata.json").read_text())
+    (folder / "calibration_status.json").write_text(calibration_status().model_dump_json(indent=2), encoding="utf-8")
+    (folder / "classify_calibrated.json").write_text(classify_calibrated(
+        ClassifyRequest(weights=metadata["example_weights"])).model_dump_json(indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

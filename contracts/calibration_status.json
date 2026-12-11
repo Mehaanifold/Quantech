@@ -1,0 +1,132 @@
+{
+  "version": "calibrated-research-v1",
+  "as_of": "2026-12-09",
+  "model_name": "Logistic regression",
+  "calibration_method": "temperature_bias",
+  "experimental": true,
+  "production_approved": false,
+  "base_training": {
+    "rows": 86400,
+    "dates": 288,
+    "feature_start": "2011-01-10",
+    "feature_end": "2022-06-23",
+    "labels_through": "2022-07-21"
+  },
+  "calibration_data": {
+    "rows": 29700,
+    "dates": 99,
+    "feature_start": "2022-08-29",
+    "feature_end": "2026-11-05",
+    "labels_through": "2026-12-04"
+  },
+  "volatility_cutoffs": [
+    0.12072925422663365,
+    0.1664692526925371
+  ],
+  "selection": {
+    "date_weighted_log_loss": 0.778622601884909,
+    "date_weighted_brier": 0.4424488935545939,
+    "macro_f1": 0.4397766094123586,
+    "classwise_ece": 0.07189981320006951,
+    "model": "Logistic regression",
+    "method": "temperature_bias"
+  },
+  "comparison": [
+    {
+      "date_weighted_log_loss": 0.8896103619911413,
+      "date_weighted_brier": 0.4768326707921055,
+      "macro_f1": 0.4788131149274934,
+      "classwise_ece": 0.11153962298601806,
+      "model": "Logistic regression",
+      "method": "identity"
+    },
+    {
+      "date_weighted_log_loss": 0.7869094399301764,
+      "date_weighted_brier": 0.4475538471108725,
+      "macro_f1": 0.4788131149274934,
+      "classwise_ece": 0.07520820701168557,
+      "model": "Logistic regression",
+      "method": "temperature"
+    },
+    {
+      "date_weighted_log_loss": 0.778622601884909,
+      "date_weighted_brier": 0.4424488935545939,
+      "macro_f1": 0.4397766094123586,
+      "classwise_ece": 0.07189981320006951,
+      "model": "Logistic regression",
+      "method": "temperature_bias"
+    },
+    {
+      "date_weighted_log_loss": 1.1284010073252253,
+      "date_weighted_brier": 0.5952191099271932,
+      "macro_f1": 0.43906953040853375,
+      "classwise_ece": 0.1752967472205594,
+      "model": "LightGBM",
+      "method": "identity"
+    },
+    {
+      "date_weighted_log_loss": 1.0031022805286496,
+      "date_weighted_brier": 0.5879619354863497,
+      "macro_f1": 0.43906953040853375,
+      "classwise_ece": 0.1612572808346408,
+      "model": "LightGBM",
+      "method": "temperature"
+    },
+    {
+      "date_weighted_log_loss": 0.8663862509869963,
+      "date_weighted_brier": 0.5032287085683012,
+      "macro_f1": 0.36476834047270895,
+      "classwise_ece": 0.10723832278604788,
+      "model": "LightGBM",
+      "method": "temperature_bias"
+    }
+  ],
+  "retrospective_audit_status": "reused_retrospective_audit_not_untouched",
+  "audit_identity": {
+    "date_weighted_log_loss": 0.6233322339306233,
+    "date_weighted_brier": 0.34795429997270644,
+    "macro_f1": 0.4269507548455458,
+    "classwise_ece": 0.06362653292271658
+  },
+  "audit_calibrated": {
+    "date_weighted_log_loss": 0.6285475530472067,
+    "date_weighted_brier": 0.34773808798303,
+    "macro_f1": 0.4251979227775126,
+    "classwise_ece": 0.08866104189786206
+  },
+  "paired_uncertainty": {
+    "measure": "calibrated minus same-base identity; negative favors calibration",
+    "method": "paired moving blocks of feature dates, stratified by contiguous quality episode",
+    "block_feature_dates": 4,
+    "samples": 500,
+    "episodes": 3,
+    "date_count": 79,
+    "intervals_95": {
+      "log_loss": [
+        -0.04180570211523961,
+        0.0387028643002534
+      ],
+      "brier": [
+        -0.021269748342819427,
+        0.01490306353416218
+      ]
+    }
+  },
+  "final_evaluation": {
+    "status": "pending_new_prospective_labels",
+    "untouched": false,
+    "score": null,
+    "reason": "All existing labeled dates were already evaluated and then used by the legacy final model. They cannot become untouched by resplitting.",
+    "locked_at_utc": "2026-12-11T06:00:50.152461+00:00",
+    "feature_dates_after": "2026-12-11",
+    "required_feature_sessions": 126
+  },
+  "limitations": [
+    "All historical scores reuse previously inspected market episodes.",
+    "Selection is from development folds only, by equal-fold mean date-weighted log loss.",
+    "Calibration rows share market episodes; probability reliability under future shifts is not established.",
+    "Class thresholds are fitted only to each base-training partition and remain fixed through its calibration and test.",
+    "The new research candidate is separate from the legacy Tree SHAP/counterfactual prototype and historical strategy study.",
+    "Temperature and bias calibration may change class rankings and macro F1. Better log loss does not guarantee better classification or investing outcomes."
+  ]
+}

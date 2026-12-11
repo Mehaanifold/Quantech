@@ -93,7 +93,7 @@ The evidence is retrospective temporal out-of-sample research, not an untouched 
 
 ## Phase 7 portfolio entry and shared dashboard
 
-Added stateless manual INR values, quantity × user-supplied INR mark, and weight/capital entry with Decimal normalization and provenance-bearing canonical portfolio snapshots. Added strict UTF-8 CSV import, three templates, review/apply/edit/clear controls and atomic row-level validation. Inputs reject duplicate/unknown tickers, invalid/nonfinite values, mixed schemas and oversized files.
+Added stateless manual INR values, quantity Ã— user-supplied INR mark, and weight/capital entry with Decimal normalization and provenance-bearing canonical portfolio snapshots. Added strict UTF-8 CSV import, three templates, review/apply/edit/clear controls and atomic row-level validation. Inputs reject duplicate/unknown tickers, invalid/nonfinite values, mixed schemas and oversized files.
 
 One applied portfolio now supplies positions, weights, valuation date and capital to current risk, classification/SHAP, allocation/counterfactual, liquidity and sector analysis. Reapplying a changed portfolio clears previous results. Draft edits preserve the applied state. Missing model sleeves and unsupported dates retain all holdings and disable the affected whole-portfolio tools. User valuations remain unverified, saved backtests remain independent and portfolios are held only in page-session memory.
 
@@ -103,7 +103,7 @@ Three major phases remain after this Phase 7 entry deliverable: Phase 8 simulati
 
 Added seeded Ledoit-Wolf log-Gaussian and joint moving-block simulations with explicit log-drift assumptions, horizon loss/target frequencies, Monte Carlo sampling intervals, terminal tails, drawdowns and INR percentile bands. Missing held-asset history rejects the full estimation window. Controlled distribution tests verify quantiles, dependence, tail differences and deterministic seeding.
 
-Added exact cached historical event replays with buy-and-hold drift, per-holding attribution and benchmark comparison. Registry coverage includes explicit unavailable 2008 history. The equal-value COVID example returns approximately −32.523%; actual results and source hashes are retained.
+Added exact cached historical event replays with buy-and-hold drift, per-holding attribution and benchmark comparison. Registry coverage includes explicit unavailable 2008 history. The equal-value COVID example returns approximately âˆ’32.523%; actual results and source hashes are retained.
 
 Added a three-state diagonal Gaussian HMM, segmented past-only fitting, calendar-anchored refits and forward-filtered market probabilities, with explicit rule fallback and unavailable-feature states. Future-data tests verify unchanged earlier filtered outputs. The frozen two-year artifact contains 502 HMM-filtered points and two unavailable observations. Numerical versions and input/code fingerprints support reproduction.
 
@@ -124,3 +124,9 @@ Completed offline bundle integrity verification and deterministic serving compar
 Added integrity readiness with tamper/malformed-bundle coverage, digest-pinned non-root production images, a compiled Nginx frontend and internal API proxy, read-only runtime roots, health dependencies and CI production API/browser checks. Added deployment/rollback and reproduction runbooks, current architecture, limitations, technical write-up and reviewer demo. Prepared an editable 12-slide presentation with an actual dashboard screenshot, native tables, citations and speaker notes.
 
 No numbered implementation phases remain. Open research gates are unchanged: calibration/model selection, untouched final evaluation, debt total-return verification, historical universe/calendar reconciliation and liquidity/impact validation. Public hosting and production approval are not implied by completion of the research implementation.
+
+## Research follow-up: calibration and prospective final evaluation
+
+Completed six-fold purged chronological calibration research across logistic regression/LightGBM and three probability maps, with training-only cutoffs, disjoint calibration tails, date-weighted proper scores, reliability bins and paired date-block uncertainty. Development log-loss selection chose logistic regression with temperature/class-bias calibration. The reused later audit shows slightly worse log loss and macro F1; no production promotion is supported. A separate portable candidate is integrated into the API/dashboard, preserving the original Tree SHAP, counterfactual and saved strategy models.
+
+Audited the old holdout: all available labeled periods were previously scored and subsequently included in training, so no existing-history partition is untouched. Locked a prospective model/protocol on 11 December 2026 and implemented same-day prediction capture, pre-outcome Git checks, source/calendar review, complete date/portfolio coverage and one-time final scoring. The required 126 future feature sessions and twenty-session label horizon are not present. Actual untouched final evaluation is **pending unavailable future observations**, with no reported final score. No numbered implementation phases were added; data and operational research gates remain explicit.

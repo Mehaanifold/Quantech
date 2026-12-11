@@ -1,0 +1,10 @@
+{
+  "status": "pending_review",
+  "calendar_status": "pending_official_session_verification",
+  "panel_sha256": "REPLACE_WITH_NORMALIZED_TEXT_SHA256_OF_REVIEWED_PANEL",
+  "reviewed_by": "REPLACE_WITH_ACTUAL_REVIEWER",
+  "reviewed_at_utc": "REPLACE_WITH_ACTUAL_TIMEZONE_AWARE_TIMESTAMP",
+  "source_url": "REPLACE_WITH_ACTUAL_SOURCE_URL",
+  "source_snapshot_id": "REPLACE_WITH_RETAINED_SOURCE_SNAPSHOT_ID",
+  "new_sessions": []
+}

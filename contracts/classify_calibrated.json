@@ -1,0 +1,37 @@
+{
+  "version": "calibrated-research-v1",
+  "model_name": "Logistic regression",
+  "as_of": "2026-12-09",
+  "tier": "Low",
+  "probabilities": {
+    "Low": 0.7386558121708362,
+    "Medium": 0.21355435411722518,
+    "High": 0.04778983371193858
+  },
+  "uncalibrated_probabilities": {
+    "Low": 0.6591156257564532,
+    "Medium": 0.26385853247590363,
+    "High": 0.0770258417676431
+  },
+  "volatility_cutoffs": [
+    0.12072925422663365,
+    0.1664692526925371
+  ],
+  "calibration_method": "temperature_bias",
+  "features": {
+    "beta_60": 0.8606223410698877,
+    "correlation_60": 0.23272755782865967,
+    "hhi": 0.09090909090909091,
+    "top3": 0.2727272727272727,
+    "vol_20": 0.1476951190574149,
+    "vol_60": 0.14592937026390385,
+    "drawdown_252": -0.039224985272847235,
+    "skew_60": 0.4507170586628058,
+    "kurtosis_60": -0.029720087316184838,
+    "vix": 14.449999809265137,
+    "vix_change_20": -0.17049370000121533
+  },
+  "experimental": true,
+  "production_approved": false,
+  "scope": "Separate research candidate. Legacy Tree SHAP/counterfactuals and saved strategy evidence use their recorded models. Final prospective evaluation is pending."
+}

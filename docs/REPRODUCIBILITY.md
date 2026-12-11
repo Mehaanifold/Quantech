@@ -47,3 +47,7 @@ git diff --exit-code contracts frontend/src/api.d.ts
 From `frontend`, run `npx playwright install chromium` then `npx playwright test`. Ensure the activated Python environment is on PATH. Browser tests start development servers unless `QUANTECH_BASE_URL` points to a running production deployment. CI runs both paths. Raw-cache-only tests may explicitly skip in a clean checkout; frozen bundle verification must not skip.
 
 Live governance warnings depend on the actual server date, independently of deterministic numerical evidence. An old frozen research snapshot must become stale. Future browser checks that assume fresh enforce-mode sources will need a new reviewed snapshot or explicit controlled-clock test coverage; never suppress the runtime freshness checks to keep a demo green.
+
+## Calibrated research candidate
+
+The independent candidate can be rebuilt with `python scripts/build_calibration.py --output .release-check/calibration` and compared using `python scripts/compare_calibration.py .release-check/calibration`. Preserve its frozen protocol and model files. The prospective evaluation command returns pending on the committed history; this is not a skipped or fabricated final score. See [the calibration guide](CALIBRATION_AND_FINAL_EVALUATION.md).

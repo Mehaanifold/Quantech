@@ -1358,6 +1358,149 @@
         }
       }
     },
+    "/model/calibration": {
+      "get": {
+        "summary": "Calibration Status",
+        "operationId": "calibration_status_model_calibration_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalibrationStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/classify-calibrated": {
+      "post": {
+        "summary": "Classify Calibrated",
+        "operationId": "classify_calibrated_portfolio_classify_calibrated_post",
+        "parameters": [
+          {
+            "name": "X-Quantech-Governance-Mode",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "advisory",
+                    "enforce"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Mode"
+            }
+          },
+          {
+            "name": "X-Quantech-Governance-Profile",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standard",
+                    "conservative"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Governance-Profile"
+            }
+          },
+          {
+            "name": "X-Quantech-Require-Production-Model",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "X-Quantech-Require-Production-Model"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Date",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Date"
+            }
+          },
+          {
+            "name": "X-Quantech-Portfolio-Snapshot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quantech-Portfolio-Snapshot"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassifyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalibratedClassification"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -2115,6 +2258,255 @@
           "down_capture"
         ],
         "title": "BenchmarkMetrics"
+      },
+      "CalibratedClassification": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "tier": {
+            "type": "string",
+            "title": "Tier"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Probabilities"
+          },
+          "uncalibrated_probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Uncalibrated Probabilities"
+          },
+          "volatility_cutoffs": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Volatility Cutoffs"
+          },
+          "calibration_method": {
+            "type": "string",
+            "title": "Calibration Method"
+          },
+          "features": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Features"
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental",
+            "default": true
+          },
+          "production_approved": {
+            "type": "boolean",
+            "title": "Production Approved",
+            "default": false
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "model_name",
+          "as_of",
+          "tier",
+          "probabilities",
+          "uncalibrated_probabilities",
+          "volatility_cutoffs",
+          "calibration_method",
+          "features",
+          "scope"
+        ],
+        "title": "CalibratedClassification"
+      },
+      "CalibrationComparison": {
+        "properties": {
+          "date_weighted_log_loss": {
+            "type": "number",
+            "title": "Date Weighted Log Loss"
+          },
+          "date_weighted_brier": {
+            "type": "number",
+            "title": "Date Weighted Brier"
+          },
+          "macro_f1": {
+            "type": "number",
+            "title": "Macro F1"
+          },
+          "classwise_ece": {
+            "type": "number",
+            "title": "Classwise Ece"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date_weighted_log_loss",
+          "date_weighted_brier",
+          "macro_f1",
+          "classwise_ece",
+          "model",
+          "method"
+        ],
+        "title": "CalibrationComparison"
+      },
+      "CalibrationMetrics": {
+        "properties": {
+          "date_weighted_log_loss": {
+            "type": "number",
+            "title": "Date Weighted Log Loss"
+          },
+          "date_weighted_brier": {
+            "type": "number",
+            "title": "Date Weighted Brier"
+          },
+          "macro_f1": {
+            "type": "number",
+            "title": "Macro F1"
+          },
+          "classwise_ece": {
+            "type": "number",
+            "title": "Classwise Ece"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date_weighted_log_loss",
+          "date_weighted_brier",
+          "macro_f1",
+          "classwise_ece"
+        ],
+        "title": "CalibrationMetrics"
+      },
+      "CalibrationStatus": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "calibration_method": {
+            "type": "string",
+            "title": "Calibration Method"
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental",
+            "default": true
+          },
+          "production_approved": {
+            "type": "boolean",
+            "title": "Production Approved",
+            "default": false
+          },
+          "base_training": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Base Training"
+          },
+          "calibration_data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Calibration Data"
+          },
+          "volatility_cutoffs": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Volatility Cutoffs"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/CalibrationComparison"
+          },
+          "comparison": {
+            "items": {
+              "$ref": "#/components/schemas/CalibrationComparison"
+            },
+            "type": "array",
+            "title": "Comparison"
+          },
+          "retrospective_audit_status": {
+            "type": "string",
+            "title": "Retrospective Audit Status"
+          },
+          "audit_identity": {
+            "$ref": "#/components/schemas/CalibrationMetrics"
+          },
+          "audit_calibrated": {
+            "$ref": "#/components/schemas/CalibrationMetrics"
+          },
+          "paired_uncertainty": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Paired Uncertainty"
+          },
+          "final_evaluation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Final Evaluation"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "as_of",
+          "model_name",
+          "calibration_method",
+          "base_training",
+          "calibration_data",
+          "volatility_cutoffs",
+          "selection",
+          "comparison",
+          "retrospective_audit_status",
+          "audit_identity",
+          "audit_calibrated",
+          "paired_uncertainty",
+          "final_evaluation",
+          "limitations"
+        ],
+        "title": "CalibrationStatus"
       },
       "Classification": {
         "properties": {

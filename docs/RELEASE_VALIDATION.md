@@ -24,3 +24,9 @@ The backend suite emits one upstream TestClient/httpx deprecation warning. It do
 Docker is unavailable on the authoring machine. GitHub Actions provides Linux production-container verification: digest-pinned image builds, read-only/non-root runtime, proxy API reproduction, and the same 24 dashboard tests against compiled assets. A separate CI job rebuilds historical evidence on Linux and compares numerical results with the frozen snapshot. Inspect the [Actions checks](https://github.com/Mehaanifold/Quantech/actions) for the exact commit; a local pass does not stand in for container results.
 
 No public hosting has been provisioned. Integrity readiness is separate from source freshness and production approval. The classifier remains experimental and uncalibrated; scientific limitations are retained in [LIMITATIONS.md](LIMITATIONS.md).
+
+## Subsequent calibration research validation
+
+The calibration follow-up adds a separate research candidate, nested chronological evaluation, protocol-bound API/UI, future capture/scoring controls and source-backed results. The current checks cover 189 backend cases and 26 dashboard browser tests. The serving verifier now adds candidate status and probability reproduction, for 26 recorded calls across 20 endpoint paths. Original Phase 10 measurements above describe that earlier release; the current verification JSON supersedes its timing snapshot.
+
+Calibration development selection favors logistic temperature/class-bias scaling, but improvement is not established on the reused later audit. Existing history cannot supply an untouched final score. The locked future protocol currently reports pending and zero new sessions. See [the calibration guide](CALIBRATION_AND_FINAL_EVALUATION.md).

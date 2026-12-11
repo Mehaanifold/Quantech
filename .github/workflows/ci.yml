@@ -16,6 +16,8 @@ jobs:
       - run: pip install -r requirements.lock
       - run: python -m quantech.api.main
       - run: python scripts/verify_release.py --output artifacts/release/ci_verification.json
+      - run: python scripts/prospective_validation.py evaluate
+      - run: python scripts/summarize_calibration.py --check
       - run: python scripts/build_release.py
       - run: git diff --exit-code artifacts/release/manifest.json artifacts/release/results.json artifacts/release/strategy_results.csv artifacts/release/RESULTS.md
       - run: pytest backend/tests
@@ -48,6 +50,8 @@ jobs:
       - run: python scripts/build_backtest.py
       - run: python scripts/build_phase8.py
       - run: python scripts/compare_reproduction.py
+      - run: python scripts/build_calibration.py --output /tmp/quantech-calibration
+      - run: python scripts/compare_calibration.py /tmp/quantech-calibration
     env:
       PYTHONPATH: backend
       OMP_NUM_THREADS: '1'

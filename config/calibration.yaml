@@ -1,0 +1,17 @@
+# Frozen before inspecting the new calibration comparison. All history is reused research.
+version: calibrated-research-v1
+base_models: [Logistic regression, LightGBM]
+calibrators: [identity, temperature, temperature_bias]
+selection_metric: date_weighted_log_loss
+inner_calibration_fraction: 0.25
+embargo_sessions: 20
+minimum_fit_dates: 10
+minimum_calibration_dates: 10
+bias_penalty: 0.001
+reliability_bins: 10
+bootstrap_samples: 500
+bootstrap_block_feature_dates: 4
+seed: 42
+prospective_feature_sessions: 126
+prospective_bootstrap_block_sessions: 20
+label_horizon_sessions: 20

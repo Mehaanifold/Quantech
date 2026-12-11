@@ -50,7 +50,7 @@ def main() -> None:
     client = httpx.Client(base_url=args.base_url.rstrip("/") + "/", timeout=180) if args.base_url else TestClient(app)
     timings = []
     with client:
-        for path in ("health", "ready", "data/validation", "risk/report", "model/status", "model/shap-global", "allocation/options", "backtest/report", "research/options", "market/regimes", "governance/status"):
+        for path in ("health", "ready", "data/validation", "risk/report", "model/status", "model/shap-global", "model/calibration", "allocation/options", "backtest/report", "research/options", "market/regimes", "governance/status"):
             started = time.perf_counter()
             response = client.get(path)
             response.raise_for_status()
@@ -73,6 +73,11 @@ def main() -> None:
         response.raise_for_status()
         compare(response.json(), json.loads((ROOT / "contracts/classify.json").read_text(encoding="utf-8")))
         timings.append({"endpoint": "portfolio/classify", "seconds": time.perf_counter() - started})
+        started = time.perf_counter()
+        response = client.post("portfolio/classify-calibrated", json={"weights": metadata["example_weights"]})
+        response.raise_for_status()
+        compare(response.json(), json.loads((ROOT / "contracts/classify_calibrated.json").read_text(encoding="utf-8")))
+        timings.append({"endpoint": "portfolio/classify-calibrated", "seconds": time.perf_counter() - started})
     evidence = {"integrity": bundle, "platform": platform.platform(), "python": platform.python_version(),
                 "libraries": {name: version(name) for name in ("numpy", "pandas", "scikit-learn", "lightgbm", "cvxpy")},
                 "transport": args.base_url or "in-process TestClient",

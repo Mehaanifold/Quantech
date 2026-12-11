@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-11",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "scope": "Fresh reconstruction from the committed historical price panel, including all calibration fits. Prospective final evaluation remains pending future labels.",
+  "results": [
+    {
+      "file": "model.json",
+      "frozen_sha256": "3a5af00cf03045941fcc0f73d2a23513b632ebc6fc0edaa1134921ed0f5fd836",
+      "rebuilt_sha256": "3a5af00cf03045941fcc0f73d2a23513b632ebc6fc0edaa1134921ed0f5fd836",
+      "normalized_text_identical": true
+    },
+    {
+      "file": "report.json",
+      "frozen_sha256": "0cccfd1150973e22e657d54590b455c39056fd5d9430ef1d8f8687fb312aa672",
+      "rebuilt_sha256": "0cccfd1150973e22e657d54590b455c39056fd5d9430ef1d8f8687fb312aa672",
+      "normalized_text_identical": true
+    }
+  ]
+}

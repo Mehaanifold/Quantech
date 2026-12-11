@@ -13,6 +13,7 @@ from quantech.governance.service import assess, gather, policy
 
 router = APIRouter()
 ROUTES = {"/portfolio/current-risk": "risk", "/portfolio/classify": "classify",
+          "/portfolio/classify-calibrated": "classify",
           "/portfolio/recommend": "recommend", "/portfolio/counterfactual": "counterfactual",
           "/portfolio/liquidity": "liquidity", "/stress/sectors": "stress",
           "/portfolio/simulate": "simulate", "/portfolio/replay": "replay"}

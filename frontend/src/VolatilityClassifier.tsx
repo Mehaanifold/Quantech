@@ -3,6 +3,7 @@ import type { components } from './api';
 import RebalancingTools from './RebalancingTools';
 import type { PortfolioSnapshot } from './PortfolioEntry';
 import { useGovernance } from './GovernanceContext';
+import CalibrationResearch from './CalibrationResearch';
 
 type Status = components['schemas']['ClassifierStatus'];
 type Classification = components['schemas']['Classification'];
@@ -157,6 +158,7 @@ export default function VolatilityClassifier({ portfolio }: { portfolio?: Portfo
       </details>}
     </div>}
     {compatible && <RebalancingTools weights={weights} asOf={status.as_of} portfolioValue={portfolio?.value_inr ?? undefined}/>}
+    <CalibrationResearch key={JSON.stringify(weights) + JSON.stringify(headers)} weights={weights} compatible={compatible}/>
     <details><summary>Model limitations and provenance</summary><ul>{status.limitations.map(text => <li key={text}>{text}</li>)}</ul>
       <p className="note">Version {status.version}. Training labels realized through {status.label_data_through}.</p></details>
   </section>;

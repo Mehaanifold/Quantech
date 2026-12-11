@@ -1,0 +1,151 @@
+{
+  "version": "calibrated-research-v1",
+  "experimental": true,
+  "production_approved": false,
+  "model_name": "Logistic regression",
+  "model": {
+    "kind": "standardized_logistic",
+    "mean": [
+      0.8949317714098833,
+      0.20983793397110184,
+      0.16342147473615898,
+      0.5853411146900317,
+      0.1587634114526075,
+      0.16975422594497294,
+      -0.04983367560718903,
+      0.02305184958843504,
+      1.099158905381586,
+      18.33114582300186,
+      -0.008983565374701574
+    ],
+    "scale": [
+      0.15179479702971338,
+      0.12487349015750833,
+      0.0477222872273679,
+      0.125617050755044,
+      0.06882389907241694,
+      0.07820249666984914,
+      0.04955990917563213,
+      0.6645026018701677,
+      2.6284227367136914,
+      5.619756063701485,
+      0.16936523840938725
+    ],
+    "coefficients": [
+      [
+        -0.320734547459463,
+        0.14772032561909132,
+        -0.2868001998554362,
+        0.08180366501264029,
+        -0.47060480849861036,
+        -0.9422655598927535,
+        0.05681384273667739,
+        0.31360281590801625,
+        0.39547347959056683,
+        -0.7888381857494163,
+        -0.2696059699383602
+      ],
+      [
+        0.10812093991331495,
+        -0.22489177936967636,
+        0.010430180238421917,
+        -0.009104658465680085,
+        0.08427140900183124,
+        0.3550805697668586,
+        0.041595074948549866,
+        0.016840370310659266,
+        0.14275146001356626,
+        0.23003745603684542,
+        0.008159146483240487
+      ],
+      [
+        0.2126136075461475,
+        0.07717145375058551,
+        0.27637001961701446,
+        -0.07269900654696185,
+        0.38633339949678064,
+        0.5871849901258946,
+        -0.0984089176852245,
+        -0.3304431862186766,
+        -0.5382249396041343,
+        0.5588007297125679,
+        0.2614468234551178
+      ]
+    ],
+    "intercept": [
+      -0.5198116332026296,
+      0.4940621722969385,
+      0.025749460905691086
+    ]
+  },
+  "calibration": {
+    "method": "temperature_bias",
+    "temperature": 1.1865017436457468,
+    "bias": [
+      0.46601950658416974,
+      -0.003337073360149113,
+      -0.46268243322402064
+    ],
+    "converged": true
+  },
+  "thresholds": [
+    0.12072925422663365,
+    0.1664692526925371
+  ],
+  "assets": [
+    "GOLDBEES.NS",
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "MARUTI.NS"
+  ],
+  "features": [
+    "beta_60",
+    "correlation_60",
+    "hhi",
+    "top3",
+    "vol_20",
+    "vol_60",
+    "drawdown_252",
+    "skew_60",
+    "kurtosis_60",
+    "vix",
+    "vix_change_20"
+  ],
+  "as_of": "2026-12-09",
+  "fit": {
+    "rows": 86400,
+    "dates": 288,
+    "feature_start": "2011-01-10",
+    "feature_end": "2022-06-23",
+    "labels_through": "2022-07-21"
+  },
+  "calibration_data": {
+    "rows": 29700,
+    "dates": 99,
+    "feature_start": "2022-08-29",
+    "feature_end": "2026-11-05",
+    "labels_through": "2026-12-04"
+  },
+  "panel_sha256": "1135575a67451b6df3d78597f7f46d5a3de2ecfd011478dddce4dc2b5bf3c680",
+  "input_hashes": {
+    "artifacts/backtest/prices.json": "1135575a67451b6df3d78597f7f46d5a3de2ecfd011478dddce4dc2b5bf3c680",
+    "artifacts/backtest/snapshot.json": "ce3fe2bcac65a975081a5c53a8c2bbcca0e923d515cd7c6bee9091f5efb3e9ca",
+    "config/ml.yaml": "ae2f9e8adc807d0eed9c5b385937d8b9088e0fbd97e581eb6f355ffcde49fbe4",
+    "config/calibration.yaml": "bf60b5109efeb48da31df7b04cf75f57f00dc6e4e5ddedbaafc454686f2351ef",
+    "backend/quantech/ml/calibration.py": "0ea9ea96e71bccf45e76565355ad4f890f30d7017619a8b6e015fbace8678b25",
+    "backend/quantech/ml/calibration_research.py": "c099cb4f3a55a912bf7404bd61b29ce85e0e0e5a4940dabb6e92fa414d60d0ab",
+    "backend/quantech/ml/features.py": "582be366e6e91681750897c853ec769511598c3672de019101046a4b4632b329",
+    "backend/quantech/ml/dataset.py": "a5044f1484077018063ddae093ded9a64c364ec2aae531124bc469529a302f1e",
+    "backend/quantech/ml/evaluation.py": "8466481f2563eba940d5fbd74501443012a46d2a962f3b25b3bb0e77038a6acf",
+    "backend/quantech/ml/thresholds.py": "10912d8a5dec02076d42d7c7d9180bfebc3f3443eca843497e61c4648d801f82",
+    "backend/quantech/validation/splitters.py": "909b0e9efe23529aa89a5a0eab340ab71e6a6fc18e89cbf5e0b8a3ba5d181d65",
+    "scripts/build_calibration.py": "14bf406887fb7e21fd04c30884c135eca840245ba02ac0d3b6503ace83e5f75e"
+  }
+}
