@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-11",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16",
+  "raw_download_cache_present": false,
+  "backtest_dataset_cache_initially_present": false,
+  "scope": "Historical backtest, regime, simulation and replay regeneration from committed full price panel. Original ingestion and initial classifier training are separate.",
+  "results": [
+    {
+      "path": "artifacts/backtest/report.json",
+      "committed_snapshot_sha256": "a5561814fcfd02412a7d917dae6040aca64e8d973fbce0e470839ec7b7d2013a",
+      "rebuilt_sha256": "a5561814fcfd02412a7d917dae6040aca64e8d973fbce0e470839ec7b7d2013a",
+      "normalized_text_identical": true
+    },
+    {
+      "path": "artifacts/phase8/regimes.json",
+      "committed_snapshot_sha256": "b205b7c7ac5b6dadb1697d76d7eff754580350b4e942b46f397ac1fd58e52c08",
+      "rebuilt_sha256": "b205b7c7ac5b6dadb1697d76d7eff754580350b4e942b46f397ac1fd58e52c08",
+      "normalized_text_identical": true
+    },
+    {
+      "path": "artifacts/phase8/summary.json",
+      "committed_snapshot_sha256": "ce1d424462568d27298aa605c5da2b75cd95596b62d13542734e543541007b7d",
+      "rebuilt_sha256": "ce1d424462568d27298aa605c5da2b75cd95596b62d13542734e543541007b7d",
+      "normalized_text_identical": true
+    },
+    {
+      "path": "contracts/simulation.json",
+      "committed_snapshot_sha256": "2eb62afa1ff59f1699c721a3d8bc2e40e48297f2ad23525e6bacbc8549a45ae3",
+      "rebuilt_sha256": "2eb62afa1ff59f1699c721a3d8bc2e40e48297f2ad23525e6bacbc8549a45ae3",
+      "normalized_text_identical": true
+    },
+    {
+      "path": "contracts/replay.json",
+      "committed_snapshot_sha256": "70a2e2e7985cb0ce4d2ab1dd235062599e93652b2d42c2857ca2f28aef160edf",
+      "rebuilt_sha256": "70a2e2e7985cb0ce4d2ab1dd235062599e93652b2d42c2857ca2f28aef160edf",
+      "normalized_text_identical": true
+    }
+  ]
+}

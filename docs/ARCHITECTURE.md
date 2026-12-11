@@ -1,22 +1,30 @@
 # Architecture
 
-The React client calls the FastAPI service through the development proxy. Pydantic response models define OpenAPI. Generated TypeScript declarations and checked JSON fixtures connect the two applications.
-
 ```mermaid
-flowchart LR
-  Provider[Yahoo / provenance CSV] --> Refresh[Explicit audit and refresh]
-  Refresh --> Cache[Local parquet snapshots]
-  Refresh --> Manifest[Manifest and audit evidence]
-  Cache --> Research[Upcoming research engines]
-  Manifest --> API[FastAPI]
-  Research --> API
-  API --> Web[React dashboard]
+flowchart TD
+    Sources[Reviewed source caches and official references] --> Audit[Calendar and price quality review]
+    Audit --> Frozen[Frozen prices, turnover and provenance]
+    Frozen --> Engines[Risk, liquidity, sector stress and simulation]
+    Frozen --> Training[Purged ML and past-only strategy/regime research]
+    Training --> Evidence[Native classifier, saved reports and explanations]
+    Input[Manual holdings, quantities or CSV] --> Canonical[Canonical portfolio and applied snapshot]
+    Canonical --> Policy[Governance and exposure controls]
+    Policy --> API[Typed FastAPI operations]
+    Engines --> API
+    Evidence --> API
+    API --> Proxy[Nginx single-origin API proxy]
+    Proxy --> UI[React dashboard]
+    Manifest[Release integrity manifest] --> Ready[Readiness check]
+    Frozen --> Manifest
+    Evidence --> Manifest
 ```
 
-Price reads never trigger a refresh. The manifest identifies source, conventions, date coverage and content hashes. The audit can finish with unavailable instruments and an unready universe. The next stage reviews that evidence before selecting the training universe.
+The scientific modules under `backend/quantech` separate data review, risk metrics, ML features/evaluation, allocation, counterfactual search, backtesting, simulations and regime detection. API models validate inputs/outputs and export OpenAPI contracts; `frontend/src/api.d.ts` is generated from those contracts. The React workspace shares an explicitly applied portfolio across current analyses. Draft edits preserve the applied state; new applications and governance changes invalidate prior results.
 
-Development endpoints currently expose health and the saved audit. Portfolio calculations become API routes once their point-in-time adapters and contracts are ready. The canonical portfolio schema records weights, date, snapshot ID and optional capital value.
+Research generation is a build-time process. `scripts/build_backtest.py` reconstructs a training panel from committed historical prices and evaluates past decisions. `scripts/build_phase8.py` refits historical regimes and deterministic examples. Production does not train models or download prices during requests. Native LightGBM text and price panels serve classification/SHAP; committed reports provide historical evidence. No pickle is loaded by the serving classifier.
 
-Fixed random seeds are passed explicitly into research generators. Simple returns preserve missing observations. The preliminary observed-session calendar is replaced or checked against an official exchange calendar before training.
+The release manifest fingerprints serving artifacts, configuration and scientific source code with newline-normalized SHA-256. `/ready` rejects bundle drift. Individual research endpoints retain their own source/model fingerprints. Live governance separately checks real-clock source age, coverage, exposure and model trust. Enforce mode constrains or blocks affected operations; integrity success never changes `production_approved`.
 
-Docker Compose shares the API network namespace so Vite can use the same local upstream in both execution modes. Both ports are published on the API service.
+Prices, liquidity turnover, scenario mappings and user valuations have separate dates and assumptions. Missing held-asset inputs remain unknown or block whole-portfolio calculations. Numerical risk uses contiguous eligible windows, ML uses date-grouped purged validation and historical strategies apply later execution with costs. The saved strategy portfolio does not inherit manually entered holdings.
+
+Development uses Vite on 5173 with a proxy to FastAPI on 8000. Deployment uses a compiled frontend and Nginx on loopback port 8080, with an internal API service and no database. Root filesystems are read-only; temporary native-library caches use `/tmp`. See [DEPLOYMENT.md](DEPLOYMENT.md) for operations and [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the limits of reproduction.

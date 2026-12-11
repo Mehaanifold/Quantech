@@ -1,0 +1,112 @@
+[
+  {
+    "title": "QUANTECH",
+    "source": "Actual dashboard screenshot, 11 December 2026"
+  },
+  {
+    "title": "One applied portfolio, connected analyses",
+    "subtitle": "Manual INR values, quantities with user marks, weights or CSV feed the same workspace.",
+    "source": "docs/PORTFOLIO_IMPORT.md; docs/DEMO.md",
+    "cues": [
+      "Review, then apply a canonical portfolio. Draft edits do not change applied results.",
+      "User marks are not verified market valuations. Saved strategy backtests retain their own recorded portfolio."
+    ]
+  },
+  {
+    "title": "Offline evidence meets live controls",
+    "subtitle": "Research is built ahead of time. The serving API does not retrain or download market prices.",
+    "source": "docs/ARCHITECTURE.md; backend/quantech; docker-compose.yml",
+    "cues": [
+      "Explain the distinct build-time and request-time paths.",
+      "Readiness checks integrity. Live governance evaluates freshness and trust separately."
+    ]
+  },
+  {
+    "title": "Coverage sets the research boundary",
+    "subtitle": "Historical gaps are retained. Large synthetic row counts do not create independent market episodes.",
+    "source": "docs/MODEL_CARD.md; artifacts/classifier/metadata.json; artifacts/turnover.json",
+    "cues": [
+      "The classifier dataset contains 300 capped synthetic portfolios over 395 feature dates.",
+      "Liquid BeES is excluded pending distribution-aware total returns. Universe selection and retrospective revisions remain limitations."
+    ]
+  },
+  {
+    "title": "Baselines challenge the tree classifier",
+    "subtitle": "Logistic regression leads purged validation. Persistence leads the later holdout.",
+    "source": "artifacts/model_comparison.json; artifacts/validation_report.json; docs/MODEL_CARD.md",
+    "cues": [
+      "These are macro F1 scores for relative forward-volatility classes, not loss predictions or trading returns.",
+      "The shipped LightGBM is an experimental integration prototype. Probabilities are uncalibrated and production approval is false."
+    ]
+  },
+  {
+    "title": "Allocation remains constrained research",
+    "subtitle": "HRP, minimum variance and counterfactual search expose their assumptions and feasibility.",
+    "source": "docs/ALLOCATION_AND_COUNTERFACTUALS.md; docs/GOVERNANCE.md",
+    "cues": [
+      "HRP and minimum variance use trailing estimates and explicit caps.",
+      "Counterfactuals describe a model-scored hypothetical change, not a guaranteed future outcome.",
+      "Default Low-tier examples can be infeasible. A successful result under a changed ceiling must retain that changed assumption."
+    ]
+  },
+  {
+    "title": "Strategy evidence spans three windows",
+    "subtitle": "227 daily returns across separate quality windows limit conclusions about optimizer performance.",
+    "source": "artifacts/backtest/report.json; artifacts/release/strategy_results.csv",
+    "cues": [
+      "Use the companion result CSV for all per-strategy metrics, costs and turnover.",
+      "Signals use prior information and execute later. Net results include configured 15 bps trading costs.",
+      "Do not concatenate gaps or claim a strategy winner. The final 25-return window is particularly short."
+    ]
+  },
+  {
+    "title": "Exit capacity is an estimate",
+    "subtitle": "Illustrative INR 1,000,000 portfolio, using real reviewed INR turnover through 8 December 2026.",
+    "source": "contracts/liquidity.json; artifacts/turnover.json",
+    "cues": [
+      "HDFC Bank INR 300,000, TCS INR 300,000, Reliance INR 200,000, GoldBeES INR 200,000. This is not a client account.",
+      "Capacity assumes 10% participation in 20-session median daily traded value, no volume haircut, concurrent exits and constant conditions.",
+      "One estimated session is not a guaranteed fill. Spread, market impact, circuits and settlement are omitted."
+    ]
+  },
+  {
+    "title": "Direct sector shocks cost INR 235,000",
+    "subtitle": "The same illustrative portfolio loses 23.5%, leaving INR 765,000 under the selected equity shocks.",
+    "source": "contracts/stress.json; config/scenarios.yaml",
+    "cues": [
+      "These are imposed direct equity-price shocks, not estimated event probabilities.",
+      "Reliance is diversified. Its whole-share oil and gas mapping is a scenario simplification.",
+      "Crude-price pass-through and cross-sector spillovers are not modeled."
+    ]
+  },
+  {
+    "title": "Scenarios are conditional, not forecasts",
+    "subtitle": "Equal-value 11-asset mix. Simulation assumptions and replay endpoints remain explicit.",
+    "source": "artifacts/phase8/summary.json; contracts/simulation_request.json; contracts/replay.json",
+    "cues": [
+      "Simulation uses 2,000 paths, 20 sessions, seed 42, zero log drift, 252 trailing sessions and five-session bootstrap blocks.",
+      "COVID replay is a buy-and-hold thought experiment for the current mix at event start. The unavailable 2008 replay is not interpolated.",
+      "502 HMM-filtered points and two unavailable points are in the saved regime report. Filtering is forward-only after prior fitting."
+    ]
+  },
+  {
+    "title": "Trust controls follow the evidence",
+    "subtitle": "Integrity, source freshness and production-model approval are separate checks.",
+    "source": "docs/GOVERNANCE.md; config/governance.yaml; backend/quantech/release.py",
+    "cues": [
+      "Advisory mode displays findings. Enforce mode blocks affected operations and constrains proposals.",
+      "Requiring a production model must block the experimental classifier.",
+      "Source age uses the actual Asia/Kolkata server date. Correct archived data will still become stale."
+    ]
+  },
+  {
+    "title": "Reproduce, deploy and review the limits",
+    "subtitle": "Phase 10 packages the research demo. Production model approval remains a separate research gate.",
+    "source": "docs/REPRODUCIBILITY.md; docs/DEPLOYMENT.md; docs/PROGRESS.md",
+    "cues": [
+      "Demonstrate python scripts/verify_release.py, then the Docker Compose production setup.",
+      "The clean-checkout historical rebuild and serving checks have different scopes. Original ingestion and initial training refresh still need reviewed source material.",
+      "Next research gates: calibration and selection, untouched final evaluation, debt total returns, calendar/universe reconciliation and liquidity impact validation."
+    ]
+  }
+]

@@ -1376,6 +1376,23 @@
         }
       }
     },
+    "/ready": {
+      "get": {
+        "summary": "Readiness",
+        "description": "Readiness checks frozen bundle integrity; governance assesses live trust.",
+        "operationId": "readiness_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/data/audit": {
       "get": {
         "summary": "Audit Status",

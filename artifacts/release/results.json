@@ -1,0 +1,211 @@
+{
+  "version": "phase10-research-release-v1",
+  "prices_as_of": "2026-12-09",
+  "turnover_as_of": "2026-12-08",
+  "production_approved": false,
+  "model_comparison": [
+    {
+      "model": "Persistence",
+      "macro_f1_mean": 0.455727301082922,
+      "macro_f1_std": 0.063387943278632
+    },
+    {
+      "model": "HAR-RV",
+      "macro_f1_mean": 0.419172571514917,
+      "macro_f1_std": 0.075103300770074
+    },
+    {
+      "model": "EWMA",
+      "macro_f1_mean": 0.430449546959952,
+      "macro_f1_std": 0.061833165275536
+    },
+    {
+      "model": "Logistic regression",
+      "macro_f1_mean": 0.481893844323439,
+      "macro_f1_std": 0.05576415717148
+    },
+    {
+      "model": "LightGBM",
+      "macro_f1_mean": 0.449040162811563,
+      "macro_f1_std": 0.077654225346952
+    }
+  ],
+  "backtest_windows": [
+    {
+      "id": "window-1",
+      "start": "2017-08-24",
+      "end": "2017-12-29",
+      "observations": 88
+    },
+    {
+      "id": "window-2",
+      "start": "2022-07-11",
+      "end": "2022-12-23",
+      "observations": 114
+    },
+    {
+      "id": "window-3",
+      "start": "2026-11-04",
+      "end": "2026-12-09",
+      "observations": 25
+    }
+  ],
+  "total_backtest_observations": 227,
+  "phase8": {
+    "regime_methods": {
+      "hmm_filtered": 502,
+      "rule_fallback": 0,
+      "unavailable": 2
+    },
+    "simulation_comparison": [
+      {
+        "method": "gaussian",
+        "terminal_var_95": 0.06084996474373122,
+        "terminal_cvar_95": 0.07629193680899436,
+        "probability_loss": 0.4725
+      },
+      {
+        "method": "block_bootstrap",
+        "terminal_var_95": 0.06086622081630511,
+        "terminal_cvar_95": 0.07379660453806919,
+        "probability_loss": 0.5175
+      }
+    ],
+    "covid_replay_return": -0.325230745782931,
+    "replay_coverage": [
+      {
+        "event_id": "financial_crisis_2008",
+        "status": "unavailable",
+        "reason": "Exact event endpoints are outside the reviewed price calendar.",
+        "portfolio_return": null
+      },
+      {
+        "event_id": "demonetisation_2016",
+        "status": "available",
+        "reason": null,
+        "portfolio_return": -0.024262858192658054
+      },
+      {
+        "event_id": "february_selloff_2018",
+        "status": "available",
+        "reason": null,
+        "portfolio_return": -0.05245233787656978
+      },
+      {
+        "event_id": "covid_crash_2020",
+        "status": "available",
+        "reason": null,
+        "portfolio_return": -0.325230745782931
+      },
+      {
+        "event_id": "rate_shock_2022",
+        "status": "available",
+        "reason": null,
+        "portfolio_return": -0.1056940598433479
+      },
+      {
+        "event_id": "election_2024",
+        "status": "available",
+        "reason": null,
+        "portfolio_return": -0.049271149705654715
+      }
+    ],
+    "caveat": "Observed model differences on a fixed snapshot; no assumption that bootstrap tails must be larger."
+  },
+  "portfolio_example": {
+    "description": "Illustrative INR holdings using real reviewed market data, not a client account.",
+    "liquidity": {
+      "holdings": {
+        "HDFCBANK.NS": {
+          "status": "estimated",
+          "position_inr": 300000.0,
+          "days_to_exit": 1,
+          "daily_capacity_inr": 2844543300.0,
+          "sellable_inr": 300000.0,
+          "reason": null
+        },
+        "TCS.NS": {
+          "status": "estimated",
+          "position_inr": 300000.0,
+          "days_to_exit": 1,
+          "daily_capacity_inr": 827086450.0,
+          "sellable_inr": 300000.0,
+          "reason": null
+        },
+        "RELIANCE.NS": {
+          "status": "estimated",
+          "position_inr": 200000.0,
+          "days_to_exit": 1,
+          "daily_capacity_inr": 2198271150.0,
+          "sellable_inr": 200000.0,
+          "reason": null
+        },
+        "GOLDBEES.NS": {
+          "status": "estimated",
+          "position_inr": 200000.0,
+          "days_to_exit": 1,
+          "daily_capacity_inr": 535495000.0,
+          "sellable_inr": 200000.0,
+          "reason": null
+        }
+      },
+      "portfolio_value_inr": 1000000.0,
+      "estimated_sellable_inr": 1000000.0,
+      "known_unsold_inr": 0.0,
+      "unknown_inr": 0.0,
+      "coverage_fraction": 1.0,
+      "as_of": "2026-12-08",
+      "window_sessions": 20,
+      "window_start": "2026-11-09",
+      "participation": 0.1,
+      "volume_multiplier": 1.0,
+      "horizon_days": 5,
+      "snapshot_id": "cc7b3ed1f23b9e620b11e2db462c932d6ec82f65bb6fe3379d4b65be2e396193",
+      "turnover_artifact_sha256": "321bd23c9ca0e5b6039228ad86984dbf38b93f0a90066ef60a532b99860c0c35",
+      "source": "NSE EQ bhavcopy official INR traded value",
+      "assumptions": [
+        "Holdings exit concurrently at the selected fraction of median daily INR turnover.",
+        "Estimated trading capacity assumes constant conditions during liquidation.",
+        "Bid-ask spreads, nonlinear market impact, circuit limits and settlement constraints require additional inputs."
+      ]
+    },
+    "sector_stress": {
+      "holding_pnl_inr": {
+        "HDFCBANK.NS": -90000.0,
+        "TCS.NS": -75000.0,
+        "RELIANCE.NS": -70000.0,
+        "GOLDBEES.NS": 0.0
+      },
+      "sector_pnl_inr": {
+        "banking": -90000.0,
+        "it": -75000.0,
+        "oil_and_gas": -70000.0,
+        "gold": 0.0
+      },
+      "mapped_pnl_inr": -235000.0,
+      "unknown_inr": 0.0,
+      "portfolio_return": -0.235,
+      "post_shock_value_inr": 765000.0,
+      "portfolio_value_inr": 1000000.0,
+      "sector_exposure_inr": {
+        "banking": 300000.0,
+        "it": 300000.0,
+        "oil_and_gas": 200000.0,
+        "gold": 200000.0
+      },
+      "shocks": {
+        "banking": -0.3,
+        "it": -0.25,
+        "oil_and_gas": -0.35
+      },
+      "mapping_as_of": "2026-12-08",
+      "mapping_sha256": "6e5a4176cb942f0749f3b7df4d73f9ab0b558c77a5b1e6ba3632cde1009f3cfd",
+      "assumptions": [
+        "Sector shocks apply directly to each mapped holding's equity price. Unshocked groups stay flat.",
+        "Reliance is diversified. Its oil and gas assignment is a simplified whole-share scenario proxy.",
+        "The grouping is dated 8 December 2026 and supports current illustrative scenarios.",
+        "Crude-price pass-through, cross-sector spillovers and historical point-in-time sector changes require separate models."
+      ]
+    }
+  }
+}

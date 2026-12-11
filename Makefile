@@ -43,3 +43,14 @@ train:
 	$(PYTHON) scripts/train.py
 	$(PYTHON) scripts/check_ml_features.py
 	$(PYTHON) scripts/build_classifier_artifacts.py
+
+release:
+	$(PYTHON) scripts/build_release.py
+verify-release:
+	$(PYTHON) scripts/verify_release.py
+reproduce:
+	$(PYTHON) scripts/build_backtest.py
+	$(PYTHON) scripts/build_phase8.py
+	$(PYTHON) scripts/compare_reproduction.py
+deploy:
+	docker compose up --build --wait --wait-timeout 300

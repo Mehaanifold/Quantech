@@ -15,3 +15,5 @@ data/reference/
 data/ml/
 artifacts/models/
 *.tmp
+.presentation-build/
+.release-check/

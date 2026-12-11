@@ -17,6 +17,7 @@ from quantech.api.backtest import router as backtest_router
 from quantech.api.portfolios import router as portfolios_router
 from quantech.api.phase8 import router as phase8_router
 from quantech.api.governance import router as governance_router
+from quantech.release import verify_bundle
 
 
 class Health(BaseModel):
@@ -59,6 +60,13 @@ async def invalid_request(_request: Request, exc: RequestValidationError) -> JSO
 @app.get("/health", response_model=Health)
 def health() -> Health:
     return Health()
+
+
+@app.get("/ready", response_model=None)
+def readiness() -> JSONResponse:
+    """Readiness checks frozen bundle integrity; governance assesses live trust."""
+    result = verify_bundle()
+    return JSONResponse(result, status_code=200 if result["status"] == "ready" else 503)
 
 
 @app.get("/data/audit", response_model=AuditStatus)

@@ -116,3 +116,11 @@ Added versioned research policies with asset/sector/HHI limits, live evidence fi
 The dashboard shares controls with analytical requests, clears stale results on changes, displays exposure findings and per-operation eligibility, and surfaces actual baseline comparisons, prototype/calibration status and limited backtest evidence. Current turnover coverage ends one session before the classifier snapshot and is flagged without fabricating capacity. Optional dynamic/news features remain disabled; core calculations require no API key.
 
 Phase 10 reproduction/deployment/presentation is the remaining major numbered phase. This research governance layer does not resolve model selection/calibration, untouched final evaluation, historical universe/source gaps or production execution requirements.
+
+## Phase 10 reproducibility, deployment and presentation
+
+Completed offline bundle integrity verification and deterministic serving comparisons, generated release result tables and per-strategy CSV, and rebuilt backtests/regimes/simulations/replays in a separate checkout without the raw download or backtest dataset cache. Rebuilt numerical results match the frozen reports under the declared tolerance. Source-dependent original ingestion and initial classifier training remain explicitly scoped separately.
+
+Added integrity readiness with tamper/malformed-bundle coverage, digest-pinned non-root production images, a compiled Nginx frontend and internal API proxy, read-only runtime roots, health dependencies and CI production API/browser checks. Added deployment/rollback and reproduction runbooks, current architecture, limitations, technical write-up and reviewer demo. Prepared an editable 12-slide presentation with an actual dashboard screenshot, native tables, citations and speaker notes.
+
+No numbered implementation phases remain. Open research gates are unchanged: calibration/model selection, untouched final evaluation, debt total-return verification, historical universe/calendar reconciliation and liquidity/impact validation. Public hosting and production approval are not implied by completion of the research implementation.

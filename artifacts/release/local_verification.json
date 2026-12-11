@@ -1,0 +1,130 @@
+{
+  "integrity": {
+    "status": "ready",
+    "checked_files": 140,
+    "failures": [],
+    "scope": "Frozen research bundle integrity; not model approval or source freshness."
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "lightgbm": "4.7.0",
+    "cvxpy": "1.9.4"
+  },
+  "transport": "in-process TestClient",
+  "timings": [
+    {
+      "endpoint": "health",
+      "seconds": 0.020843799999965995
+    },
+    {
+      "endpoint": "ready",
+      "seconds": 0.07391439999992144
+    },
+    {
+      "endpoint": "data/validation",
+      "seconds": 0.00968420000003789
+    },
+    {
+      "endpoint": "risk/report",
+      "seconds": 0.005646300000080373
+    },
+    {
+      "endpoint": "model/status",
+      "seconds": 0.010211100000105944
+    },
+    {
+      "endpoint": "model/shap-global",
+      "seconds": 0.009309499999972104
+    },
+    {
+      "endpoint": "allocation/options",
+      "seconds": 0.12693650000005618
+    },
+    {
+      "endpoint": "backtest/report",
+      "seconds": 0.023181499999964217
+    },
+    {
+      "endpoint": "research/options",
+      "seconds": 0.0435287000000244
+    },
+    {
+      "endpoint": "market/regimes",
+      "seconds": 0.030835000000024593
+    },
+    {
+      "endpoint": "governance/status",
+      "seconds": 0.07381680000003144
+    },
+    {
+      "endpoint": "portfolio/liquidity",
+      "call": "first",
+      "seconds": 0.08464969999999994
+    },
+    {
+      "endpoint": "portfolio/liquidity",
+      "call": "warm",
+      "seconds": 0.06582949999983612
+    },
+    {
+      "endpoint": "stress/sectors",
+      "call": "first",
+      "seconds": 0.10839009999995142
+    },
+    {
+      "endpoint": "stress/sectors",
+      "call": "warm",
+      "seconds": 0.11627449999991768
+    },
+    {
+      "endpoint": "portfolio/simulate",
+      "call": "first",
+      "seconds": 0.10918360000005123
+    },
+    {
+      "endpoint": "portfolio/simulate",
+      "call": "warm",
+      "seconds": 0.10586570000009488
+    },
+    {
+      "endpoint": "portfolio/replay",
+      "call": "first",
+      "seconds": 0.07648199999994176
+    },
+    {
+      "endpoint": "portfolio/replay",
+      "call": "warm",
+      "seconds": 0.08055530000001454
+    },
+    {
+      "endpoint": "portfolio/recommend",
+      "call": "first",
+      "seconds": 0.15902729999993426
+    },
+    {
+      "endpoint": "portfolio/recommend",
+      "call": "warm",
+      "seconds": 0.20764770000005228
+    },
+    {
+      "endpoint": "portfolio/counterfactual",
+      "call": "first",
+      "seconds": 0.5600202000000536
+    },
+    {
+      "endpoint": "portfolio/counterfactual",
+      "call": "warm",
+      "seconds": 0.28592219999995905
+    },
+    {
+      "endpoint": "portfolio/classify",
+      "seconds": 0.16017569999985426
+    }
+  ],
+  "comparison": "relative 1e-6, absolute 1e-8; exact keys, text and ordering",
+  "scope": "Offline serving and deterministic example reproduction. Not full training reproduction or a load test."
+}

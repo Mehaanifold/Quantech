@@ -1,10 +1,29 @@
 services:
   api:
     build: .
-    ports: ["8000:8000", "5173:5173"]
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MPLCONFIGDIR: /tmp/matplotlib
+    expose: ["8000"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
   web:
     build:
       context: .
       dockerfile: frontend/Dockerfile
-    command: npm run dev -- --host 0.0.0.0
-    network_mode: service:api
+    init: true
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]

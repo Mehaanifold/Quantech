@@ -13,3 +13,7 @@ data/cache
 data/reference
 data/ml
 artifacts/models
+.presentation-build
+.release-check
+frontend/.presentation-build
+docs/presentation
