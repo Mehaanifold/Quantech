@@ -33,7 +33,7 @@ def main() -> None:
         settings = yaml.safe_load((ROOT / "config/calibration.yaml").read_text())
         ml = yaml.safe_load((ROOT / "config/ml.yaml").read_text())
         portfolios = generate_portfolios(model["assets"], ml["portfolios"], ml["seed"])
-        protocol = {"version": "prospective-final-v1", "locked_at_utc": now.isoformat(),
+        protocol = {"version": "prospective-final-v2", "locked_at_utc": now.isoformat(),
                     "feature_dates_after": max(now.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat(), model["as_of"]),
                     "observed_history_through": model["as_of"], "required_feature_sessions": settings["prospective_feature_sessions"],
                     "horizon_sessions": settings["label_horizon_sessions"], "portfolio_count": ml["portfolios"], "portfolio_seed": ml["seed"],
@@ -47,6 +47,10 @@ def main() -> None:
                     "date_selection": "First 126 reviewed exchange feature sessions strictly after lock day, all 300 portfolios, no date/portfolio dropping.",
                     "policy": "No interim scores, no final-based tuning or approval; source corrections or model changes require a new prospective version. Capture and Git-commit predictions on feature day before labels mature.",
                     "production_approved": False}
+        prior = folder / "protocol-v1.json"
+        if prior.exists():
+            protocol["supersedes_protocol_sha256"] = text_sha256(prior)
+            protocol["revision_reason"] = "Require same-feature-day Git commits. No prospective captures existed before this revision; the frozen model and future-only sample rule are unchanged."
         with (folder / "protocol.json").open("x", encoding="utf-8") as handle:
             handle.write(json.dumps(protocol, indent=2) + "\n")
         print(json.dumps(protocol, indent=2))

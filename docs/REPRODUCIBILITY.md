@@ -51,3 +51,5 @@ Live governance warnings depend on the actual server date, independently of dete
 ## Calibrated research candidate
 
 The independent candidate can be rebuilt with `python scripts/build_calibration.py --output .release-check/calibration` and compared using `python scripts/compare_calibration.py .release-check/calibration`. Preserve its frozen protocol and model files. The prospective evaluation command returns pending on the committed history; this is not a skipped or fabricated final score. See [the calibration guide](CALIBRATION_AND_FINAL_EVALUATION.md).
+
+The calibrated candidate example contract is serialized to twelve decimal places to avoid insignificant platform-dependent BLAS digits changing a fixture checksum. Runtime probabilities, portable model coefficients and scientific report values retain full precision. Numerical reproduction comparisons keep their declared tolerance.

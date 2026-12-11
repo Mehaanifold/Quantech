@@ -1,6 +1,6 @@
 {
-  "version": "prospective-final-v1",
-  "locked_at_utc": "2026-12-11T06:00:50.152461+00:00",
+  "version": "prospective-final-v2",
+  "locked_at_utc": "2026-12-11T06:10:45.622703+00:00",
   "feature_dates_after": "2026-12-11",
   "observed_history_through": "2026-12-09",
   "required_feature_sessions": 126,
@@ -28,8 +28,8 @@
     "backend/quantech/ml/thresholds.py": "10912d8a5dec02076d42d7c7d9180bfebc3f3443eca843497e61c4648d801f82",
     "backend/quantech/validation/splitters.py": "909b0e9efe23529aa89a5a0eab340ab71e6a6fc18e89cbf5e0b8a3ba5d181d65",
     "scripts/build_calibration.py": "14bf406887fb7e21fd04c30884c135eca840245ba02ac0d3b6503ace83e5f75e",
-    "backend/quantech/validation/prospective.py": "05d24caa26bd2631bcd6b9f3390c2a3ccc333f8795b312bd513d68f478fa545a",
-    "scripts/prospective_validation.py": "1c6ca1eaf60fe8148e12854dec2020e1dde99056eb86f9f2b269a0f38bc25455"
+    "backend/quantech/validation/prospective.py": "f96f0ccd88ba63c9f55919c4a7883082f68ae28d33aa451b07f03149301fd855",
+    "scripts/prospective_validation.py": "3d59793e64a7f6f486b52e56c3e74088fd66b1ccbbb86f2f1db5581114639adf"
   },
   "primary_metric": "date_weighted_log_loss",
   "secondary_metrics": [
@@ -39,5 +39,7 @@
   ],
   "date_selection": "First 126 reviewed exchange feature sessions strictly after lock day, all 300 portfolios, no date/portfolio dropping.",
   "policy": "No interim scores, no final-based tuning or approval; source corrections or model changes require a new prospective version. Capture and Git-commit predictions on feature day before labels mature.",
-  "production_approved": false
+  "production_approved": false,
+  "supersedes_protocol_sha256": "98366475e14b8579dc42db05494371be26ff1c26aa14b958e304e6468ae040c1",
+  "revision_reason": "Require same-feature-day Git commits. No prospective captures existed before this revision; the frozen model and future-only sample rule are unchanged."
 }

@@ -39,7 +39,7 @@ Blocks retain all portfolios of each date and do not bridge quality gaps. Both i
 
 Base features end 2022-06-23; calibration features end 2026-11-05, with labels through 2026-12-04.
 
-Protocol locked at 2026-12-11T06:00:50.152461+00:00. Test features must be strictly after 2026-12-11. Required sample: the first 126 reviewed sessions, all 300 fixed portfolios, with 20-session forward labels.
+Protocol locked at 2026-12-11T06:10:45.622703+00:00. Test features must be strictly after 2026-12-11. Required sample: the first 126 reviewed sessions, all 300 fixed portfolios, with 20-session forward labels.
 
 **Final status: pending new prospective labels. Final score: unavailable.** No interim outcome scores are released. Existing history cannot be relabeled as untouched. Synthetic portfolios share market episodes and do not multiply the independent sample size.
 

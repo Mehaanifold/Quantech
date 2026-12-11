@@ -4,6 +4,7 @@ import json
 import subprocess
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -98,8 +99,10 @@ def predict_date(panel, as_of, model, portfolios):
 def verify_capture(capture, as_of, label_end, protocol, protocol_hash, committed_at):
     stamp = datetime.fromisoformat(capture["captured_at_utc"])
     feature_day = pd.Timestamp(as_of).date()
-    # Capture on the feature day; both capture and Git commit must precede label-end day.
-    if (stamp.tzinfo is None or committed_at.tzinfo is None or stamp.date() != feature_day
+    # Both records must exist on the feature day, before even partial future returns.
+    zone = ZoneInfo("Asia/Kolkata")
+    if (stamp.tzinfo is None or committed_at.tzinfo is None or stamp.astimezone(zone).date() != feature_day
+            or committed_at.astimezone(zone).date() != feature_day
             or stamp.date() >= pd.Timestamp(label_end).date() or committed_at.date() >= pd.Timestamp(label_end).date()
             or committed_at < stamp - timedelta(seconds=1) or feature_day <= pd.Timestamp(protocol["feature_dates_after"]).date()
             or capture["as_of"] != str(feature_day) or capture["model_sha256"] != protocol["model_sha256"]

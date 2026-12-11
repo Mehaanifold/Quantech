@@ -4,34 +4,34 @@
   "as_of": "2026-12-09",
   "tier": "Low",
   "probabilities": {
-    "Low": 0.7386558121708362,
-    "Medium": 0.21355435411722518,
-    "High": 0.04778983371193858
+    "Low": 0.738655812171,
+    "Medium": 0.213554354117,
+    "High": 0.047789833712
   },
   "uncalibrated_probabilities": {
-    "Low": 0.6591156257564532,
-    "Medium": 0.26385853247590363,
-    "High": 0.0770258417676431
+    "Low": 0.659115625756,
+    "Medium": 0.263858532476,
+    "High": 0.077025841768
   },
   "volatility_cutoffs": [
-    0.12072925422663365,
-    0.1664692526925371
+    0.120729254227,
+    0.166469252693
   ],
   "calibration_method": "temperature_bias",
   "features": {
-    "beta_60": 0.8606223410698877,
-    "correlation_60": 0.23272755782865967,
-    "hhi": 0.09090909090909091,
-    "top3": 0.2727272727272727,
-    "vol_20": 0.1476951190574149,
-    "vol_60": 0.14592937026390385,
-    "drawdown_252": -0.039224985272847235,
-    "skew_60": 0.4507170586628058,
-    "kurtosis_60": -0.029720087316184838,
-    "vix": 14.449999809265137,
-    "vix_change_20": -0.17049370000121533
+    "beta_60": 0.86062234107,
+    "correlation_60": 0.232727557829,
+    "hhi": 0.090909090909,
+    "top3": 0.272727272727,
+    "vol_20": 0.147695119057,
+    "vol_60": 0.145929370264,
+    "drawdown_252": -0.039224985273,
+    "skew_60": 0.450717058663,
+    "kurtosis_60": -0.029720087316,
+    "vix": 14.449999809265,
+    "vix_change_20": -0.170493700001
   },
   "experimental": true,
   "production_approved": false,
-  "scope": "Separate research candidate. Legacy Tree SHAP/counterfactuals and saved strategy evidence use their recorded models. Final prospective evaluation is pending."
+  "scope": "Separate research candidate. Legacy Tree SHAP/counterfactuals and saved strategy evidence use their recorded models. Production approval remains false. See model/calibration for final evaluation status."
 }

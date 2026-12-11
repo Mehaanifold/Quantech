@@ -79,6 +79,7 @@ def test_prospective_capture_rejects_reused_or_post_outcome_predictions():
     for change, day, committed in [
         ({"as_of": "2026-12-09", "captured_at_utc": "2026-12-09T12:00:00+00:00"}, "2026-12-09", datetime(2026, 12, 9, 12, 1, tzinfo=timezone.utc)),
         ({}, "2027-01-04", datetime(2027, 2, 1, 12, tzinfo=timezone.utc)),
+        ({}, "2027-01-04", datetime(2027, 1, 5, 12, tzinfo=timezone.utc)),
         ({"model_sha256": "changed"}, "2027-01-04", datetime(2027, 1, 4, 12, 1, tzinfo=timezone.utc)),
         ({"protocol_sha256": "changed"}, "2027-01-04", datetime(2027, 1, 4, 12, 1, tzinfo=timezone.utc)),
     ]:

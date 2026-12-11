@@ -117,7 +117,7 @@
     "untouched": false,
     "score": null,
     "reason": "All existing labeled dates were already evaluated and then used by the legacy final model. They cannot become untouched by resplitting.",
-    "locked_at_utc": "2026-12-11T06:00:50.152461+00:00",
+    "locked_at_utc": "2026-12-11T06:10:45.622703+00:00",
     "feature_dates_after": "2026-12-11",
     "required_feature_sessions": 126
   },

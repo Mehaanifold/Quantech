@@ -1,6 +1,7 @@
 """Foundation API. Research endpoints are added as their engines become available."""
 
 import json
+from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -77,6 +78,17 @@ def audit_status() -> AuditStatus:
     return AuditStatus(available=path.exists(), report=path.read_text() if path.exists() else None)
 
 
+def _example_precision(value: Any) -> Any:
+    """Canonical example serialization across native BLAS implementations."""
+    if isinstance(value, float):
+        return round(value, 12)
+    if isinstance(value, dict):
+        return {key: _example_precision(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_example_precision(item) for item in value]
+    return value
+
+
 def export_contracts() -> None:
     """Snapshot OpenAPI and fixtures for frontend generation and contract tests."""
     folder = ROOT / "contracts"
@@ -102,8 +114,8 @@ def export_contracts() -> None:
     from quantech.api.classifier import ClassifyRequest
     metadata = json.loads((source / "metadata.json").read_text())
     (folder / "calibration_status.json").write_text(calibration_status().model_dump_json(indent=2), encoding="utf-8")
-    (folder / "classify_calibrated.json").write_text(classify_calibrated(
-        ClassifyRequest(weights=metadata["example_weights"])).model_dump_json(indent=2), encoding="utf-8")
+    (folder / "classify_calibrated.json").write_text(json.dumps(_example_precision(classify_calibrated(
+        ClassifyRequest(weights=metadata["example_weights"])).model_dump(mode="json")), indent=2, allow_nan=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

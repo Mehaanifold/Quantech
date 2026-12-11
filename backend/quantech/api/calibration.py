@@ -137,4 +137,4 @@ def classify_calibrated(request: ClassifyRequest) -> CalibratedClassification:
                                     uncalibrated_probabilities=dict(zip(names, map(float, identity), strict=True)),
                                     volatility_cutoffs=model["thresholds"], calibration_method=model["calibration"]["method"],
                                     features=features.iloc[0].to_dict(),
-                                    scope="Separate research candidate. Legacy Tree SHAP/counterfactuals and saved strategy evidence use their recorded models. Final prospective evaluation is pending.")
+                                    scope="Separate research candidate. Legacy Tree SHAP/counterfactuals and saved strategy evidence use their recorded models. Production approval remains false. See model/calibration for final evaluation status.")
